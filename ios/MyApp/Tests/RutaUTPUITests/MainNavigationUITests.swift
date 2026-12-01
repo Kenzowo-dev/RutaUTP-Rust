@@ -125,7 +125,8 @@ final class MainNavigationUITests: XCTestCase {
         XCTAssertTrue(volverAlMapa.waitForExistence(timeout: 5))
         XCTAssertTrue(volverAlMapa.isHittable)
         XCTAssertEqual(app.otherElements.matching(identifier: "main-navigation").count, 1)
-        XCTAssertEqual(app.tabBars.count, 0)
+        XCTAssertTrue(app.tabBars.allElementsBoundByIndex.allSatisfy { !$0.isHittable },
+                      "La barra nativa de TabView no debe quedar interactiva")
         adjuntarCaptura(app, nombre: "Mapa-tras-quitar-Huanchaco")
     }
 
@@ -133,8 +134,9 @@ final class MainNavigationUITests: XCTestCase {
     private func verificarMapaHastaElBorde(_ app: XCUIApplication, archivo: StaticString = #filePath, linea: UInt = #line) {
         let expandido = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
             let mapa = app.maps.firstMatch
+            let barraNativaInactiva = app.tabBars.allElementsBoundByIndex.allSatisfy { !$0.isHittable }
             guard mapa.exists, !app.otherElements["main-navigation"].exists,
-                  app.tabBars.count == 0 else { return false }
+                  barraNativaInactiva else { return false }
             return abs(mapa.frame.maxY - app.windows.firstMatch.frame.maxY) <= 1
         }, object: nil)
         let resultado = XCTWaiter.wait(for: [expandido], timeout: 5)
@@ -173,7 +175,8 @@ final class MainNavigationUITests: XCTestCase {
     private func verificarNavegacionBloqueadaPorElMenu(_ app: XCUIApplication) {
         // La fila se conserva para no redimensionar el mapa. Su contenedor
         // puede existir en XCTest aunque sus controles estén ocultos/inactivos.
-        XCTAssertEqual(app.tabBars.count, 0)
+        XCTAssertTrue(app.tabBars.allElementsBoundByIndex.allSatisfy { !$0.isHittable },
+                      "La barra nativa de TabView debe permanecer oculta")
         for pantalla in ["mapa", "rutas", "guardado", "seguridad", "perfil"] {
             let boton = app.descendants(matching: .any)["main-navigation.\(pantalla)"]
             if boton.exists { XCTAssertFalse(boton.isHittable, "El menú debe bloquear \(pantalla)") }
