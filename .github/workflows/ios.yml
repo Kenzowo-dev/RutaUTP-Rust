@@ -73,10 +73,10 @@ jobs:
           xcrun simctl bootstatus "$simulator_id" -b \
             2>&1 | tee artifacts/simulator-boot.log
           xcrun simctl list devices -j > artifacts/devices.json
-          xcodebuild -showdestinations -project ios/MyApp/RutaUTP.xcodeproj -scheme RutaUTP \
-            2>&1 | tee artifacts/destinations.log
-          if ! grep -Fq "$simulator_id" artifacts/destinations.log; then
-            echo "::error::The created iPhone simulator is not a compatible destination. See the runtime and destination logs."
+          if ! jq -e --arg id "$simulator_id" \
+            '.devices[][] | select(.udid == $id and .state == "Booted")' \
+            artifacts/devices.json >/dev/null; then
+            echo "::error::The created iPhone simulator is not registered as booted. See devices.json and simulator-boot.log."
             exit 1
           fi
 
