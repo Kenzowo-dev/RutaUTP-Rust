@@ -1951,6 +1951,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-o-joaquindiaz.RutaUTPTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RutaUTP.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RutaUTP";
@@ -1969,6 +1970,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-o-joaquindiaz.RutaUTPTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RutaUTP.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RutaUTP";
