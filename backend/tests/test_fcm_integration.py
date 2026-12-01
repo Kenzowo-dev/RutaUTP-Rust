@@ -218,7 +218,8 @@ def test_environment_requires_tls_and_explicit_project(tmp_path, monkeypatch):
             PushConfig.from_env(str(tmp_path / "base"), True)
 
 
-def test_real_admin_sdk_encodes_data_only_payload_and_ttl(monkeypatch):
+@pytest.mark.parametrize("incident_ttl, notice_ttl", [(300, 300), (24 * 3600, 900)])
+def test_real_admin_sdk_encodes_data_only_payload_and_ttl(monkeypatch, incident_ttl, notice_ttl):
     from firebase_admin import messaging
     encoded = []
     def send(message, app):
@@ -228,10 +229,11 @@ def test_real_admin_sdk_encodes_data_only_payload_and_ttl(monkeypatch):
     monkeypatch.setattr(fcm_provider, "time", SimpleNamespace(time=lambda: NOW))
     config = SimpleNamespace(fcm_project_id="proyecto-prueba", fcm_package="com.example.rutautpnative")
     provider = fcm_provider.FCMProvider(config, firebase_app=SimpleNamespace(project_id=config.fcm_project_id))
-    assert provider.send(CONTRACT["fcmRegistration"]["token"], event(), CONTRACT["fcmRegistration"]) == "accepted"
+    alert = dict(event(), expiresAt=NOW + incident_ttl)
+    assert provider.send(CONTRACT["fcmRegistration"]["token"], alert, CONTRACT["fcmRegistration"]) == "accepted"
     payload = encoded[0]
-    assert payload["data"] == CONTRACT["dataMessage"]
-    assert payload["android"]["ttl"] == "300s"
+    assert payload["data"] == dict(CONTRACT["dataMessage"], expiresAt=str(NOW + notice_ttl))
+    assert payload["android"]["ttl"] == f"{notice_ttl}s"
     assert payload["android"]["restricted_package_name"] == config.fcm_package
     assert "notification" not in payload and "notification" not in payload["android"]
 

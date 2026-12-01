@@ -4,17 +4,11 @@ import Foundation
 /// Core Location, Core Motion y la publicación MQTT siguen fuera de Rust.
 struct PassengerDetectionEngine {
 
-    private let rustEngine: RustPassengerDetectionEngine
+    private var rustEngine: RustPassengerDetectionEngine
     private let now: () -> TimeInterval
 
     var state: PassengerDetectionState {
-        switch rustEngine.state() {
-        case .idle: .idle
-        case .approachingStop: .approachingStop
-        case .boardingCandidate: .boardingCandidate
-        case .onboard: .onboard
-        case .alightingCandidate: .alightingCandidate
-        }
+        swiftState(rustEngine.state())
     }
 
     init(
@@ -29,8 +23,8 @@ struct PassengerDetectionEngine {
             maximumDistanceToStop: thresholds.maximumDistanceToStop,
             minimumVehicleSpeed: thresholds.minimumVehicleSpeed,
             maximumVehicleSpeed: thresholds.maximumVehicleSpeed,
-            boardingEvidenceRequired: UInt32(max(0, thresholds.boardingEvidenceRequired)),
-            alightingEvidenceRequired: UInt32(max(0, thresholds.alightingEvidenceRequired)),
+            boardingEvidenceRequired: UInt32(clamping: thresholds.boardingEvidenceRequired),
+            alightingEvidenceRequired: UInt32(clamping: thresholds.alightingEvidenceRequired),
             maximumEvidenceInterval: thresholds.maximumEvidenceInterval,
             maximumSampleAge: thresholds.maximumSampleAge,
             maximumFutureSkew: thresholds.maximumFutureSkew
@@ -42,6 +36,7 @@ struct PassengerDetectionEngine {
         _ sample: PassengerDetectionSample,
         routeID: String? = nil
     ) -> PassengerDetectionDecision {
+        separarMotorSiCompartido()
         let rustSample = RustPassengerDetectionSample(
             timestamp: sample.timestamp,
             speed: sample.speed,
@@ -61,7 +56,14 @@ struct PassengerDetectionEngine {
     }
 
     mutating func reset() {
+        separarMotorSiCompartido()
         rustEngine.reset()
+    }
+
+    private mutating func separarMotorSiCompartido() {
+        if !isKnownUniquelyReferenced(&rustEngine) {
+            rustEngine = rustEngine.duplicate()
+        }
     }
 
     private func rustActivity(_ activity: DetectedMotionActivity) -> RustDetectedMotionActivity {

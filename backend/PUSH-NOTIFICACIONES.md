@@ -97,6 +97,8 @@ forma independiente. El ejemplo mantiene ambos proveedores desactivados.
 Las posiciones y los avisos en pantalla ya usan los mismos canales MQTT y
 el mismo GTFS para ambas plataformas. FCM y APNs entregan avisos remotos
 incluso cuando la app está desconectada del broker.
+La vigencia del mensaje FCM se limita a 15 minutos o al vencimiento de la
+incidencia, lo que ocurra primero.
 
 ## Reglas del broker
 
@@ -131,7 +133,7 @@ RutaUTP, fijar para las configuraciones que usarán push:
 
 ```text
 RUTA_PUSH_HABILITADO = YES
-RUTA_PUSH_ENTITLEMENTS = RutaUTP/RutaUTP-Push.entitlements
+RUTA_PUSH_ENTITLEMENTS = App/RutaUTP-Push.entitlements
 RUTA_APNS_ENVIRONMENT = development   (perfil de desarrollo)
 RUTA_APNS_ENVIRONMENT = production    (TestFlight / App Store)
 ```

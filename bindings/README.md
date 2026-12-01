@@ -7,14 +7,14 @@ El workspace contiene `rutautp-core`, la librería neutral de plataforma, y el b
 Desde la raíz del repositorio:
 
 ```sh
-cargo build -p rutautp-core
-cargo run -p uniffi-bindgen -- generate --library target/debug/librutautp_core.dylib --language swift --out-dir bindings/generated/ios
-cargo run -p uniffi-bindgen -- generate --library target/debug/librutautp_core.dylib --language kotlin --out-dir bindings/generated/android --no-format
+cargo build --locked -p rutautp-core
+cargo run --locked -p uniffi-bindgen -- generate --library target/debug/librutautp_core.dylib --language swift --out-dir bindings/generated/ios --no-format
 ```
 
-Los bindings de esta comprobación quedan en `target/`, que está ignorado por Git. La primera API incluye el motor de detección de pasajeros. Xcode genera y enlaza la biblioteca estática para la arquitectura activa antes de compilar la app.
+Al cambiar la interfaz UniFFI, actualizar en el mismo commit los tres archivos generados en `bindings/generated/ios/`. Cargo escribe la biblioteca que se usa para generarlos en `target/`.
+Los archivos del repositorio se guardan sin espacios al final de línea y con un solo salto final.
 
-El proyecto Xcode compila el crate para la arquitectura activa y enlaza la biblioteca estática desde DerivedData con `tools/build-rust-ios.sh`. Requiere que Rust tenga instalado `aarch64-apple-ios` para dispositivo, `aarch64-apple-ios-sim` para simulador ARM y `x86_64-apple-ios` para simulador Intel; el script no instala targets automáticamente.
+Xcode invoca `tools/build-rust-ios.sh` en cada build para que Cargo detecte los cambios de Rust. La biblioteca estática y las cabeceras se copian al directorio de productos de la configuración y el SDK activos en DerivedData. Cargo reutiliza sus resultados en `target/` o en el directorio indicado por `CARGO_TARGET_DIR`. Instalar el target Rust correspondiente: `aarch64-apple-ios` para dispositivo, `aarch64-apple-ios-sim` para simulador ARM o `x86_64-apple-ios` para simulador Intel.
 
 ## Estado
 

@@ -1443,6 +1443,7 @@
 /* Begin PBXShellScriptBuildPhase section */
 		DEAA00000000000000000021 /* Build Rust Core */ = {
 			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
 			files = (
 			);
@@ -1458,9 +1459,9 @@
 			);
 			name = "Build Rust Core";
 			outputPaths = (
-				"$(BUILD_DIR)/rutautp-core/librutautp_core.a",
-				"$(BUILD_DIR)/rutautp-core/include/rutautp_coreFFI.h",
-				"$(BUILD_DIR)/rutautp-core/include/module.modulemap",
+				"$(CONFIGURATION_BUILD_DIR)/rutautp-core/librutautp_core.a",
+				"$(CONFIGURATION_BUILD_DIR)/rutautp-core/include/rutautp_coreFFI.h",
+				"$(CONFIGURATION_BUILD_DIR)/rutautp-core/include/module.modulemap",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1938,11 +1939,6 @@
 				CODE_SIGN_ENTITLEMENTS = "$(RUTA_PUSH_ENTITLEMENTS)";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CODE_SIGN_ENTITLEMENTS = "$(RUTA_PUSH_ENTITLEMENTS)";
-				RUTA_PUSH_ENTITLEMENTS = "";
-				RUTA_PUSH_HABILITADO = NO;
-				RUTA_UBICACION_URL = "https://rutautp-ubicacion.onrender.com";
-				RUTA_APNS_ENVIRONMENT = development;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Resources/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
@@ -1970,7 +1966,7 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-force_load",
-					"$(BUILD_DIR)/rutautp-core/librutautp_core.a",
+					"$(CONFIGURATION_BUILD_DIR)/rutautp-core/librutautp_core.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-joaquindiaz.RutaUTP";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1978,8 +1974,9 @@
 				RUTA_APNS_ENVIRONMENT = development;
 				RUTA_PUSH_ENTITLEMENTS = "";
 				RUTA_PUSH_HABILITADO = NO;
+				RUTA_UBICACION_URL = "https://rutautp-ubicacion.onrender.com";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(CONFIGURATION_BUILD_DIR)/rutautp-core/include";
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1994,11 +1991,6 @@
 				CODE_SIGN_ENTITLEMENTS = "$(RUTA_PUSH_ENTITLEMENTS)";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CODE_SIGN_ENTITLEMENTS = "$(RUTA_PUSH_ENTITLEMENTS)";
-				RUTA_PUSH_ENTITLEMENTS = "";
-				RUTA_PUSH_HABILITADO = NO;
-				RUTA_UBICACION_URL = "https://rutautp-ubicacion.onrender.com";
-				RUTA_APNS_ENVIRONMENT = production;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"Resources/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
@@ -2025,7 +2017,7 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-force_load",
-					"$(BUILD_DIR)/rutautp-core/librutautp_core.a",
+					"$(CONFIGURATION_BUILD_DIR)/rutautp-core/librutautp_core.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-joaquindiaz.RutaUTP";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2033,8 +2025,9 @@
 				RUTA_APNS_ENVIRONMENT = production;
 				RUTA_PUSH_ENTITLEMENTS = "";
 				RUTA_PUSH_HABILITADO = NO;
+				RUTA_UBICACION_URL = "https://rutautp-ubicacion.onrender.com";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(CONFIGURATION_BUILD_DIR)/rutautp-core/include";
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -2053,7 +2046,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-o-joaquindiaz.RutaUTPTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(CONFIGURATION_BUILD_DIR)/rutautp-core/include";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RutaUTP.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RutaUTP";
@@ -2072,7 +2065,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "apolito.RutaUTP.dev-o-joaquindiaz.RutaUTPTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILD_DIR)/rutautp-core/include";
+				SWIFT_INCLUDE_PATHS = "$(inherited) $(CONFIGURATION_BUILD_DIR)/rutautp-core/include";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RutaUTP.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/RutaUTP";

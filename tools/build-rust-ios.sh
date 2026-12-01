@@ -3,11 +3,11 @@ set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 MANIFEST="$ROOT/Cargo.toml"
-BUILD_DIR="${BUILD_DIR:?Xcode debe definir BUILD_DIR}/rutautp-core"
-INCLUDE_DIR="$BUILD_DIR/include"
-LIBRARY="$BUILD_DIR/librutautp_core.a"
+OUTPUT_DIR="${CONFIGURATION_BUILD_DIR:?Xcode debe definir CONFIGURATION_BUILD_DIR}/rutautp-core"
+INCLUDE_DIR="$OUTPUT_DIR/include"
+LIBRARY="$OUTPUT_DIR/librutautp_core.a"
+CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
 CARGO_BIN="${CARGO_BIN:-$(command -v cargo 2>/dev/null || true)}"
-OBJECTS=""
 ARM64_SIM_OBJECT=""
 X86_64_SIM_OBJECT=""
 DEVICE_OBJECT=""
@@ -29,15 +29,23 @@ if [ -z "$CARGO_BIN" ] || [ ! -x "$CARGO_BIN" ]; then
 fi
 
 mkdir -p "$INCLUDE_DIR"
+cd "$ROOT"
 
 build_target() {
 	TARGET="$1"
-	"$CARGO_BIN" build --locked --release --manifest-path "$MANIFEST" -p rutautp-core --target "$TARGET"
+	"$CARGO_BIN" build --locked --release --manifest-path "$MANIFEST" \
+		-p rutautp-core --target "$TARGET" --target-dir "$CARGO_TARGET_DIR"
 	case "$TARGET" in
-		aarch64-apple-ios) DEVICE_OBJECT="$ROOT/target/$TARGET/release/librutautp_core.a" ;;
-		aarch64-apple-ios-sim) ARM64_SIM_OBJECT="$ROOT/target/$TARGET/release/librutautp_core.a" ;;
-		x86_64-apple-ios) X86_64_SIM_OBJECT="$ROOT/target/$TARGET/release/librutautp_core.a" ;;
+		aarch64-apple-ios) DEVICE_OBJECT="$CARGO_TARGET_DIR/$TARGET/release/librutautp_core.a" ;;
+		aarch64-apple-ios-sim) ARM64_SIM_OBJECT="$CARGO_TARGET_DIR/$TARGET/release/librutautp_core.a" ;;
+		x86_64-apple-ios) X86_64_SIM_OBJECT="$CARGO_TARGET_DIR/$TARGET/release/librutautp_core.a" ;;
 	esac
+}
+
+copy_if_changed() {
+	if ! cmp -s "$1" "$2"; then
+		cp "$1" "$2"
+	fi
 }
 
 case "${SDK_NAME:-}" in
@@ -60,17 +68,17 @@ case "${SDK_NAME:-}" in
 esac
 
 if [ -n "$DEVICE_OBJECT" ]; then
-	cp "$DEVICE_OBJECT" "$LIBRARY"
+	copy_if_changed "$DEVICE_OBJECT" "$LIBRARY"
 elif [ -n "$ARM64_SIM_OBJECT" ] && [ -n "$X86_64_SIM_OBJECT" ]; then
 	lipo -create "$ARM64_SIM_OBJECT" "$X86_64_SIM_OBJECT" -output "$LIBRARY"
 elif [ -n "$ARM64_SIM_OBJECT" ]; then
-	cp "$ARM64_SIM_OBJECT" "$LIBRARY"
+	copy_if_changed "$ARM64_SIM_OBJECT" "$LIBRARY"
 elif [ -n "$X86_64_SIM_OBJECT" ]; then
-	cp "$X86_64_SIM_OBJECT" "$LIBRARY"
+	copy_if_changed "$X86_64_SIM_OBJECT" "$LIBRARY"
 else
 	echo "No se compiló ninguna arquitectura de rutautp-core." >&2
 	exit 1
 fi
 
-cp "$ROOT/bindings/generated/ios/rutautp_coreFFI.h" "$INCLUDE_DIR/"
-cp "$ROOT/bindings/generated/ios/rutautp_coreFFI.modulemap" "$INCLUDE_DIR/module.modulemap"
+copy_if_changed "$ROOT/bindings/generated/ios/rutautp_coreFFI.h" "$INCLUDE_DIR/rutautp_coreFFI.h"
+copy_if_changed "$ROOT/bindings/generated/ios/rutautp_coreFFI.modulemap" "$INCLUDE_DIR/module.modulemap"

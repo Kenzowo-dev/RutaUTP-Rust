@@ -44,6 +44,22 @@ final class PassengerDetectionEngineTests: XCTestCase {
         XCTAssertTrue(result.didConfirmBoarding)
     }
 
+    func testCopiasConservanLaEvidenciaSinCompartirCambios() {
+        var original = makeEngine()
+        _ = original.process(vehicleSample(), routeID: "ruta-a")
+
+        var copia = original
+        _ = copia.process(vehicleSample(), routeID: "ruta-a")
+        let decision = copia.process(vehicleSample(), routeID: "ruta-a")
+        XCTAssertTrue(decision.didConfirmBoarding)
+        XCTAssertEqual(original.state, .boardingCandidate)
+
+        var reiniciada = original
+        reiniciada.reset()
+        XCTAssertEqual(reiniciada.state, .idle)
+        XCTAssertEqual(original.state, .boardingCandidate)
+    }
+
     func testVehiculoAlejadoDeRutaNoConfirmaAbordaje() {
         var engine = makeEngine()
 

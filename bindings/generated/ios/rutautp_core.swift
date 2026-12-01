@@ -573,6 +573,11 @@ fileprivate struct FfiConverterString: FfiConverter {
 public protocol RustPassengerDetectionEngineProtocol: AnyObject, Sendable {
 
     /**
+     * Copia la evidencia en una instancia que puede evolucionar por separado.
+     */
+    func duplicate()  -> RustPassengerDetectionEngine
+
+    /**
      * Procesa una muestra; `now` es la hora Unix del llamador para que el
      * resultado sea reproducible entre Swift, Kotlin y las pruebas.
      */
@@ -647,6 +652,18 @@ public convenience init(thresholds: RustPassengerDetectionThresholds?) {
 
 
 
+
+    /**
+     * Copia la evidencia en una instancia que puede evolucionar por separado.
+     */
+open func duplicate() -> RustPassengerDetectionEngine  {
+    return try!  FfiConverterTypeRustPassengerDetectionEngine_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_rutautp_core_fn_method_passengerdetectionengine_duplicate(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
 
     /**
      * Procesa una muestra; `now` es la hora Unix del llamador para que el
@@ -1206,6 +1223,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.contractVersionMismatch
     }
     if (uniffi_rutautp_core_checksum_func_core_version() != 15471) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_rutautp_core_checksum_method_passengerdetectionengine_duplicate() != 54545) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_rutautp_core_checksum_method_passengerdetectionengine_process() != 12014) {

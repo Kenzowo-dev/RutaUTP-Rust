@@ -5,7 +5,7 @@ use crate::models::{
     PassengerDetectionState, PassengerDetectionThresholds,
 };
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 struct EngineState {
     state: PassengerDetectionState,
     boarding_evidence_count: u32,
@@ -60,6 +60,15 @@ impl PassengerDetectionEngine {
             .lock()
             .unwrap_or_else(|error| error.into_inner())
             .state
+    }
+
+    /// Copia la evidencia en una instancia que puede evolucionar por separado.
+    pub fn duplicate(&self) -> Arc<Self> {
+        let state = self.inner.lock().unwrap_or_else(|error| error.into_inner());
+        Arc::new(Self {
+            thresholds: self.thresholds,
+            inner: Mutex::new(state.clone()),
+        })
     }
 
     pub fn reset(&self) {

@@ -11,6 +11,9 @@ from uuid import UUID
 import uuid
 
 
+FCM_NOTICE_TTL_S = 15 * 60
+
+
 def _finite(value):
     try:
         return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
@@ -67,10 +70,15 @@ class FCMProvider:
         from firebase_admin import messaging, exceptions
         if settings.get("provider") != "fcm" or settings.get("packageName") != self.config.fcm_package:
             return "provider_error"
+        now = time.time()
+        expires_at = event["expiresAt"]
+        if not _finite(expires_at) or expires_at <= now:
+            return "skipped"
         try:
+            # El aviso push y la incidencia pueden tener vigencias distintas.
             send_route_change(token=token, event_id=event["id"], route_id=event["routeId"],
-                              expires_at=event["expiresAt"], package_name=self.config.fcm_package,
-                              firebase_app=self.app)
+                              expires_at=min(expires_at, now + FCM_NOTICE_TTL_S),
+                              package_name=self.config.fcm_package, firebase_app=self.app, now=now)
             return "accepted"
         except messaging.UnregisteredError:
             return "invalid_token"
