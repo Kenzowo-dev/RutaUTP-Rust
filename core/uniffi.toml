@@ -1,0 +1,7 @@
+[bindings.swift.rename]
+DetectedMotionActivity = "RustDetectedMotionActivity"
+PassengerDetectionDecision = "RustPassengerDetectionDecision"
+PassengerDetectionEngine = "RustPassengerDetectionEngine"
+PassengerDetectionSample = "RustPassengerDetectionSample"
+PassengerDetectionState = "RustPassengerDetectionState"
+PassengerDetectionThresholds = "RustPassengerDetectionThresholds"

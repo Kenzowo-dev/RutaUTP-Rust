@@ -1,0 +1,15 @@
+[package]
+name = "rutautp-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "UNLICENSED"
+publish = false
+description = "Shared, platform-neutral business logic for RutaUTP"
+
+[lib]
+name = "rutautp_core"
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[dependencies]
+uniffi = { version = "=0.32.2" }

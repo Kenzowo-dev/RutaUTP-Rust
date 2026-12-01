@@ -7,22 +7,29 @@ El proyecto combina mapas y ubicación del dispositivo con un feed GTFS local. P
 ## Requisitos y ejecución
 
 - macOS con Xcode y un SDK de iOS compatible con el destino mínimo **iOS 17.5**.
+- Rust 1.88 o posterior, con los targets Apple de dispositivo y simulador instalados. Xcode compila y enlaza el core Rust durante cada build.
 - SwiftUI, MapKit, CoreLocation, CoreMotion, Combine, PhotosUI y AVFoundation.
 - CocoaMQTT 2.4.0, fijado mediante Swift Package Manager.
 - El proyecto usa el modo de lenguaje Swift 5 (`SWIFT_VERSION = 5.0`).
 
-Abrir `RutaUTP.xcodeproj`, seleccionar el esquema **RutaUTP** y ejecutar en un simulador o iPhone. Para un dispositivo físico, configurar el equipo de firma en **Signing & Capabilities**. La cámara necesita un dispositivo con cámara disponible; en el simulador se puede utilizar la biblioteca de fotos.
+Abrir `ios/MyApp/RutaUTP.xcodeproj`, seleccionar el esquema **RutaUTP** y ejecutar en un simulador o iPhone. Para un dispositivo físico, configurar el equipo de firma en **Signing & Capabilities**. La cámara necesita un dispositivo con cámara disponible; en el simulador se puede utilizar la biblioteca de fotos.
 
 Desde la raíz del repositorio, compilar para simulador sin firma:
 
 ```sh
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-  xcodebuild -project RutaUTP.xcodeproj -scheme RutaUTP \
+  xcodebuild -project ios/MyApp/RutaUTP.xcodeproj -scheme RutaUTP \
   -configuration Debug -sdk iphonesimulator \
   -derivedDataPath /tmp/rutautp-build CODE_SIGNING_ALLOWED=NO build
 ```
 
 El prefijo `DEVELOPER_DIR` permite usar Xcode aunque `xcode-select` apunte a Command Line Tools. Ajustar la ruta si Xcode está instalado en otra ubicación.
+
+Para configurar los targets Rust en una máquina nueva:
+
+```sh
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+```
 
 ## Funcionalidades y estado
 
@@ -57,40 +64,31 @@ Para cambiar la foto de perfil, abrir **Datos personales** desde el menú hambur
 ## Arquitectura y estructura
 
 ```text
-RutaUTP.xcodeproj/               Proyecto, target y recursos de Xcode
-RutaUTP/
-  RutaUTPApp.swift               Punto de entrada y cambio de idioma
-  Navigation/                   AppRouter y RootView
-  Screens/
-    Bienvenida/                 Presentación
-    Mapa/                       Mapa, búsqueda, menú lateral y las hojas del menú
-    Rutas/                      Catálogo y detalle de líneas
-    DetalleRuta/                Explorador y navegación sobre GTFS
-    Tracking/                   Planificación y seguimiento de viajes
-    Guardado/                   Lugares y líneas favoritas
-    Seguridad/                  Comunidad y paraderos iluminados
-    Perfil/                     Preferencias, carné y formularios
-  Services/
-    GTFS/                       Parser CSV, modelos y repositorio con caché
-    Location/                   CoreLocation y protocolo de ubicación
-    Routing/                    Cálculo con MKDirections
-    Tracking/                   Modelos y proveedores real/simulado
-    Negocios/                   Catálogo JSON y cupones
-    Persistencia/               Versión de esquema y migraciones locales
-    Imagenes/                   Persistencia de la foto de perfil
-    SeniasService.swift         Resolución y presentación de señas
-  Models/                       Modelos de dominio y almacenamiento de lugares
-  Design/                       Colores, tipografía, espaciados, hápticos y componentes
-  Utils/                        Idioma y proyección sobre recorridos
-  Assets.xcassets/               Iconos y recursos visuales
-  Info.plist                    Configuración adicional del bundle
-  README.md
- gtfs/                          Feed estático empaquetado con la aplicación
- senias/                        Manifiesto y clips por idioma
- ThirdPartyNotices/             Procedencia y licencias de datos y recursos de terceros
- RutaUTPTests/                  Pruebas unitarias del núcleo puro
- backend/                       Validación, agregación y publicación de vehículos
- mqtt/                          Broker Mosquitto, ACL y perfiles de despliegue
+Cargo.toml / Cargo.lock          Workspace Rust
+core/                            Lógica de negocio compartida en Rust
+  src/models/                    Tipos y modelos del dominio
+  src/services/                  Reglas y servicios del dominio
+  tests/                         Pruebas de integración Rust
+bindings/
+  uniffi/                        Herramienta de generación UniFFI
+  generated/ios/                 Binding Swift y cabeceras C
+  generated/android/             Binding Kotlin
+
+ios/MyApp/
+  App/                           Inicio, navegación y modelos de pantalla
+  Views/                         Vistas SwiftUI y sistema visual
+  ViewModels/                    Estado y lógica de presentación iOS
+  Services/                      APIs nativas, ubicación, persistencia y red
+  Resources/                     Assets, localización y datos empaquetados
+  Tests/                         Pruebas XCTest y de interfaz
+  RutaUTP.xcodeproj/             Proyecto y esquema de Xcode
+
+android/app/                     Preparado para la futura app Kotlin/Compose
+gtfs/                            Feed GTFS estático empaquetado
+senias/                          Manifiesto y clips por idioma
+ThirdPartyNotices/               Procedencia y licencias de terceros
+backend/                         Validación y publicación de vehículos
+mqtt/                            Broker Mosquitto, ACL y despliegues
 ```
 
 La navegación principal usa `AppRouter`, un `ObservableObject` con un enum de pantallas. `RootView` selecciona la pantalla y las vistas presentan detalles mediante sheets y full-screen covers; algunos formularios usan `NavigationStack`. La barra inferior es un componente propio.
@@ -212,6 +210,39 @@ xcrun swiftc -parse-as-library tools/recortar-senias.swift -o build/recortar-sen
 build/recortar-senias original.mp4 recortado.mp4 --left 45 --right 45 --bitrate 600000
 ```
 
+## Ramas y commits
+
+Usamos `main` como rama estable. Cada cambio se desarrolla en una rama propia creada desde `main` actualizado; evita trabajar directamente sobre `main`. Mantén cada rama enfocada en un solo objetivo y fusiónala a `main` después de revisar el cambio.
+
+### Nombres de ramas
+
+Formato: `<tipo>/<descripción-corta>`; si existe un número de issue, inclúyelo después del tipo. Usa minúsculas, números y guiones, sin espacios, tildes ni caracteres especiales.
+
+Tipos habituales: `feat` (funcionalidad), `fix` (corrección), `refactor` (reestructuración), `docs` (documentación), `test` (pruebas), `build` (compilación/dependencias), `ci` (integración continua) y `chore` (mantenimiento).
+
+Ejemplos: `feat/123-seguimiento-rutas`, `fix/cargo-path-xcode`, `docs/guia-contribucion`, `refactor/core-rust`.
+
+### Mensajes de commit
+
+Usamos [Conventional Commits](https://www.conventionalcommits.org/): `tipo(alcance): resumen`. Escribe el resumen en español, en minúsculas cuando sea natural, con verbo en imperativo y sin punto final. Procura que la primera línea no supere 72 caracteres. Cada commit debe representar un cambio lógico y revisable.
+
+Ejemplos:
+
+```text
+feat(tracking): detectar abordaje con el core Rust
+fix(ios): buscar Cargo al compilar desde Xcode
+refactor(core): separar modelos y servicios
+docs(readme): documentar ramas y commits
+```
+
+Para cambios incompatibles, agrega `!` al tipo o alcance y explica el impacto en el cuerpo con `BREAKING CHANGE:`.
+
+```text
+feat(api)!: cambiar el formato de las observaciones
+
+BREAKING CHANGE: los clientes deben enviar timestamps Unix en segundos.
+```
+
 ## Verificación y desarrollo
 
 La compilación Debug para simulador se verificó durante la revisión del proyecto. Quedan advertencias de APIs obsoletas; no hay ninguna de concurrencia (`SWIFT_STRICT_CONCURRENCY = targeted`).
@@ -222,7 +253,7 @@ El proyecto incluye el target de pruebas unitarias **RutaUTPTests**, que cubre e
 
 ```sh
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-  xcodebuild test -project RutaUTP.xcodeproj -scheme RutaUTP \
+  xcodebuild test -project ios/MyApp/RutaUTP.xcodeproj -scheme RutaUTP \
   -destination 'platform=iOS Simulator,name=iPhone 15 Pro,OS=17.5' \
   CODE_SIGNING_ALLOWED=NO \
   OTHER_SWIFT_FLAGS='$(inherited) -disable-sandbox'

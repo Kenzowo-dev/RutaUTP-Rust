@@ -28,6 +28,21 @@ jobs:
         with:
           xcode-version: '26.3'
 
+      - name: Set up Rust and iOS targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          fi
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" toolchain install stable --profile minimal
+          "$HOME/.cargo/bin/rustup" default stable
+          "$HOME/.cargo/bin/rustup" target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          "$HOME/.cargo/bin/rustc" --version | tee artifacts/rust.log
+          "$HOME/.cargo/bin/cargo" --version | tee -a artifacts/rust.log
+
       # Keep the host, Xcode and runtime compatible. macos-26 includes
       # iOS 26.2; installing a runtime on every run is unnecessary.
       - name: Verify installed iOS simulator runtime
@@ -56,7 +71,7 @@ jobs:
           xcrun simctl bootstatus "$simulator_id" -b \
             2>&1 | tee artifacts/simulator-boot.log
           xcrun simctl list devices -j > artifacts/devices.json
-          xcodebuild -showdestinations -project RutaUTP.xcodeproj -scheme RutaUTP \
+          xcodebuild -showdestinations -project ios/MyApp/RutaUTP.xcodeproj -scheme RutaUTP \
             2>&1 | tee artifacts/destinations.log
           if ! grep -Fq "$simulator_id" artifacts/destinations.log; then
             echo "::error::The created iPhone simulator is not a compatible destination. See the runtime and destination logs."
@@ -81,7 +96,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild build \
-            -project RutaUTP.xcodeproj \
+            -project ios/MyApp/RutaUTP.xcodeproj \
             -scheme RutaUTP \
             -configuration Release \
             -sdk iphonesimulator \
@@ -98,7 +113,7 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild test \
-            -project RutaUTP.xcodeproj \
+            -project ios/MyApp/RutaUTP.xcodeproj \
             -scheme RutaUTP \
             -configuration Debug \
             -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
