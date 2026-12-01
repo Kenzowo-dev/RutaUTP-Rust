@@ -137,8 +137,17 @@ final class MainNavigationUITests: XCTestCase {
                   app.tabBars.count == 0 else { return false }
             return abs(mapa.frame.maxY - app.windows.firstMatch.frame.maxY) <= 1
         }, object: nil)
-        XCTAssertEqual(XCTWaiter.wait(for: [expandido], timeout: 5), .completed,
-                       "Al ocultarse la barra el mapa debe ocupar también su antigua fila", file: archivo, line: linea)
+        let resultado = XCTWaiter.wait(for: [expandido], timeout: 5)
+        let mapa = app.maps.firstMatch.frame
+        let ventana = app.windows.firstMatch.frame
+        if resultado != .completed {
+            adjuntarCaptura(app, nombre: "Mapa-no-llega-al-borde")
+        }
+        XCTAssertEqual(resultado, .completed,
+                       "Al ocultarse la barra el mapa debe ocupar también su antigua fila. "
+                       + "Mapa maxY: \(mapa.maxY), ventana maxY: \(ventana.maxY), "
+                       + "diferencia: \(ventana.maxY - mapa.maxY)",
+                       file: archivo, line: linea)
     }
 
     @MainActor
