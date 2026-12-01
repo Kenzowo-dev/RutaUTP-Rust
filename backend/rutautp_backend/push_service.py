@@ -1,4 +1,4 @@
-"""Registro privado MQTT, preferencias persistidas y proveedor APNs HTTP/2.
+"""Registro privado MQTT, preferencias persistidas y proveedores APNs/FCM.
 
 No publica tokens en snapshots ni los escribe en logs. La identidad la impone
 la ACL del broker, nunca un campo del JSON. El worker no bloquea la red MQTT.
@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from .config import ConfigError
 from .models import is_finite_real
 from .push_config import PushConfig
+from .fcm_provider import FCMProvider
 
 REGISTER_TOPIC = "rutautp/notificaciones/+/registro"
 LEASE_SECONDS = 30 * 86400
@@ -130,6 +131,13 @@ class PushService:
         self.config = config
         self.feed = feed
         self.provider = APNsProvider(config) if config.enabled else None
+        try:
+            self.fcm_provider = FCMProvider(config) if config.fcm_enabled else None
+        except Exception:
+            if self.provider:
+                self.provider.close()
+            raise ConfigError("FCM necesita requirements-fcm.txt y credenciales de servidor válidas") from None
+        self.fcm_failed = False
         path = Path(config.database_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path), check_same_thread=False, timeout=5)
@@ -161,11 +169,16 @@ class PushService:
 
     @property
     def ready(self):
-        return self.provider is not None and not self.provider_failed
+        return (self.provider is not None and not self.provider_failed) or (self.fcm_provider is not None and not self.fcm_failed)
+
+    def _provider_for(self, settings):
+        if settings.get("provider", "apns") == "fcm":
+            return self.fcm_provider if not self.fcm_failed else None
+        return self.provider if not self.provider_failed and settings["environment"] == self.config.environment else None
 
     def start(self):
-        if self.provider:
-            self.thread = threading.Thread(target=self._run, name="rutautp-apns", daemon=True)
+        if self.ready:
+            self.thread = threading.Thread(target=self._run, name="rutautp-push", daemon=True)
             self.thread.start()
 
     def register(self, topic: str, payload, now: float):
@@ -180,15 +193,26 @@ class PushService:
             device = str(uuid.UUID(body["deviceID"]))
             revision = body["revision"]
             receipt = {"requestID": body["requestID"], "revision": revision, "accepted": False,
-                       "providerReady": self.ready, "code": "invalid", "leaseUntil": 0}
+                       "providerReady": False, "code": "invalid", "leaseUntil": 0}
+            fcm = type(body.get("schemaVersion")) is int and body["schemaVersion"] == 2 and body.get("provider") == "fcm"
+            if fcm:
+                receipt.update(schemaVersion=2, provider="fcm", platform="android", packageName=self.config.fcm_package)
+                receipt["providerReady"] = self.fcm_provider is not None and not self.fcm_failed
+                if body.get("platform") != "android" or body.get("packageName") != self.config.fcm_package:
+                    receipt["code"] = "application"
+                    return principal, receipt
+            else:
+                receipt["providerReady"] = self.provider is not None and not self.provider_failed
+                if body.get("provider", "apns") != "apns":
+                    return principal, receipt
             if (request.lower() != body["requestID"].lower() or device.lower() != body["deviceID"].lower()
                 or type(revision) is not int or not 1 <= revision <= 9007199254740991
-                or type(body.get("schemaVersion")) is not int or body["schemaVersion"] != 1
+                or type(body.get("schemaVersion")) is not int or body["schemaVersion"] != (2 if fcm else 1)
                 or not is_finite_real(body["timestamp"])
                 or not -10 <= now - body["timestamp"] <= 120
                 or any(type(body[k]) is not bool for k in ("enabled", "quietHours", "sound"))
                 or body["language"] not in PUSH_TEXTS
-                or body["environment"] not in ("development", "production")
+                or (not fcm and body["environment"] not in ("development", "production"))
                 or any(type(body[k]) is not int or not 0 <= body[k] < 1440 for k in ("quietStart", "quietEnd"))):
                 return principal, receipt
             zone = body["timeZone"]
@@ -204,21 +228,30 @@ class PushService:
                 or any(not isinstance(r, str) or len(r) > 128 or self.feed.get(r) is None for r in routes)):
                 return principal, receipt
             token = body.get("token", "")
-            if not isinstance(token, str) or (token and (not re.fullmatch(r"[0-9a-f]{2,2048}", token) or len(token) % 2 != 0)) or (body["enabled"] and not token):
+            valid_token = isinstance(token, str) and (
+                (len(token) <= 4096 and all(33 <= ord(c) <= 126 for c in token)) if fcm
+                else (not token or bool(re.fullmatch(r"[0-9a-f]{2,2048}", token)) and len(token) % 2 == 0))
+            if not valid_token or (body["enabled"] and not token):
                 return principal, receipt
-            if body["environment"] != self.config.environment and self.config.enabled:
+            if not fcm and body["environment"] != self.config.environment and self.config.enabled:
                 receipt["code"] = "environment"
                 return principal, receipt
             # Unicamente se persisten campos del contrato, nunca campos arbitrarios.
             fields = ("enabled", "quietHours", "sound", "language", "environment", "quietStart",
                       "quietEnd", "timeZone", "pauseUntil", "mutedDays", "routes", "token")
             clean = {k: body.get(k, "") for k in fields}
+            if fcm:
+                clean.pop("environment")
+                clean.update(provider="fcm", platform="android", packageName=self.config.fcm_package)
             with self.lock:
                 previous = self.db.execute("SELECT revision,body,added FROM devices WHERE principal=? AND device=?", (principal, device)).fetchone()
                 if previous and revision < previous[0]:
                     receipt["code"] = "stale"
                     return principal, receipt
                 old = json.loads(previous[1]) if previous else {}
+                if previous and old.get("provider", "apns") != clean.get("provider", "apns"):
+                    receipt["code"] = "provider"
+                    return principal, receipt
                 if previous and revision == previous[0] and old != clean:
                     receipt["code"] = "stale"
                     return principal, receipt
@@ -272,7 +305,7 @@ class PushService:
             devices = self.db.execute("SELECT principal,device,body,added,lease FROM devices WHERE lease>?", (now,)).fetchall()
             for principal, device, raw, added_raw, lease in devices:
                 settings, added = json.loads(raw), json.loads(added_raw)
-                if settings["environment"] != self.config.environment:
+                if self._provider_for(settings) is None:
                     continue
                 for alert in fresh:
                     if alert["routeId"] not in added or alert["confirmedAt"] < added[alert["routeId"]]:
@@ -294,7 +327,8 @@ class PushService:
             except Exception:
                 # No volcar excepciones que puedan contener URLs con tokens.
                 self.provider_failed = True
-                logger.error("APNs detenido por un error interno; revisar configuracion y reiniciar")
+                self.fcm_failed = True
+                logger.error("Worker push detenido por un error interno; revisar configuración y reiniciar")
             self.wake.wait(1)
             self.wake.clear()
 
@@ -308,8 +342,9 @@ class PushService:
             key = (principal, device, event_id)
             registration = self.db.execute("SELECT body,lease FROM devices WHERE principal=? AND device=?", (principal, device)).fetchone()
             settings = json.loads(registration[0]) if registration else None
+            provider = self._provider_for(settings) if settings else None
             if (expires <= now or not registration or registration[1] <= now or not permits(settings, now)
-                or event_id is None or json.loads(raw)["routeId"] not in settings["routes"] or not settings["token"]):
+                or provider is None or event_id is None or json.loads(raw)["routeId"] not in settings["routes"] or not settings["token"]):
                 self.db.execute("UPDATE deliveries SET state='skipped' WHERE principal=? AND device=? AND event=?", key)
                 self.db.commit()
                 return True
@@ -317,7 +352,7 @@ class PushService:
             self.db.commit()
             self._retry_claims.add(key)
         try:
-            result = self.provider.send(settings["token"], json.loads(raw), settings)
+            result = provider.send(settings["token"], json.loads(raw), settings)
         except BaseException:
             with self.lock:
                 self._retry_claims.discard(key)
@@ -325,7 +360,7 @@ class PushService:
         with self.lock:
             can_requeue = key in self._retry_claims
             self._retry_claims.discard(key)
-            # Solo se reintentan rechazos explicitos temporales de Apple.
+            # Solo se reintentan rechazos explícitos; un timeout queda incierto.
             retry = can_requeue and result == "retry" and attempts < 3 and expires > time.time() + 30
             self.db.execute("UPDATE deliveries SET state=?,due=? WHERE principal=? AND device=? AND event=?",
                             ("pending" if retry else result, time.time() + 30 * 2 ** attempts, *key))
@@ -338,8 +373,11 @@ class PushService:
                         updated["token"] = ""
                         self.db.execute("UPDATE devices SET body=? WHERE principal=? AND device=?", (json.dumps(updated), principal, device))
             if result == "provider_error":
-                self.provider_failed = True
-                logger.error("APNs rechazo la configuracion del proveedor; envio detenido")
+                if settings.get("provider", "apns") == "fcm":
+                    self.fcm_failed = True
+                else:
+                    self.provider_failed = True
+                logger.error("Un proveedor rechazó su configuración; ese canal queda detenido")
             self.db.commit()
         return True
 
@@ -352,4 +390,6 @@ class PushService:
         if not self.thread or not self.thread.is_alive():
             if self.provider:
                 self.provider.close()
+            if self.fcm_provider:
+                self.fcm_provider.close()
             self.db.close()

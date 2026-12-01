@@ -22,8 +22,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Imagen optativa del proveedor: docker build --build-arg WITH_APNS=1 ...
 # No se copia ni se genera una clave Apple durante la construccion.
 ARG WITH_APNS=0
-COPY requirements-push.txt ./
-RUN if [ "$WITH_APNS" = "1" ]; then pip install --no-cache-dir -r requirements-push.txt; fi
+ARG WITH_FCM=0
+COPY requirements-push.txt requirements-fcm.txt ./
+RUN if [ "$WITH_FCM" = "1" ]; then pip install --no-cache-dir -r requirements-fcm.txt; \
+    elif [ "$WITH_APNS" = "1" ]; then pip install --no-cache-dir -r requirements-push.txt; fi
 
 COPY rutautp_backend ./rutautp_backend
 

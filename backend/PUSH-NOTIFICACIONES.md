@@ -79,6 +79,25 @@ escribir el registro en `backend/data`. Para Docker, construir la imagen con
 del Compose del operador y montar la clave como archivo de solo lectura. El
 Compose existente permanece sin APNs; no monta secretos ni activa envíos.
 
+## Android mediante FCM
+
+El mismo backend admite avisos Android mediante FCM. Comparte el registro
+MQTT/TLS, las reglas de elegibilidad y el worker con APNs. El registro iOS
+conserva el esquema 1. Android usa el esquema 2, con proveedor, plataforma
+y paquete verificados por el servidor.
+
+Para habilitar FCM, registrar el APK en el proyecto Firebase y configurarlo
+con su `google-services.json`. En el servidor, instalar
+`requirements-fcm.txt` o construir la imagen con `--build-arg WITH_FCM=1`.
+Proporcionar Application Default Credentials (ADC) al usuario del servicio y
+definir `FCM_ENABLED=1`, `FCM_PROJECT_ID` y `FCM_ANDROID_PACKAGE`. La
+identidad del servidor queda fuera de Git y del APK. APNs se configura de
+forma independiente. El ejemplo mantiene ambos proveedores desactivados.
+
+Las posiciones y los avisos en pantalla ya usan los mismos canales MQTT y
+el mismo GTFS para ambas plataformas. FCM y APNs entregan avisos remotos
+incluso cuando la app está desconectada del broker.
+
 ## Reglas del broker
 
 En Mosquitto están añadidas a `mqtt/config/acl.example`. En EMQX, configurar
