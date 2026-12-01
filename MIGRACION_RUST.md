@@ -57,9 +57,11 @@ Separar modelos de dominio de modelos de presentación, mover parser y reglas pu
 
 Documentar la generación de bindings, compilación por arquitectura, actualización fijada de UniFFI, errores FFI, concurrencia y depuración. Confirmar que el esquema iOS sigue compilando y que el usuario puede volver a la implementación Swift si un área falla.
 
-### Fase 6 — Preparación Android (sin implementar ahora)
+### Fase 6 — Base Android (esqueleto inicial implementado)
 
-Conservar la misma interfaz de dominio neutral y generar bindings Kotlin cuando se autorice un proyecto Android. En esa etapa se decidirán ABI, Gradle, minSdk, permisos y adapters Android. Esta fase no añade app Kotlin ni Jetpack Compose en el alcance actual.
+Existe una app Kotlin/Jetpack Compose en `android/`, con Gradle Wrapper, navegación compacta/adaptable, tema claro/oscuro derivado de los tokens iOS, permisos de ubicación, Google Maps Compose con fallback local, contratos de dominio para ubicación/rutas y binding Kotlin UniFFI. La regla de caminata directa ya vive en Rust y la consumen iOS y Android.
+
+Esta base no equivale a la migración funcional completa. GTFS, planificación de itinerarios, almacenamiento, tracking, notificaciones y servicios de comunidad todavía requieren adapters y portado por fases. Los binarios Android se compilan para cuatro ABI mediante `tools/build-rust-android.sh`; requieren JDK 17, SDK/NDK y targets Rust instalados. El mapa real requiere una clave Google Maps configurada fuera del repositorio.
 
 ## Riesgos a controlar
 
@@ -72,3 +74,5 @@ Conservar la misma interfaz de dominio neutral y generar bindings Kotlin cuando 
 ## Próximo paso concreto
 
 Ejecutar en un simulador la suite XCTest del motor, y luego continuar con `PolylineMatching` y `RouteCandidateMatcher` usando las pruebas Swift actuales como contrato de comportamiento.
+
+Para Android, conectar un proveedor de ubicación, importar el catálogo GTFS y portar el planificador de itinerarios a modelos de dominio compartidos antes de habilitar el formulario de rutas.

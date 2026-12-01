@@ -15,6 +15,7 @@
 		0B5EA11C0E2F4D7B8C9A1F02 /* HistorialBusqueda.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5EA11C0E2F4D7B8C9A1F01 /* HistorialBusqueda.swift */; };
 		0B5EA11C0E2F4D7B8C9A1F04 /* BuscarDestinoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5EA11C0E2F4D7B8C9A1F03 /* BuscarDestinoSheet.swift */; };
 		0B5EA0F773C8FC73CCC098FF /* ConectividadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5EC787B38980FFB28A7D4D /* ConectividadService.swift */; };
+		C0FFEE000000000000000201 /* BusinessRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE000000000000000202 /* BusinessRules.swift */; };
 		0B5E2D685A03A67B2956522F /* VisorFotoComunidad.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5E9AE1D4156625A93D5106 /* VisorFotoComunidad.swift */; };
 		0B5EB7D9C4293BF5B3CD5540 /* ReportarPublicacionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B5E79C7067CE0444D03ADA6 /* ReportarPublicacionSheet.swift */; };
 		F7A193280B384C919C88D805 /* Transportes3DCargaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43744B2B80C744B68BE6EBC3 /* Transportes3DCargaTests.swift */; };
@@ -336,6 +337,7 @@
 		0B5EA11C0E2F4D7B8C9A1F01 /* HistorialBusqueda.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistorialBusqueda.swift; sourceTree = "<group>"; };
 		0B5EA11C0E2F4D7B8C9A1F03 /* BuscarDestinoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuscarDestinoSheet.swift; sourceTree = "<group>"; };
 		0B5EC787B38980FFB28A7D4D /* ConectividadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConectividadService.swift; sourceTree = "<group>"; };
+		C0FFEE000000000000000202 /* BusinessRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusinessRules.swift; sourceTree = "<group>"; };
 		0B5E9AE1D4156625A93D5106 /* VisorFotoComunidad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisorFotoComunidad.swift; sourceTree = "<group>"; };
 		0B5E79C7067CE0444D03ADA6 /* ReportarPublicacionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportarPublicacionSheet.swift; sourceTree = "<group>"; };
 		43744B2B80C744B68BE6EBC3 /* Transportes3DCargaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transportes3DCargaTests.swift; sourceTree = "<group>"; };
@@ -1107,6 +1109,7 @@
 		0A8004EF300AD9FE004E1676 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				C0FFEE000000000000000202 /* BusinessRules.swift */,
 				0B5EC787B38980FFB28A7D4D /* ConectividadService.swift */,
 				D5C8B80F46754BEE8B334245 /* Notificaciones */,
 				79A3921D361B44938F8FF652 /* Community */,
@@ -1474,6 +1477,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0FFEE000000000000000201 /* BusinessRules.swift in Sources */,
 				DEAA00000000000000000001 /* ../../bindings/generated/ios/rutautp_core.swift in Sources */,
 				0B5E2FCEAE91F17E842A8B9B /* RespaldoDatos.swift in Sources */,
 				0B5E184EFE00A5D3BDB6544C /* BusquedaLocalDestinos.swift in Sources */,

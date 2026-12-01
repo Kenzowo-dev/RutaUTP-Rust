@@ -1,3 +1,7 @@
+[bindings.kotlin]
+android = true
+kotlin_target_version = "2.4.21"
+
 [bindings.swift.rename]
 DetectedMotionActivity = "RustDetectedMotionActivity"
 PassengerDetectionDecision = "RustPassengerDetectionDecision"

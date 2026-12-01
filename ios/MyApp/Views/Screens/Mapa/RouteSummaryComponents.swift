@@ -82,8 +82,7 @@ struct RouteJourneyLines: View {
 
 // MARK: - Caminata directa
 
-/// Destino a `MapaViewModel.radioCaminataDirecta` o menos en línea recta: no
-/// tiene sentido tomar micro y la guía propone ir a pie.
+/// Destino dentro del umbral Rust de caminata directa: la guía propone ir a pie.
 struct CaminataDirecta {
     /// Del usuario al destino; por las calles de Directions o, sin ellas, recto.
     let coordenadas: [CLLocationCoordinate2D]
@@ -100,7 +99,9 @@ struct CaminataDirecta {
 
     static func convieneCaminar(desde origen: CLLocationCoordinate2D,
                                 hasta destino: CLLocationCoordinate2D) -> Bool {
-        PolylineMatching.distanceMeters(origen, destino) <= MapaViewModel.radioCaminataDirecta
+        BusinessRules.convieneCaminar(
+            distanceMeters: PolylineMatching.distanceMeters(origen, destino)
+        )
     }
 
     init(origen: CLLocationCoordinate2D, destino: CLLocationCoordinate2D, ruta: CalculatedRoute?) {

@@ -12,6 +12,8 @@ cargo run --locked -p uniffi-bindgen -- generate --library target/debug/librutau
 ```
 
 Al cambiar la interfaz UniFFI, actualizar en el mismo commit los tres archivos generados en `bindings/generated/ios/`. Cargo escribe la biblioteca que se usa para generarlos en `target/`.
+
+La salida Kotlin para Android se genera en `bindings/generated/android/` desde la misma biblioteca. `core/uniffi.toml` configura el cleaner de Android y la versión Kotlin objetivo. El módulo Android incluye esa salida como fuente y usa JNA; los binarios `.so` se compilan por ABI con `tools/build-rust-android.sh`.
 Los archivos del repositorio se guardan sin espacios al final de línea y con un solo salto final.
 
 Xcode invoca `tools/build-rust-ios.sh` en cada build para que Cargo detecte los cambios de Rust. La biblioteca estática y las cabeceras se copian al directorio de productos de la configuración y el SDK activos en DerivedData. Cargo reutiliza sus resultados en `target/` o en el directorio indicado por `CARGO_TARGET_DIR`. Instalar el target Rust correspondiente: `aarch64-apple-ios` para dispositivo, `aarch64-apple-ios-sim` para simulador ARM o `x86_64-apple-ios` para simulador Intel.

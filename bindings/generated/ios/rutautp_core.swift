@@ -1206,6 +1206,18 @@ public func coreVersion() -> String  {
     )
 })
 }
+/**
+ * Indica cuándo la distancia directa hace preferible caminar al transporte.
+ * Distancias negativas y no finitas se consideran inválidas.
+ */
+public func shouldRecommendWalking(distanceMeters: Double) -> Bool  {
+    return try!  FfiConverterBool.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_rutautp_core_fn_func_should_recommend_walking(
+        FfiConverterDouble.lower(distanceMeters),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -1223,6 +1235,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.contractVersionMismatch
     }
     if (uniffi_rutautp_core_checksum_func_core_version() != 15471) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_rutautp_core_checksum_func_should_recommend_walking() != 59791) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_rutautp_core_checksum_method_passengerdetectionengine_duplicate() != 54545) {

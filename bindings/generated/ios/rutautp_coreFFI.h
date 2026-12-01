@@ -284,6 +284,11 @@ RustBuffer uniffi_rutautp_core_fn_func_core_version(RustCallStatus *_Nonnull out
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_FN_FUNC_SHOULD_RECOMMEND_WALKING
+#define UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_FN_FUNC_SHOULD_RECOMMEND_WALKING
+int8_t uniffi_rutautp_core_fn_func_should_recommend_walking(double distance_meters, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_FFI_RUTAUTP_CORE_RUSTBUFFER_ALLOC
 #define UNIFFI_FFIDEF_FFI_RUTAUTP_CORE_RUSTBUFFER_ALLOC
 RustBuffer ffi_rutautp_core_rustbuffer_alloc(uint64_t size, RustCallStatus *_Nonnull out_status
@@ -547,6 +552,12 @@ void ffi_rutautp_core_rust_future_complete_void(uint64_t handle, RustCallStatus 
 #ifndef UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_CHECKSUM_FUNC_CORE_VERSION
 #define UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_CHECKSUM_FUNC_CORE_VERSION
 uint16_t uniffi_rutautp_core_checksum_func_core_version(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_CHECKSUM_FUNC_SHOULD_RECOMMEND_WALKING
+#define UNIFFI_FFIDEF_UNIFFI_RUTAUTP_CORE_CHECKSUM_FUNC_SHOULD_RECOMMEND_WALKING
+uint16_t uniffi_rutautp_core_checksum_func_should_recommend_walking(void
 
 );
 #endif

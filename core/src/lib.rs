@@ -7,6 +7,7 @@ uniffi::setup_scaffolding!();
 pub mod errors;
 pub mod models;
 pub mod repositories;
+pub mod routing;
 pub mod services;
 pub mod utils;
 
@@ -19,4 +20,5 @@ pub use models::{
     DetectedMotionActivity, PassengerDetectionDecision, PassengerDetectionSample,
     PassengerDetectionState, PassengerDetectionThresholds,
 };
+pub use routing::should_recommend_walking;
 pub use services::PassengerDetectionEngine;

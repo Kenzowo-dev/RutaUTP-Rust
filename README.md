@@ -1,6 +1,6 @@
 # Ruta UTP Trujillo
 
-Aplicación nativa para iOS orientada a estudiantes de la UTP en Trujillo. Permite consultar recorridos de transporte público, buscar destinos, guardar lugares y seguir el avance de un viaje.
+Aplicación móvil nativa para estudiantes de la UTP en Trujillo. iOS contiene la experiencia funcional principal; Android ya cuenta con una base Kotlin/Compose para iniciar el portado visual y de servicios por etapas.
 
 El proyecto combina mapas y ubicación del dispositivo con un feed GTFS local. Puede mostrar una flota de demostración o posiciones estimadas por el backend MQTT a partir de observaciones de ubicación de pasajeros vinculadas a una sesión de viaje y a una cuenta MQTT autenticada. Las publicaciones comunitarias y los pagos siguen sin backend.
 
@@ -40,12 +40,16 @@ Para configurar los targets Rust en una máquina nueva:
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 ```
 
+### Android
+
+La app Android inicial vive en `android/` y usa Kotlin, Jetpack Compose, Material 3 y Google Maps Compose. Requiere Android Studio, JDK 17 y SDK Platform 36. Abre la carpeta `android/` en Android Studio o consulta [android/README.md](android/README.md) para configurar la clave opcional de Maps y compilar el core Rust para Android.
+
 ## Funcionalidades y estado
 
 | Área | Implementación actual |
 | --- | --- |
 | Bienvenida | Entrada a la aplicación. |
-| Mapa | MapKit, GPS del usuario, búsqueda de direcciones y lugares, destinos guardados y líneas cercanas. Sin MQTT usa buses simulados; con MQTT muestra posiciones estimadas por el backend y las identifica como **EN VIVO**. |
+| Mapa | iOS: MapKit, GPS del usuario, búsqueda de direcciones y lugares, destinos guardados y líneas cercanas. Sin MQTT usa buses simulados; con MQTT muestra posiciones estimadas por el backend y las identifica como **EN VIVO**. Android: navegación y superficie inicial de Google Maps listas; la integración de ubicación/rutas está pendiente. |
 | Contribución IoT | Con consentimiento explícito, combina GPS y Core Motion para detectar un viaje y publicar observaciones de ubicación vinculadas a la cuenta MQTT y a una sesión mientras la app está en primer plano. |
 | Rutas | Catálogo GTFS, búsqueda por línea/empresa/recorrido, filtro de paraderos cercanos, detalle y exploración del recorrido. |
 | Navegación de una línea | Seguimiento del usuario sobre el recorrido GTFS, progreso, próximo paradero y modo de simulación. |
@@ -92,7 +96,7 @@ ios/MyApp/
   Tests/                         Pruebas XCTest y de interfaz
   RutaUTP.xcodeproj/             Proyecto y esquema de Xcode
 
-android/app/                     Preparado para la futura app Kotlin/Compose
+android/                          App Kotlin/Compose, tema, navegación y adapters iniciales
 gtfs/                            Feed GTFS estático empaquetado
 senias/                          Manifiesto y clips por idioma
 ThirdPartyNotices/               Procedencia y licencias de terceros
