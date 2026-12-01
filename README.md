@@ -12,7 +12,16 @@ El proyecto combina mapas y ubicación del dispositivo con un feed GTFS local. P
 - CocoaMQTT 2.4.0, fijado mediante Swift Package Manager.
 - El proyecto usa el modo de lenguaje Swift 5 (`SWIFT_VERSION = 5.0`).
 
-Abrir `ios/MyApp/RutaUTP.xcodeproj`, seleccionar el esquema **RutaUTP** y ejecutar en un simulador o iPhone. Para un dispositivo físico, configurar el equipo de firma en **Signing & Capabilities**. La cámara necesita un dispositivo con cámara disponible; en el simulador se puede utilizar la biblioteca de fotos.
+### Clonar y preparar el proyecto
+
+```sh
+git clone https://github.com/Kenzowo-dev/RutaUTP-Rust.git
+cd RutaUTP-Rust
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+cargo test --locked -p rutautp-core
+```
+
+Abre `ios/MyApp/RutaUTP.xcodeproj` en Xcode para compilar y ejecutar la app. Para un simulador, selecciona **RutaUTP** y un simulador disponible. Para un iPhone, cada colaborador debe elegir su propio equipo y configurar su Bundle Identifier en **Signing & Capabilities**. El script de Xcode localiza Cargo en `~/.cargo/bin`, incluso cuando Xcode se abre desde Finder. La cámara necesita un dispositivo con cámara disponible; en el simulador se puede utilizar la biblioteca de fotos.
 
 Desde la raíz del repositorio, compilar para simulador sin firma:
 
