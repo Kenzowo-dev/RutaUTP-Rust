@@ -7,6 +7,8 @@
 //  - Header con botón de menú y título "Mapa".
 //  - Panel de búsqueda con TextField funcional y chips de destino.
 //  - Al seleccionar destino: mapa hace zoom + traza la ruta con buses animados.
+//  - Con ruta o viaje: negocios con cupón junto al recorrido; su ficha se
+//    abre en una hoja y el cupón se guarda en Mis cupones.
 //  - Bottom panel con botón REPORTAR y cards de buses.
 //
 
@@ -50,8 +52,8 @@ private struct MapaScreenContent: View {
     @State private var boardingReminderRoute = 0
     /// Selector de destino en el mapa para el acceso con VoiceOver.
     @State private var showElegirEnMapa = false
-    @State private var showDestinosGuardados = false
     @State private var showRouteAlternatives = false
+    @State private var mostrarLeyenda = false
     @State private var routeDetailsPresented = false
     /// El punto central se confirma al dejar de mover el mapa durante un segundo.
     @State private var modoColocarMarcador = false
@@ -65,7 +67,8 @@ private struct MapaScreenContent: View {
     /// Solo cambia al cruzar el umbral de zoom de los avisos: así el mapa no
     /// se redibuja en cada gesto de la cámara.
     @State private var mapaAcercado = false
-    @FocusState private var campoEnfocado: Bool
+    /// Hoja «Buscar destino», abierta desde la barra del buscador.
+    @State private var mostrarBuscador = false
 
     @State private var cameraPosition: MapCameraPosition = .region(
         MapaViewModel.regionDeReferencia(TransporteApp.referenciaInicio)
@@ -103,13 +106,17 @@ private struct MapaScreenContent: View {
         modoColocarMarcador || vm.buscandoItinerarioInicial || viajeActivo
     }
 
-    private var mostrandoRuta: Bool { vm.itinerario != nil }
+    private var mostrandoRuta: Bool { vm.mostrandoGuia }
     private var mostrarNavegacionPrincipal: Bool {
         vm.busquedaResultado == nil && !mostrandoRuta && !viajeActivo &&
         !modoColocarMarcador && !vm.buscandoItinerarioInicial
     }
     private var viajeActivo: Bool {
         trackingCoordinator.isEnabled && trackingCoordinator.selectedTripRoute != nil
+    }
+
+    private var rutaViajeVisible: DetectionRouteGeometry? {
+        viajeActivo ? trackingCoordinator.selectedTripRoute : nil
     }
 
     var body: some View {
@@ -124,12 +131,11 @@ private struct MapaScreenContent: View {
             // ── MAPA DE FONDO (iOS 17+ MapKit con MapPolyline) ──
             TransitMapCanvas(
                 vm: vm,
-                rutaViaje: viajeActivo ? trackingCoordinator.selectedTripRoute : nil,
+                rutaViaje: rutaViajeVisible,
                 cameraPosition: $cameraPosition,
                 marcadorUsuario: marcadorUsuario,
                 marcadorEsDestinoActual: marcadorEsDestinoActual,
                 modoColocarMarcador: modoColocarMarcador,
-                campoEnfocado: $campoEnfocado,
                 onCameraChange: actualizarCamaraVisible,
                 onPlacementPointChange: actualizarPuntoVisible,
                 onCameraEnd: {
@@ -139,6 +145,11 @@ private struct MapaScreenContent: View {
                 mapaAcercado: mapaAcercado
             )
             .accessibilityHidden(mostrarDrawer || (vm.calculandoItinerario && !viajeActivo))
+            // VoiceOver: el mapa ocupa toda la pantalla desde arriba y se leía
+            // antes que el encabezado, con cada micro, paradero, negocio y lugar
+            // de Apple. Va después de los controles: el primer elemento es el
+            // botón del menú, como en una barra de navegación.
+            .accessibilitySortPriority(-1)
 
             // ── UI FLOTANTE ──
             VStack(spacing: 0) {
@@ -153,9 +164,8 @@ private struct MapaScreenContent: View {
                     // resuelto: a partir de ahí mandan la guía del viaje, el
                     // panel de transportes y los accesos al mapa. El buscador
                     // vuelve al limpiar la ruta (la X de la guía).
-                    if vm.itinerario == nil {
-                        MapSearchPanel(vm: vm, campoEnfocado: $campoEnfocado,
-                                       showDestinosGuardados: $showDestinosGuardados)
+                    if !vm.mostrandoGuia {
+                        MapSearchPanel(vm: vm, mostrarBuscador: $mostrarBuscador)
                             .padding(.horizontal, 16)
                             .padding(.top, 12)
                             .transition(.opacity)
@@ -166,7 +176,6 @@ private struct MapaScreenContent: View {
                             cancelarPreguntaDeViaje()
                             showBoardingConfirmation = true
                         }, onShowAlternatives: {
-                            campoEnfocado = false
                             vm.cancelarSeleccionAlternativa()
                             showRouteAlternatives = true
                         }, onDetailsPresentationChange: { presented in
@@ -215,7 +224,7 @@ private struct MapaScreenContent: View {
             }
             .animation(animacionPaneles, value: panelesRetirados)
             // Entrada/salida del buscador según haya o no itinerario resuelto.
-            .animation(animacionPaneles, value: vm.itinerario != nil)
+            .animation(animacionPaneles, value: vm.mostrandoGuia)
             .accessibilityHidden(mostrarDrawer)
 
             if viajeActivo {
@@ -279,7 +288,7 @@ private struct MapaScreenContent: View {
         .animation(animacionPaneles, value: vm.buscandoItinerarioInicial)
         .modifier(CambiosRutaEnMapaModifier(
             vm: vm,
-            rutaViaje: viajeActivo ? trackingCoordinator.selectedTripRoute : nil,
+            rutaViaje: rutaViajeVisible,
             activo: pantallaVisible && scenePhase == .active,
             locationService: vm.sharedLocationService,
             alEnviarDesvio: { trackingCoordinator.descartarDesvio() }))
@@ -290,12 +299,13 @@ private struct MapaScreenContent: View {
             vm.iniciarGPS()
             vm.refrescarDestinos() // chips: refleja lo guardado en Guardado
             consumirDestinoPendiente()
+            vm.prepararNegociosEnRuta(rutaViaje: rutaViajeVisible)
         }
         .onDisappear {
             pantallaVisible = false
             tareaCamara?.cancel()
             tareaCamara = nil
-            campoEnfocado = false
+            mostrarBuscador = false
             vm.actualizarActividadVisual(false)
             cancelarPreguntaDeViaje()
             confirmacionMarcador?.cancel()
@@ -308,16 +318,24 @@ private struct MapaScreenContent: View {
                 confirmacionMarcador?.cancel()
                 modoColocarMarcador = false
                 boardingReminderTask?.cancel()
-            } else if boardingReminderDate != nil {
+            } else {
+                vm.retirarOfertasVencidas()
+                guard boardingReminderDate != nil else { return }
                 // Si venció mientras la app no estaba activa, dar un momento al volver.
                 iniciarEsperaDeViaje(minimumDelay: 3)
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            vm.retirarOfertasVencidas()
         }
         .onChange(of: router.destinoPendiente) { _, _ in
             consumirDestinoPendiente()
         }
         .onChange(of: trackingCoordinator.tripStartedAt, initial: true) { _, _ in
             prepararVistaDeViaje()
+        }
+        .onChange(of: rutaViajeVisible?.id) { _, _ in
+            vm.prepararNegociosEnRuta(rutaViaje: rutaViajeVisible)
         }
         .onChange(of: viajeActivo) { _, active in
             vm.actualizarActividadVisual(pantallaVisible && scenePhase == .active && !active)
@@ -356,7 +374,7 @@ private struct MapaScreenContent: View {
             if !marcadorEsDestinoActual { marcadorUsuario = nil }
             // Una respuesta cacheada puede instalar la guía en el mismo render.
             // Conservar entonces el encuadre completo y su recordatorio nuevo.
-            guard vm.itinerario == nil else { return }
+            guard !vm.mostrandoGuia else { return }
             cancelarPreguntaDeViaje()
             moverCamara(.region(vm.region))
         }
@@ -374,7 +392,7 @@ private struct MapaScreenContent: View {
         }
         .onChange(of: encuadreRegion) { _, _ in
             // Los destinos tienen su propio evento; no repetirlo por cada eje.
-            guard !viajeActivo, vm.itinerario == nil, vm.busquedaResultado == nil else { return }
+            guard !viajeActivo, !vm.mostrandoGuia, vm.busquedaResultado == nil else { return }
             moverCamara(.region(vm.region))
         }
         .onChange(of: vm.recentrarToken) { _, _ in
@@ -397,6 +415,12 @@ private struct MapaScreenContent: View {
         .sheet(isPresented: $showRouteAlternatives) {
             RouteAlternativesSheet(vm: vm)
         }
+        .sheet(isPresented: $mostrarLeyenda) {
+            MapaLeyendaSheet(vm: vm)
+        }
+        .sheet(item: $vm.hojaNegocios) { entrada in
+            NegociosEnRutaSheet(vm: vm, entrada: entrada)
+        }
         .sheet(isPresented: $showReportarSheet) {
             // La ruta del itinerario calculado entra ya seleccionada: si el
             // usuario acaba de buscar cómo llegar y luego reporta un cambio,
@@ -404,19 +428,16 @@ private struct MapaScreenContent: View {
             // un paso que soloServía para equivocarse.
             ReportarSheet(initialRouteID: trackingCoordinator.selectedTripRoute?.id ?? vm.itinerario?.route.id,
                           locationService: vm.sharedLocationService)
-                .presentationDetents([.medium, .large])
+                // Alto completo: la alerta pide qué pasó, dónde y cuándo.
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $showDestinosGuardados, onDismiss: { vm.refrescarDestinos() }) {
-            DestinosGuardadosSheet(onSeleccionar: { lugar in
-                guard let coordenada = lugar.coordinate, CLLocationCoordinate2DIsValid(coordenada) else { return }
-                showDestinosGuardados = false
-                campoEnfocado = false
-                marcadorUsuario = nil
-                vm.seleccionarLugar(titulo: lugar.nombre, coordenada: coordenada)
-            }, onAdministrarParaderos: {
-                showDestinosGuardados = false
-                router.navigate(to: .seguridad)
-            })
+        // Buscar destino desde el historial o las sugerencias disponibles.
+        .sheet(isPresented: $mostrarBuscador) {
+            BuscarDestinoSheet(vm: vm) { destino in
+                mostrarBuscador = false
+                aplicar(destino)
+            }
         }
         .fullScreenCover(isPresented: $showElegirEnMapa) {
             ElegirDestinoEnMapa(
@@ -439,11 +460,28 @@ private struct MapaScreenContent: View {
         cancelarPreguntaDeViaje()
         confirmacionMarcador?.cancel()
         modoColocarMarcador = false
-        campoEnfocado = false
+        mostrarBuscador = false
         vm.busSeleccionado = nil
         // No repetir el aviso cuando se vuelve al mapa durante un viaje existente.
         mostrarAvisoViaje = Date().timeIntervalSince(inicio) < 6
         vm.actualizarActividadVisual(false)
+    }
+
+    /// Aplica un destino de la hoja de búsqueda con los mismos métodos que
+    /// usaba el buscador del mapa: misma cámara, ruta e historial.
+    private func aplicar(_ destino: DestinoBuscado) {
+        switch destino {
+        case .texto(let texto):
+            // La barra muestra lo buscado mientras llega el resultado.
+            vm.textoBusqueda = texto
+            vm.buscarTexto(texto)
+        case .sugerencia(let sugerencia):
+            vm.seleccionarSugerencia(sugerencia)
+        case .local(let sugerencia):
+            vm.seleccionarSugerenciaLocal(sugerencia)
+        case .reciente(let lugar):
+            vm.seleccionarDelHistorial(lugar)
+        }
     }
 
     private func finalizarVistaDeViaje() {
@@ -484,8 +522,8 @@ private struct MapaScreenContent: View {
                     }
                     // Mantener el recordatorio pendiente sin interrumpir otras pantallas.
                     guard scenePhase == .active else { return }
-                    if !showReportarSheet && !showElegirEnMapa && !showDestinosGuardados && !showRouteAlternatives && !routeDetailsPresented && !mostrarDrawer && !modoColocarMarcador
-                        && vm.busSeleccionado == nil && !campoEnfocado {
+                    if !showReportarSheet && !showElegirEnMapa && !showRouteAlternatives && !routeDetailsPresented && !mostrarDrawer && !modoColocarMarcador
+                        && vm.busSeleccionado == nil && vm.hojaNegocios == nil && !mostrarBuscador {
                         boardingReminderDate = nil
                         showBoardingConfirmation = true
                         return
@@ -528,12 +566,30 @@ private struct MapaScreenContent: View {
             botonReportar.frame(minHeight: 44)
             Spacer(minLength: 12)
             VStack(spacing: 10) {
+                botonLeyenda
                 botonColocarMarcador
                 botonMiUbicacion
             }
         }
         .frame(minHeight: 44)
         .padding(.horizontal, 20)
+    }
+
+    // MARK: - Leyenda
+
+    /// Abre la leyenda del mapa. Comparte círculo con el marcador para que los
+    /// tres controles de la derecha se lean como un solo grupo.
+    private var botonLeyenda: some View {
+        Button {
+            AppHaptics.impact(.light)
+            mostrarLeyenda = true
+        } label: {
+            IconoControlMapa(simbolo: "questionmark")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(L.t("Leyenda del mapa", "Map legend"))
+        .accessibilityHint(L.t("Explica qué significa cada símbolo del mapa",
+                               "Explains what each map symbol means"))
     }
 
     // MARK: - Botón Mi Ubicación (centra el mapa en el GPS real)
@@ -553,7 +609,6 @@ private struct MapaScreenContent: View {
     /// se retira la interfaz y el punto se fija automáticamente al detenerse.
     private var botonColocarMarcador: some View {
         Button {
-            campoEnfocado = false
             if voiceOverOn {
                 showElegirEnMapa = true
                 return
@@ -573,17 +628,7 @@ private struct MapaScreenContent: View {
             moverCamara(.region(enfoque))
             AppHaptics.impact(.light)
         } label: {
-            Image(systemName: "mappin.and.ellipse")
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(Color.onSurface)
-                .frame(width: 44, height: 44)
-                .background(
-                    Circle().fill(Color.surfaceContainerLow)
-                )
-                .overlay(
-                    Circle().stroke(Color.outlineVariant.opacity(0.4), lineWidth: 0.5)
-                )
-                .shadow(color: .black.opacity(0.08), radius: 4)
+            IconoControlMapa(simbolo: "mappin.and.ellipse")
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L.t("Colocar un marcador en el mapa",
@@ -765,6 +810,124 @@ private struct MapaScreenContent: View {
         .seniable("mapa.reportar", conGesto: false)
     }
 
+}
+
+/// Lista, ficha y cupón navegan dentro de la misma hoja. La raíz recuerda si
+/// se abrió desde un pin o desde el resumen, también con el gesto de volver.
+private struct NegociosEnRutaSheet: View {
+    @Bindable var vm: MapaViewModel
+    let entrada: PaginaNegocios
+    @State private var altura: PresentationDetent
+
+    init(vm: MapaViewModel, entrada: PaginaNegocios) {
+        self.vm = vm
+        self.entrada = entrada
+        switch entrada {
+        case .lugar, .lista: _altura = State(initialValue: .large)
+        default: _altura = State(initialValue: .medium)
+        }
+    }
+
+    var body: some View {
+        NavigationStack(path: $vm.navegacionNegocios) {
+            pagina(entrada)
+                .navigationDestination(for: PaginaNegocios.self) { pagina($0) }
+        }
+        .tint(Color.appAccent)
+        .presentationDetents(entrada == .lista ? [.large] : [.medium, .large], selection: $altura)
+        .presentationDragIndicator(.visible)
+        .seguirTemaForzado()
+    }
+
+    private func pagina(_ pagina: PaginaNegocios) -> some View {
+        Group {
+            switch pagina {
+            case .lista:
+                List(vm.corredorNegocios) { oferta in
+                    NavigationLink(value: PaginaNegocios.ficha(oferta.id)) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(oferta.negocio.nombre).font(.headline)
+                            if let cupon = oferta.negocio.cupon { Text(cupon.detalle.texto) }
+                            EtiquetasOferta(negocio: oferta.negocio).foregroundStyle(.secondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                        .padding(.vertical, 4)
+                    }
+                }
+                .navigationTitle(L.t("Ofertas en ruta", "Offers along the route"))
+            case .ficha(let id):
+                if let negocio = oferta(id), let cupon = negocio.cupon {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 16) {
+                            CabeceraNegocio(negocio: negocio)
+                            NavigationLink(value: PaginaNegocios.cupon(id)) {
+                                EstructuraCupon(fondoSuperior: PaletaCupon.papel, fondoInferior: PaletaCupon.papel,
+                                                borde: Color(uiColor: .separator)) {
+                                    Text(cupon.detalle.texto)
+                                        .font(.system(.title, design: .serif, weight: .semibold))
+                                        .foregroundStyle(.primary)
+                                        .padding(20)
+                                } inferior: {
+                                    HStack {
+                                        Label(L.t("Ver cupón", "View coupon"), systemImage: "ticket")
+                                        Spacer()
+                                        Image(systemName: "arrow.right").accessibilityHidden(true)
+                                    }
+                                    .font(.headline)
+                                    .foregroundStyle(Color.appAccent)
+                                    .padding(.horizontal, 20)
+                                    .frame(minHeight: 52)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                            caminata(id: id, hasta: negocio.coordinate)
+                            Text(negocio.promoDetalle.texto)
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(20)
+                    }
+                }
+            case .cupon(let id):
+                if let negocio = oferta(id) {
+                    ScrollView { NegocioDetailCard(negocio: negocio, animarApertura: true).padding(16) }
+                        .navigationTitle(L.t("Cupón", "Coupon"))
+                }
+            case .lugar(let id):
+                if let lugar = vm.lugaresEnRuta.first(where: { $0.id == id }) {
+                    FichaLugarSheet(lugar: lugar, vm: vm)
+                }
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button(L.t("Cerrar", "Close")) { vm.hojaNegocios = nil }
+            }
+        }
+    }
+
+    private func oferta(_ id: String) -> Negocio? {
+        vm.corredorNegocios.first { $0.id == id }?.negocio
+    }
+
+    @ViewBuilder
+    private func caminata(id: String, hasta local: CLLocationCoordinate2D) -> some View {
+        if let parada = vm.origenCaminata(al: local) {
+            CaminataAlLocal(parada: parada, local: local, servicio: vm.routeService) { minutos in
+                if let minutos {
+                    Label(L.f("Aprox. {0} min a pie desde {1}", "About {0} min walk from {1}",
+                              [String(minutos), parada.nombreVisible]), systemImage: "figure.walk")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .id([String(vm.itinerarioFocusTick), id, parada.id])
+        }
+    }
 }
 
 /// Memoria del punto de selección y cámara, sin publicaciones por fotograma.

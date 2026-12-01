@@ -9,6 +9,46 @@ enum ContactoEmergencia {
     static let claveNumero = "emergencia_numero"
     static let claveAlternativo = "emergencia_numeroAlternativo"
 
+    /// Contactos que se pueden guardar. El primero conserva las claves
+    /// históricas; los demás añaden «_2» y «_3».
+    static let maximo = 3
+
+    /// Clave de un campo para la ranura indicada (0 = contacto principal).
+    static func clave(_ base: String, ranura: Int) -> String {
+        ranura == 0 ? base : base + "_\(ranura + 1)"
+    }
+
+    /// Campos de cada ranura. Sus claves figuran también en `RespaldoDatos.catalogo`.
+    private static let campos = [claveNombre, claveParentesco, claveNumero, claveAlternativo]
+
+    /// Una ranura cuenta como ocupada si tiene nombre o teléfono.
+    static func ranuraOcupada(_ ranura: Int, en defaults: UserDefaults = .standard) -> Bool {
+        [claveNombre, claveNumero].contains {
+            !(defaults.string(forKey: clave($0, ranura: ranura)) ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+    }
+
+    /// Las ranuras se mantienen contiguas: la siguiente libre es la primera vacía.
+    static func siguienteRanuraLibre(en defaults: UserDefaults = .standard) -> Int? {
+        (0..<maximo).first { !ranuraOcupada($0, en: defaults) }
+    }
+
+    /// Quita un contacto y sube los siguientes para no dejar huecos.
+    static func quitar(ranura: Int, en defaults: UserDefaults = .standard) {
+        guard (0..<maximo).contains(ranura) else { return }
+        for destino in ranura..<maximo {
+            for campo in campos {
+                let origen = clave(campo, ranura: destino + 1)
+                if destino + 1 < maximo, let valor = defaults.string(forKey: origen) {
+                    defaults.set(valor, forKey: clave(campo, ranura: destino))
+                } else {
+                    defaults.removeObject(forKey: clave(campo, ranura: destino))
+                }
+            }
+        }
+    }
+
     static func telefonoValido(_ valor: String) -> String? {
         let limpio = valor.trimmingCharacters(in: .whitespacesAndNewlines)
         guard limpio.allSatisfy({ "0123456789+()- .".contains($0) || $0 == "\u{00a0}" }),
@@ -18,6 +58,98 @@ enum ContactoEmergencia {
         guard (7...15).contains(digitos.count) else { return nil }
         return limpio.hasPrefix("+") ? "+" + digitos : digitos
     }
+
+    /// Número elegido en Contactos, listo para `telefonoValido`.
+    ///
+    /// La agenda puede guardar marcas invisibles de dirección, espacios
+    /// especiales, guiones tipográficos, dígitos de otros alfabetos o una
+    /// extensión. Con ellos el número no pasaba la validación y «Guardar
+    /// contacto» quedaba desactivado. Se conservan los dígitos y el «+»
+    /// inicial; una pausa o extensión (letra, «,», «;», «#» o «*») corta el número.
+    static func numeroDeAgenda(_ valor: String) -> String {
+        var resultado = ""
+        for caracter in valor {
+            if caracter.isNumber, let digito = caracter.wholeNumberValue, (0...9).contains(digito) {
+                resultado += String(digito)
+            } else if caracter == "+" || caracter == "＋" {
+                if resultado.isEmpty { resultado = "+" }
+            } else if resultado.contains(where: \.isNumber),
+                      caracter.isLetter || ",;#*".contains(caracter) {
+                break
+            }
+        }
+        return resultado
+    }
+}
+
+/// Campos guardados de una ranura; SwiftUI redibuja la vista al cambiar.
+struct RanuraContactoEmergencia: DynamicProperty {
+    let ranura: Int
+    @AppStorage private var nombre: String
+    @AppStorage private var parentesco: String
+    @AppStorage private var numero: String
+    @AppStorage private var alternativo: String
+
+    init(_ ranura: Int) {
+        self.ranura = ranura
+        _nombre = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveNombre, ranura: ranura))
+        _parentesco = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveParentesco, ranura: ranura))
+        _numero = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveNumero, ranura: ranura))
+        _alternativo = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveAlternativo, ranura: ranura))
+    }
+
+    var contacto: ContactoEmergenciaGuardado? {
+        let nombreLimpio = nombre.trimmingCharacters(in: .whitespacesAndNewlines)
+        let numeroLimpio = numero.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !nombreLimpio.isEmpty || !numeroLimpio.isEmpty else { return nil }
+        let principal = ContactoEmergencia.telefonoValido(numero)
+        let otro = ContactoEmergencia.telefonoValido(alternativo)
+        return ContactoEmergenciaGuardado(ranura: ranura, nombre: nombreLimpio, parentesco: parentesco,
+                                          numeroGuardado: numeroLimpio, numero: principal,
+                                          alternativo: otro == principal ? nil : otro)
+    }
+}
+
+struct ContactoEmergenciaGuardado: Identifiable, Equatable {
+    let ranura: Int
+    let nombre: String
+    let parentesco: String
+    /// Texto tal como se guardó, aunque no sea un número válido.
+    let numeroGuardado: String
+    /// Número listo para llamar, o nil si no es válido.
+    let numero: String?
+    let alternativo: String?
+
+    var id: Int { ranura }
+    var nombreVisible: String { nombre.isEmpty ? L.t("Mi contacto", "My contact") : nombre }
+    var relacion: String? {
+        guard !parentesco.isEmpty else { return nil }
+        return Parentesco(rawValue: parentesco)?.label ?? parentesco
+    }
+    var iniciales: String {
+        nombre.split(whereSeparator: \.isWhitespace).prefix(2)
+            .compactMap(\.first).map(String.init).joined().uppercased()
+    }
+}
+
+/// Los contactos guardados, en orden, con redibujo automático al editarlos.
+struct ContactosEmergenciaGuardados: DynamicProperty {
+    private var primero = RanuraContactoEmergencia(0)
+    private var segundo = RanuraContactoEmergencia(1)
+    private var tercero = RanuraContactoEmergencia(2)
+
+    var lista: [ContactoEmergenciaGuardado] {
+        [primero.contacto, segundo.contacto, tercero.contacto].compactMap { $0 }
+    }
+
+    /// Los que se pueden llamar ahora mismo.
+    var llamables: [ContactoEmergenciaGuardado] { lista.filter { $0.numero != nil } }
+}
+
+/// Ranura que abre el editor; sirve de elemento para `.sheet(item:)`.
+struct RanuraEditable: Identifiable {
+    let ranura: Int
+    var id: Int { ranura }
 }
 
 enum Parentesco: String, CaseIterable, Identifiable {
@@ -55,10 +187,12 @@ struct ContactoEmergenciaSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var textSize
-    @AppStorage(ContactoEmergencia.claveNombre) private var nombreGuardado = ""
-    @AppStorage(ContactoEmergencia.claveParentesco) private var parentescoGuardado = ""
-    @AppStorage(ContactoEmergencia.claveNumero) private var numeroGuardado = ""
-    @AppStorage(ContactoEmergencia.claveAlternativo) private var alternativoGuardado = ""
+    /// 0 es el contacto principal; 1 y 2, los adicionales.
+    private let ranura: Int
+    @AppStorage private var nombreGuardado: String
+    @AppStorage private var parentescoGuardado: String
+    @AppStorage private var numeroGuardado: String
+    @AppStorage private var alternativoGuardado: String
     @State private var nombre = ""
     @State private var parentesco = ""
     @State private var numero = ""
@@ -69,6 +203,16 @@ struct ContactoEmergenciaSheet: View {
     @FocusState private var campo: Campo?
 
     private enum Campo: Hashable { case nombre, numero, alternativo }
+
+    init(ranura: Int = 0) {
+        let ranura = min(max(ranura, 0), ContactoEmergencia.maximo - 1)
+        self.ranura = ranura
+        _nombreGuardado = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveNombre, ranura: ranura))
+        _parentescoGuardado = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveParentesco, ranura: ranura))
+        _numeroGuardado = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveNumero, ranura: ranura))
+        _alternativoGuardado = AppStorage(wrappedValue: "", ContactoEmergencia.clave(ContactoEmergencia.claveAlternativo, ranura: ranura))
+    }
+
     private var acento: Color { colorScheme == .dark ? .primaryFixed : .appPrimary }
     private var nombreLimpio: String { nombre.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var numeroValido: String? { ContactoEmergencia.telefonoValido(numero) }
@@ -127,6 +271,12 @@ struct ContactoEmergenciaSheet: View {
                                 .accessibilityLabel(L.t("Nombre del contacto", "Contact name"))
                         }
                         .padding(16)
+                        // Un contacto de la agenda sin nombre deja el botón
+                        // desactivado: se explica qué falta.
+                        if nombreLimpio.isEmpty, numeroValido != nil {
+                            errorTelefono(L.t("Escribe un nombre para guardar el contacto.",
+                                               "Enter a name to save the contact."))
+                        }
                         separador
                         VStack(alignment: .leading, spacing: 4) {
                             etiqueta(L.t("Parentesco", "Relationship"))
@@ -184,6 +334,15 @@ struct ContactoEmergenciaSheet: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color.appBackground)
+            .background {
+                PresentadorAgenda(activo: $mostrarAgenda) { nombreElegido, telefono in
+                    nombre = nombreElegido
+                    parentesco = ""
+                    alternativo = ""
+                    numero = ContactoEmergencia.numeroDeAgenda(telefono)
+                }
+                .accessibilityHidden(true)
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) { guardar }
             .navigationTitle(L.t("Mi contacto", "My contact"))
             .navigationBarTitleDisplayMode(.inline)
@@ -199,22 +358,13 @@ struct ContactoEmergenciaSheet: View {
             .confirmationDialog(L.t("¿Quitar contacto de emergencia?", "Remove emergency contact?"),
                                 isPresented: $confirmarEliminar, titleVisibility: .visible) {
                 Button(L.t("Quitar contacto", "Remove contact"), role: .destructive) {
-                    nombreGuardado = ""; parentescoGuardado = ""; numeroGuardado = ""; alternativoGuardado = ""
+                    // Sube los contactos siguientes para no dejar huecos.
+                    ContactoEmergencia.quitar(ranura: ranura)
                     dismiss()
                 }
                 Button(L.t("Cancelar", "Cancel"), role: .cancel) {}
             } message: {
-                Text(L.t("Se quitará de Perfil y Seguridad.", "It will be removed from Profile and Safety."))
-            }
-            .sheet(isPresented: $mostrarAgenda) {
-                SelectorContactoEmergencia { nombreElegido, telefono in
-                    nombre = nombreElegido
-                    parentesco = ""
-                    alternativo = ""
-                    numero = telefono
-                    mostrarAgenda = false
-                } cancelar: { mostrarAgenda = false }
-                .ignoresSafeArea()
+                Text(L.t("Se quitará de Perfil, Seguridad y del viaje.", "It will be removed from Profile, Safety and your trip."))
             }
         }
         .tint(acento)
@@ -255,7 +405,8 @@ struct ContactoEmergenciaSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
                 if !textSize.isAccessibilitySize { Spacer(minLength: 0) }
             }
-            Label(L.t("El mismo contacto en Perfil y Seguridad", "The same contact in Profile and Safety"),
+            Label(L.t("El mismo contacto en Perfil, Seguridad y durante el viaje",
+                      "The same contact in Profile, Safety and during your trip"),
                   systemImage: "link")
                 .font(.footnote).foregroundStyle(Color.onSurfaceVariant)
                 .fixedSize(horizontal: false, vertical: true)
@@ -306,38 +457,71 @@ struct ContactoEmergenciaSheet: View {
     }
 }
 
-/// El selector del sistema entrega únicamente la selección hecha por la persona.
-private struct SelectorContactoEmergencia: UIViewControllerRepresentable {
+/// Presenta el selector de Contactos del sistema desde UIKit. Solo entrega la
+/// selección hecha por la persona.
+///
+/// Antes era el contenido de una hoja de SwiftUI. El selector se cierra solo
+/// al elegir o cancelar, y luego SwiftUI intentaba cerrar su hoja otra vez:
+/// ese segundo cierre podía llevarse la hoja de «Mi contacto» sin guardar.
+/// Presentado desde UIKit, solo se cierra el selector y el formulario se
+/// queda con el contacto elegido, listo para «Guardar contacto».
+private struct PresentadorAgenda: UIViewControllerRepresentable {
+    @Binding var activo: Bool
     let seleccionar: (String, String) -> Void
-    let cancelar: () -> Void
 
-    func makeCoordinator() -> Coordinador { Coordinador(seleccionar: seleccionar, cancelar: cancelar) }
-    func makeUIViewController(context: Context) -> CNContactPickerViewController {
+    func makeCoordinator() -> Coordinador { Coordinador() }
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        let controlador = UIViewController()
+        controlador.view.backgroundColor = .clear
+        controlador.view.isUserInteractionEnabled = false
+        return controlador
+    }
+
+    func updateUIViewController(_ controlador: UIViewController, context: Context) {
+        context.coordinator.activo = $activo
+        context.coordinator.seleccionar = seleccionar
+        guard activo, controlador.presentedViewController == nil else { return }
+        guard controlador.view.window != nil else {
+            // Sin ventana no se puede presentar: el botón vuelve a quedar disponible.
+            DispatchQueue.main.async { activo = false }
+            return
+        }
         let picker = CNContactPickerViewController()
         picker.delegate = context.coordinator
         picker.displayedPropertyKeys = [CNContactPhoneNumbersKey]
         picker.predicateForEnablingContact = NSPredicate(format: "phoneNumbers.@count > 0")
         picker.predicateForSelectionOfContact = NSPredicate(format: "phoneNumbers.@count == 1")
         picker.predicateForSelectionOfProperty = NSPredicate(format: "key == %@", CNContactPhoneNumbersKey)
-        return picker
+        controlador.present(picker, animated: true)
     }
-    func updateUIViewController(_ uiViewController: CNContactPickerViewController, context: Context) {}
 
     final class Coordinador: NSObject, CNContactPickerDelegate {
-        let seleccionar: (String, String) -> Void
-        let cancelar: () -> Void
-        init(seleccionar: @escaping (String, String) -> Void, cancelar: @escaping () -> Void) {
-            self.seleccionar = seleccionar; self.cancelar = cancelar
+        var activo: Binding<Bool>?
+        var seleccionar: ((String, String) -> Void)?
+
+        func contactPickerDidCancel(_ picker: CNContactPickerViewController) {
+            activo?.wrappedValue = false
         }
-        func contactPickerDidCancel(_ picker: CNContactPickerViewController) { cancelar() }
+
         func contactPicker(_ picker: CNContactPickerViewController, didSelect contact: CNContact) {
+            defer { activo?.wrappedValue = false }
             guard let telefono = contact.phoneNumbers.first?.value.stringValue else { return }
-            seleccionar(CNContactFormatter.string(from: contact, style: .fullName) ?? "", telefono)
+            seleccionar?(Self.nombre(de: contact), telefono)
         }
+
         func contactPicker(_ picker: CNContactPickerViewController, didSelect contactProperty: CNContactProperty) {
+            defer { activo?.wrappedValue = false }
             guard let telefono = contactProperty.value as? CNPhoneNumber else { return }
-            seleccionar(CNContactFormatter.string(from: contactProperty.contact, style: .fullName) ?? "",
-                        telefono.stringValue)
+            seleccionar?(Self.nombre(de: contactProperty.contact), telefono.stringValue)
+        }
+
+        /// Nombre completo; si la tarjeta no tiene, el de la empresa.
+        private static func nombre(de contacto: CNContact) -> String {
+            if let completo = CNContactFormatter.string(from: contacto, style: .fullName), !completo.isEmpty {
+                return completo
+            }
+            return contacto.isKeyAvailable(CNContactOrganizationNameKey) ? contacto.organizationName : ""
         }
     }
 }

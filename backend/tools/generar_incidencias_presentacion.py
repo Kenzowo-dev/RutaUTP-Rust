@@ -5,28 +5,43 @@ Incidencias reales o comprobadas en la calle; ya no se reparten motivos
 inventados a lo largo de la C-01:
 
 - C-01 «B»: la obra en la Av. Nicolás de Piérola (MPT, noviembre de 2026), desde
-  la entrada por la Av. América Norte hasta el Hospital Primavera.
-- M-34 «A»: el desvío de la prueba de la app, que sale en Av. Nicolás de
-  Piérola, va por calles que usa la CT-29 TA y retoma en Av. Gerónimo de la
-  Torre. Su calle nueva sale de tools/prueba-desvio/desvio-M-34-A.gpx. El
-  tramo que esquiva queda cerrado para todas las líneas que lo recorren en ese
-  sentido: cada una lleva su aviso con la misma calle nueva por la Av. Mansiche.
-- Obra real en la Av. Nicolás de Piérola (MPT, noviembre de 2026): cada línea
-  que entra desde la Av. España rumbo al norte sigue el desvío oficial por Vera
-  Enríquez, Federico Chopin, Franz Liszt, Sibelius y Dunker Lavalle. Los GPX
-  tools/prueba-desvio/desvio-pierola-<routeId>.gpx salen de
+  la entrada por la Av. América Norte hasta el Hospital Primavera. El aviso
+  empieza donde la C-01 sale a su desvío de subida, no antes: la app aplica el
+  primero de dos cierres que se solapan y la obra, sin calle nueva, taparía el
+  desvío en el mapa.
+- Cruce de Vera Enríquez, Teodoro Valcárcel y Nicolás de Piérola, cerrado por
+  la MPT (aviso con planos de desvío del 03/11/2026): las líneas que bajan por
+  Piérola entran a la vía auxiliar hasta la Av. Mansiche, como manda el aviso, y
+  vuelven a su ruta por Gerónimo de la Torre y Vera Enríquez. La M-34 «A» lo
+  reporta y las demás líneas que recorren ese tramo en el mismo sentido llevan
+  su aviso con la misma calle nueva. Sale de
+  tools/prueba-desvio/desvio-via-auxiliar-pierola.gpx, que traza
+  backend/tools/trazar_desvio_pierola_sur.py.
+- Subida por el mismo cierre: cada línea que sube a Piérola por el tramo cerrado
+  (por Vera Enríquez y Valcárcel, o por Piérola desde la Av. Mansiche) sigue el
+  desvío que hacen hoy los micros, comprobado en la calle el 30/11/2026: sin
+  Vera Enríquez, por Salvador Lara (o América Norte), Carlos Valderrama y el
+  óvalo de la Valcárcel, y de vuelta a Piérola por Sibelius y Dunker La Valle,
+  el final del desvío oficial. Los GPX
+  tools/prueba-desvio/desvio-pierola-<routeId>.gpx, con sus calles, salen de
   backend/tools/trazar_desvio_pierola.py.
 
-Además, «reportes en vivo»: incidencias de demostración, no reales, en otras
-zonas de la ciudad (REPORTES_EN_VIVO). Llevan `afterS` para aparecer
-escalonadas durante la presentación, como si otros micros las reportaran en
-ese momento. Cada una afecta a todas las líneas que recorren su tramo en el
-mismo sentido y cada línea sigue su calle nueva: los GPX
-tools/prueba-desvio/<zona>-<routeId>.gpx salen de
-backend/tools/trazar_desvios_en_vivo.py. Una línea sin GPX propio sigue el
-desvío de otra línea del mismo tramo si el backend lo acepta para su
-recorrido; si ninguno vale, recibe el aviso sin calle nueva y el script lo
-advierte.
+Antes de escribir comprueba, con la regla de la app, que ninguna obra tape un
+desvío de la misma línea: de dos cierres que se solapan solo vale el primero.
+
+Además, «reportes en vivo» (REPORTES_EN_VIVO): obras reales de Trujillo en
+noviembre de 2026, documentadas por el MEF o la prensa local, que aparecen
+escalonadas durante la presentación (`afterS`) como si un micro las reportara en
+ese momento. Lo simulado es el reporte, no la obra. Cada una afecta a todas las
+líneas que recorren su tramo en el mismo sentido.
+
+Las de motivo «works» son avisos de obra sin calle nueva: ninguna de estas obras
+tiene un desvío oficial publicado, y los micros siguen por la misma vía con
+carriles restringidos. Si un reporte en vivo tuviera otro motivo, cada línea
+seguiría su calle nueva: los GPX tools/prueba-desvio/<zona>-<routeId>.gpx salen
+de backend/tools/trazar_desvios_en_vivo.py. Una línea sin GPX propio sigue el
+desvío de otra línea del mismo tramo si el backend lo acepta para su recorrido;
+si ninguno vale, recibe el aviso sin calle nueva y el script lo advierte.
 
 Al terminar valida el archivo con `load_simulated`, igual que el backend.
 
@@ -49,11 +64,14 @@ sys.path.insert(0, str(ROOT / "backend"))
 from rutautp_backend.desvios import acumulado, tramo_cerrado  # noqa: E402
 from rutautp_backend.geo import haversine_m, match_point_to_polyline  # noqa: E402
 from rutautp_backend.gtfs import load_feed  # noqa: E402
-from rutautp_backend.route_changes import encode_polyline, load_simulated, valid_path  # noqa: E402
+from rutautp_backend.route_changes import (  # noqa: E402
+    ROAD_REASONS, encode_polyline, load_simulated, valid_path)
 
 GTFS = ROOT / "gtfs"
 DESVIOS = ROOT / "tools" / "prueba-desvio"
-GPX = DESVIOS / "desvio-M-34-A.gpx"
+# Desvío oficial hacia la Av. Mansiche que reporta la M-34 «A». El GPX
+# desvio-M-34-A.gpx es solo el recorrido de prueba del iPhone.
+GPX = DESVIOS / "desvio-via-auxiliar-pierola.gpx"
 SALIDA = ROOT / "backend" / "simulation" / "incidencias-presentacion.json"
 LINEA_B = "17350695"   # C-01 «B»
 LINEA_A = "17434457"   # M-34 «A»
@@ -62,16 +80,29 @@ SALIDA_M, REGRESO_M = 60, 35   # mismos umbrales que TrazadorDesvio en la app
 # sur (cruce con la Av. América Norte) y Hospital Primavera, según OpenStreetMap.
 ENTRADA_TRAMO = (-8.10575, -79.03443)
 HOSPITAL_PRIMAVERA = (-8.10159, -79.03573)
+# La obra empieza este margen después de la salida del desvío de la C-01, para
+# que el orden de los dos cierres no dependa del redondeo de las coordenadas.
+OBRA_TRAS_DESVIO_M = 10
 # Reportes en vivo: (zona, nombre, línea que lo reporta, motivo, punto
-# aproximado, metros de tramo, segundos tras el arranque). El tramo cerrado
+# aproximado, metros de tramo, segundos tras el arranque). El tramo afectado
 # sigue a esa línea, en su sentido, desde su punto más cercano al indicado.
+# Son obras reales (revisión del 30/11/2026); cada tramo cae dentro de la obra y
+# es el que más líneas del GTFS recorren enteras en ese sentido.
 REPORTES_EN_VIVO = (
-    ("vivo-esperanza", "La Esperanza", "17419574", "detour", (-8.075, -79.045), 600, 20),
-    ("vivo-porvenir", "El Porvenir", "17434332", "detour", (-8.085, -79.003), 550, 45),
-    ("vivo-larco", "Víctor Larco", "17581709", "detour", (-8.135, -79.040), 650, 75),
-    ("vivo-florencia", "Florencia de Mora", "17434307", "closure", (-8.080, -79.020), 400, 110),
-    ("vivo-huanchaco", "Huanchaco", "17521112", "detour", (-8.0905, -79.1185), 550, 150),
-    ("vivo-alto-trujillo", "Alto Trujillo", "17554576", "works", (-8.060, -78.990), 450, 200),
+    # Av. América Sur, de Ricardo Palma a Gonzales Prada (estadio Chan Chan). MPT,
+    # CUI 2686970, en ejecución hasta el 31/12/2026; ese sector cerró un carril
+    # (Sol TV, 06/07/2026).
+    ("vivo-america-sur", "Av. América Sur", "17463369", "works", (-8.11269, -79.01398), 929, 20),
+    # Av. 26 de Marzo, dentro de Florencia de Mora. Municipalidad de Florencia de
+    # Mora, CUI 2592846: 91,5 % de avance físico al 19/10/2026.
+    ("vivo-26-de-marzo", "Florencia de Mora", "17463369", "works", (-8.08685, -79.02332), 470, 50),
+    # Av. Miguel Grau, de El Milagro a Cuatro Suyos. Gobierno Regional La Libertad
+    # por Obras por Impuestos, desde el 06/07/2026; hasta febrero o marzo de 2027
+    # cambia redes de agua y desagüe (El Búho, 05/07/2026).
+    ("vivo-miguel-grau", "El Milagro", "17419574", "works", (-8.01495, -79.0676), 3927, 90),
+    # Corredor vial Trujillo – Huanchaco junto a El Trópico. Gobierno Regional La
+    # Libertad; paralizado al 15,23 % con tramos sin terminar (Correo, 27/10/2026).
+    ("vivo-corredor-huanchaco", "Huanchaco", "17521112", "works", (-8.09306, -79.07701), 439, 140),
 )
 # Una línea recorre un tramo si cada punto del tramo, cada TRAMO_MUESTRA_M, le
 # queda a TRAMO_CERCA_M o menos, y si lo pasa en el mismo sentido sin alargarlo
@@ -249,15 +280,47 @@ def desvio_desde_gpx(shape, gpx=GPX, nombre="la M-34 «A»"):
     return desvio
 
 
+def desvios_tapados(feed, incidencias):
+    """Desvíos que el mapa no dibujaría por solaparse con un cierre anterior.
+
+    Misma regla que `RecorridoVigente.cierres` en la app: por línea, los cierres
+    (todo motivo salvo tráfico y choque) se ordenan por inicio e identificador,
+    y uno que empieza antes de que acabe el anterior se ignora.
+    """
+    por_linea, tapados = {}, []
+    for aviso in incidencias:
+        if aviso["reason"] in ROAD_REASONS or "endLat" not in aviso:
+            continue
+        tramo = tramo_cerrado(list(feed.get(aviso["routeId"]).shape), (aviso["lat"], aviso["lon"]),
+                              (aviso["endLat"], aviso["endLon"]))
+        if tramo:
+            por_linea.setdefault(aviso["routeId"], []).append((*tramo, aviso["id"], "path" in aviso))
+    for cierres in por_linea.values():
+        cursor = 0.0
+        for inicio, fin, ident, con_calle in sorted(cierres, key=lambda c: (c[0], c[2])):
+            if inicio >= cursor:
+                cursor = fin
+            elif con_calle:
+                tapados.append(ident)
+    return tapados
+
+
 def main():
     feed = load_feed(GTFS)
     stops = paraderos()
     linea_b = list(feed.get(LINEA_B).shape)
     incidencias = []
-    # Tramo en obra sobre la pasada rumbo al norte de la C-01.
+    # Tramo en obra sobre la pasada rumbo al norte de la C-01. Empieza pasada la
+    # salida de su desvío de subida, que así es el primero de los dos cierres.
     tramo = tramo_cerrado(linea_b, ENTRADA_TRAMO, HOSPITAL_PRIMAVERA)
     if tramo is None:
         raise SystemExit("la C-01 «B» ya no pasa por el tramo en obra de Nicolás de Piérola")
+    gpx_b = DESVIOS / f"desvio-pierola-{LINEA_B}.gpx"
+    if gpx_b.exists():
+        desvio_b = tramo_cerrado(linea_b, desvio_desde_gpx(linea_b, gpx_b, "la C-01 «B»")[0],
+                                 HOSPITAL_PRIMAVERA)
+        if desvio_b:
+            tramo = (max(tramo[0], desvio_b[0] + OBRA_TRAS_DESVIO_M), tramo[1])
     inicio, fin = punto_en(linea_b, tramo[0]), punto_en(linea_b, tramo[1])
     incidencias.append({"id": "obras-pierola-c01b", "routeId": LINEA_B, "reason": "works",
                         "lat": round(inicio[0], 6), "lon": round(inicio[1], 6),
@@ -268,7 +331,7 @@ def main():
     salida, regreso, camino = desvio_desde_gpx(linea_a)
     m34 = {"id": "desvio-m34a", "routeId": LINEA_A, "reason": "detour",
            "lat": round(salida[0], 6), "lon": round(salida[1], 6),
-           "place": referencia(salida, stops), "via": "Avenida Mansiche",
+           "place": referencia(salida, stops), "via": via_gpx(GPX),
            "endLat": round(regreso[0], 6), "endLon": round(regreso[1], 6),
            "path": encode_polyline(camino)}
     incidencias.append(m34)
@@ -281,36 +344,42 @@ def main():
         if ruta.route_id != LINEA_A:
             incidencias.append({**m34, "id": f"desvio-mansiche-{ruta.route_id}", "routeId": ruta.route_id})
 
-    # Obra real en la Av. Nicolás de Piérola: un desvío por línea afectada.
-    for gpx in sorted((ROOT / "tools" / "prueba-desvio").glob("desvio-pierola-*.gpx")):
+    # Subida por el cierre de Piérola: un desvío por línea, por donde van hoy los
+    # micros. Las calles las anota el trazador en el GPX.
+    for gpx in sorted(DESVIOS.glob("desvio-pierola-*.gpx")):
         route_id = gpx.stem.removeprefix("desvio-pierola-")
         ruta = feed.get(route_id)
         if ruta is None:
             raise SystemExit(f"{gpx.name}: la ruta {route_id} ya no está en el feed")
+        via = via_gpx(gpx)
+        if via is None:
+            raise SystemExit(f"{gpx.name} no trae sus calles; ejecuta backend/tools/trazar_desvio_pierola.py")
         salida, regreso, camino = desvio_desde_gpx(list(ruta.shape), gpx, f"la {ruta.linea}")
         incidencias.append({"id": f"desvio-pierola-{route_id}", "routeId": route_id, "reason": "detour",
                             "lat": round(salida[0], 6), "lon": round(salida[1], 6),
-                            "place": referencia(salida, stops),
-                            "via": "Vera Enríquez, Chopin, Liszt, Sibelius y Dunker Lavalle",
+                            "place": referencia(salida, stops), "via": via,
                             "endLat": round(regreso[0], 6), "endLon": round(regreso[1], 6),
                             "path": encode_polyline(camino)})
 
-    # Reportes en vivo: un aviso por cada línea que recorre el tramo, con la
-    # calle nueva que trazó trazar_desvios_en_vivo.py para esa línea.
+    # Reportes en vivo: un aviso por cada línea que recorre el tramo. Una obra
+    # («works») no lleva calle nueva; los demás motivos llevan la que trazó
+    # trazar_desvios_en_vivo.py para esa línea.
     for zona, _, route_id, motivo, punto, largo, despues in REPORTES_EN_VIVO:
         referencia_zona, desde, hasta = tramo_en_vivo(feed, route_id, punto, largo)
         inicio, fin = punto_en(referencia_zona, desde), punto_en(referencia_zona, hasta)
         lugar = referencia(inicio, stops)
         lineas = lineas_en_tramo(feed, referencia_zona, desde, hasta)
+        con_calle_nueva = motivo != "works"
         propios = {}
-        for ruta in lineas:
+        for ruta in lineas if con_calle_nueva else ():
             gpx = DESVIOS / f"{zona}-{ruta.route_id}.gpx"
             if gpx.exists():
                 propios[ruta.route_id] = (*desvio_desde_gpx(list(ruta.shape), gpx, f"la {ruta.linea}"),
                                           via_gpx(gpx))
         for ruta in lineas:
             shape = list(ruta.shape)
-            desvio = propios.get(ruta.route_id) or desvio_compartido(shape, inicio, fin, propios.values())
+            desvio = con_calle_nueva and (propios.get(ruta.route_id)
+                                          or desvio_compartido(shape, inicio, fin, propios.values()))
             if desvio:
                 salida, regreso, camino, via = desvio
                 trazo = encode_polyline(camino)
@@ -318,8 +387,9 @@ def main():
                 pasada = tramo_cerrado(shape, inicio, fin)
                 salida, regreso = punto_en(shape, pasada[0]), punto_en(shape, pasada[1])
                 via = trazo = None
-                print(f"aviso: falta {zona}-{ruta.route_id}.gpx; la {ruta.linea} queda sin calle "
-                      "nueva. Ejecuta backend/tools/trazar_desvios_en_vivo.py", file=sys.stderr)
+                if con_calle_nueva:
+                    print(f"aviso: falta {zona}-{ruta.route_id}.gpx; la {ruta.linea} queda sin calle "
+                          "nueva. Ejecuta backend/tools/trazar_desvios_en_vivo.py", file=sys.stderr)
             aviso = {"id": f"{zona}-{ruta.route_id}", "routeId": ruta.route_id, "reason": motivo,
                      "lat": round(salida[0], 6), "lon": round(salida[1], 6), "place": lugar}
             if via:
@@ -330,9 +400,14 @@ def main():
             aviso["afterS"] = despues
             incidencias.append(aviso)
 
+    tapados = desvios_tapados(feed, incidencias)
+    if tapados:
+        raise SystemExit("el mapa no dibujaría estos desvíos, tapados por otro cierre de su línea: "
+                         + ", ".join(tapados))
     SALIDA.write_text(json.dumps({
         "schemaVersion": 1,
-        "descripcion": "Incidencias simuladas de la presentación. Las genera "
+        "descripcion": "Incidencias simuladas de la presentación: obras reales de Trujillo y los "
+                       "desvíos por el cierre de la Av. Nicolás de Piérola. Las genera "
                        "tools/generar_incidencias_presentacion.py desde el GTFS.",
         "alerts": incidencias}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     validas = load_simulated(SALIDA, feed)

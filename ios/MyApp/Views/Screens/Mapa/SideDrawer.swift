@@ -42,7 +42,12 @@ struct SideDrawer: View {
     @State private var fotoPerfil: UIImage? = nil
     @State private var revisionFoto = UUID()
     @AccessibilityFocusState(for: .voiceOver) private var enfocarMenu: Bool
+    /// El título del menú deja de estar oculto en la misma actualización que
+    /// abre el panel: el foco se pide después (`FocoAccesible`).
+    @State private var tareaFoco: Task<Void, Never>?
 
+    private let cuenta = CuentaPerfil.muestra
+    private var empresa: TematicaEmpresa { TematicaEmpresaStore.shared.seleccion }
     private var acento: Color { colorScheme == .dark ? .primaryFixed : .appPrimary }
 
     var body: some View {
@@ -62,6 +67,12 @@ struct SideDrawer: View {
                     .frame(width: drawerWidth)
                     .frame(maxHeight: .infinity)
                     .background(Color.appSurface.ignoresSafeArea(edges: .vertical))
+                    // VoiceOver: el panel abierto es modal. Lo de detrás ya se
+                    // oculta, pero las pestañas y el mapa son vistas de UIKit y
+                    // el rasgo impide que el foco se escape hacia ellas.
+                    .accessibilityElement(children: .contain)
+                    .accessibilityAddTraits(isOpen ? .isModal : [])
+                    .accessibilityAction(.escape) { close() }
                     .offset(x: isOpen ? dragOffset : -drawerWidth - 20)
                     .animation(reduceMotion ? nil : .easeInOut(duration: 0.28), value: isOpen)
                     .simultaneousGesture(
@@ -87,8 +98,8 @@ struct SideDrawer: View {
         }
         .allowsHitTesting(isOpen)
         .accessibilityHidden(!isOpen)
-        .accessibilityAction(.escape) { close() }
         .onAppear { enfocarMenu = isOpen }
+        .onDisappear { tareaFoco?.cancel() }
         // Sheets para cada item del menu
         .sheet(item: $activeSheet) { item in
             sheetContent(for: item)
@@ -108,9 +119,14 @@ struct SideDrawer: View {
             fotoPerfil = foto
         }
         .onChange(of: isOpen) { _, abierto in
-            enfocarMenu = abierto
+            tareaFoco?.cancel()
+            enfocarMenu = false
             if abierto {
                 revisionFoto = UUID()
+                tareaFoco = Task { @MainActor in
+                    guard await FocoAccesible.esperar(), isOpen else { return }
+                    enfocarMenu = true
+                }
             } else {
                 dragOffset = 0
                 activeSheet = nil
@@ -140,7 +156,7 @@ struct SideDrawer: View {
         case .soporte:        SoporteSheet()
         case .sobreNosotros:  SobreNosotrosSheet()
         case .cerrarSesion:   CerrarSesionSheet(onConfirm: { activeSheet = nil })
-        case .datosPersonales: DatosPersonalesSheet()
+        case .datosPersonales: DatosPersonalesSheet(empresa: empresa).id(empresa)
         }
     }
 
@@ -252,7 +268,7 @@ struct SideDrawer: View {
                             .resizable()
                             .scaledToFill()
                     } else {
-                        Text(DatosPersonalesSheet.inicialesPersona)
+                        Text(cuenta.iniciales)
                             .font(.headline)
                             .foregroundStyle(Color.onSurface)
                     }
@@ -262,9 +278,12 @@ struct SideDrawer: View {
                 .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(DatosPersonalesSheet.nombrePersona)
+                    Text(cuenta.nombre)
                         .font(.headline)
                         .foregroundStyle(Color.onSurface)
+                    Text(empresa.afiliacionPerfil)
+                        .font(.subheadline)
+                        .foregroundStyle(acento)
                     Text(L.t("Datos personales", "Personal details"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -284,7 +303,7 @@ struct SideDrawer: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(L.t("Datos personales", "Personal details"))
-        .accessibilityValue(DatosPersonalesSheet.nombrePersona)
+        .accessibilityValue(cuenta.nombre + ", " + empresa.afiliacionPerfil)
         .accessibilityHint(L.t("Doble toque para ver y editar tus datos personales", "Double tap to view and edit your personal details"))
     }
 }

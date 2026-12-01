@@ -30,8 +30,9 @@ extension MapaViewModel {
     /// Sin ruta ni viaje se muestran todos los avisos vigentes, con un tope
     /// para que una jornada con muchos reportes no cubra el mapa. Un cierre
     /// deja un aviso por cada línea que lo recorre: el tope cuenta líneas, no
-    /// lugares, y deja sitio a varios cierres a la vez.
-    static let maximoCambiosSinRuta = 60
+    /// lugares, y deja sitio a varios cierres a la vez. Es el mismo máximo de
+    /// incidencias simuladas del backend, para que la presentación se vea entera.
+    static let maximoCambiosSinRuta = 100
 
     /// Dos avisos del mismo motivo a esta distancia se dibujan uno sobre otro.
     static let radioMismoLugar: CLLocationDistance = 60
@@ -50,19 +51,31 @@ extension MapaViewModel {
             cambiosRuta = avisos
             cambiosPorOpcion = [:]
         }
+        // Un aviso nuevo o retirado en las líneas de la guía: buscarla otra vez
+        // sobre el recorrido de hoy. Durante un viaje, la guía se conserva.
+        if rutaViaje == nil, !calculandoItinerario, let plan = itinerario,
+           let destino = busquedaResultado?.coordenada,
+           catalogoVigente?.cambiaron(avisos, lineas: plan.routeIDs) == true {
+            calcularRutaHacia(destino)
+        }
+        // El tramo cerrado se mide sobre el recorrido del feed: la guía ya va
+        // por la calle nueva.
         var recorridos = rutasPorId.mapValues(\.shape)
         if let plan = itinerario {
-            recorridos[plan.route.id] = plan.route.shape
-            if let transfer = plan.transfer { recorridos[transfer.route.id] = transfer.route.shape }
+            recorridos[plan.route.id] = recorridoFeed(plan.route.id, actual: plan.route.shape)
+            if let transfer = plan.transfer {
+                recorridos[transfer.route.id] = recorridoFeed(transfer.route.id, actual: transfer.route.shape)
+            }
         }
-        if let rutaViaje { recorridos[rutaViaje.id] = rutaViaje.shape }
+        let recorridoViaje = rutaViaje.map { recorridoFeed($0.id, actual: $0.shape) }
+        if let rutaViaje, let recorridoViaje { recorridos[rutaViaje.id] = recorridoViaje }
 
         let visibles: [RouteChangeAlert]
-        if let rutaViaje {
+        if let rutaViaje, let recorridoViaje {
             visibles = avisos.filter { aviso in
                 let misma = aviso.routeId == rutaViaje.id
                 return TramoCambioRuta.afecta(
-                    aviso, tramo: misma ? TramoCambioRuta.coordenadas(de: aviso, en: rutaViaje.shape) : nil,
+                    aviso, tramo: misma ? TramoCambioRuta.coordenadas(de: aviso, en: recorridoViaje) : nil,
                     recorrido: rutaViaje.shape, mismaRuta: misma)
             }
         } else if let plan = itinerario {
@@ -74,6 +87,8 @@ extension MapaViewModel {
             let tramo = recorridos[aviso.routeId].flatMap { TramoCambioRuta.coordenadas(de: aviso, en: $0) }
             return CambioRutaEnMapa(aviso: aviso, tramo: tramo ?? [], calleNueva: aviso.calleNueva)
         }
+        // Un desvío nuevo en la línea del viaje mueve su trazo y sus negocios.
+        prepararNegociosEnRuta(rutaViaje: rutaViaje)
         // Un aviso que venció no debe seguir abierto ni destacado como si
         // estuviera vigente.
         let vigentesIDs = Set(avisos.map(\.id))
@@ -145,8 +160,9 @@ extension MapaViewModel {
             ids = cambiosRuta.filter { aviso in
                 tramos.contains { tramo in
                     let misma = aviso.routeId == tramo.ruta.id
+                    let feed = recorridoFeed(tramo.ruta.id, actual: tramo.ruta.shape)
                     return TramoCambioRuta.afecta(
-                        aviso, tramo: misma ? TramoCambioRuta.coordenadas(de: aviso, en: tramo.ruta.shape) : nil,
+                        aviso, tramo: misma ? TramoCambioRuta.coordenadas(de: aviso, en: feed) : nil,
                         recorrido: tramo.recorrido, mismaRuta: misma)
                 }
             }.map(\.id)
@@ -154,6 +170,20 @@ extension MapaViewModel {
             cambiosPorOpcion[plan.optionID] = ids
         }
         return cambiosRuta.filter { ids.contains($0.id) }
+    }
+
+    /// Catálogo con los avisos vigentes aplicados a sus líneas. Se reutiliza
+    /// mientras no cambien el catálogo ni los avisos que alteran recorridos.
+    func catalogoConCambios(para catalogo: GTFSRouteCatalog) -> CatalogoVigente {
+        if let actual = catalogoVigente, actual.sirve(para: catalogo, avisos: cambiosRuta) { return actual }
+        let nuevo = CatalogoVigente(base: catalogo, avisos: cambiosRuta)
+        catalogoVigente = nuevo
+        return nuevo
+    }
+
+    /// Recorrido del feed de una línea cambiada; `actual` para las demás.
+    func recorridoFeed(_ routeID: String, actual: [CLLocationCoordinate2D]) -> [CLLocationCoordinate2D] {
+        catalogoVigente?.recorridosFeed[routeID] ?? actual
     }
 
     /// Nombre visible de la línea de un aviso; vacío si no está en el catálogo.

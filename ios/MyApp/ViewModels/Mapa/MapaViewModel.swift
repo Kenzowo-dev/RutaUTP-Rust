@@ -7,6 +7,7 @@
 //   - textoBusqueda (binding del TextField)
 //   - destinoSeleccionado (chip activo)
 //   - busesAnimados (buses simulados sobre shapes reales del feed GTFS)
+//   - negociosEnMapa (locales con cupón junto a la ruta o al viaje, ver +Negocios)
 //
 //  El timer se inicia al seleccionar destino y se detiene al limpiar
 //  o al desaparecer la vista.
@@ -37,6 +38,19 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
     /// ruta a menos de 1 600 m" junto a un plan que el filtro ya descartó, y no
     /// hay forma de saber cuál de los dos va bien.
     nonisolated static let radioBusquedaRuta: Double = 1600
+
+    /// Si ningún micro pasa a `radioBusquedaRuta` de los dos extremos, se busca
+    /// hasta aquí: al menos una sugerencia de dónde subir, dónde bajar y cuánto
+    /// caminar. El panel avisa de la caminata larga.
+    nonisolated static let radioSugerenciaRuta: Double = 3000
+
+    /// Destinos a esta distancia en línea recta o menos: ir a pie es la mejor
+    /// opción y la guía no propone micros (ver `CaminataDirecta`).
+    nonisolated static let radioCaminataDirecta: Double = 1000
+
+    /// Opciones que se comprueban con la caminata real antes de quedarse con
+    /// la de menos caminata como sugerencia.
+    static let opcionesComprobadas = 6
 
     let busesUTPActivos = TransporteApp.busesUTPActivos
     private(set) var utpComoReferencia = TransporteApp.utpComoReferencia
@@ -82,6 +96,7 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
         buscando = false
         routePolyline = nil
         itinerarioInstalado = nil
+        caminataDirecta = nil
         alternativasItinerario = []
         rutasDestacadas = []
         catalogoAlternativas = nil
@@ -110,8 +125,26 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
 
     // Tracking & Ruteo Real (igual a RouteTrackingDemoView)
     var routePolyline: MKPolyline? = nil
-    var itinerarioInstalado: InstalledTransitItinerary?
+    var itinerarioInstalado: InstalledTransitItinerary? {
+        didSet {
+            guard oldValue != nil || itinerarioInstalado != nil else { return }
+            // Hasta los mismos paraderos pueden tener otra caminata o un nuevo desvío.
+            claveCorredorNegocios = nil
+            prepararNegociosEnRuta(rutaViaje: rutaViajeNegocios)
+        }
+    }
     var itinerario: TransitItinerary? { itinerarioInstalado?.plan }
+    /// Destino tan cerca que conviene ir caminando: reemplaza a la guía en micro.
+    var caminataDirecta: CaminataDirecta? {
+        didSet {
+            guard oldValue != nil || caminataDirecta != nil else { return }
+            // Las ofertas siguen el camino a pie: puede encontrarse algo al paso.
+            claveCorredorNegocios = nil
+            prepararNegociosEnRuta(rutaViaje: rutaViajeNegocios)
+        }
+    }
+    /// Hay una guía a la vista: en micro o a pie.
+    var mostrandoGuia: Bool { itinerario != nil || caminataDirecta != nil }
     var alternativasItinerario: [TransitItinerary] = []
     var rutasDestacadas: [TransitRouteHighlight] = []
     /// Hasta tres tarjetas; una elección desde la lista ocupa una de ellas.
@@ -127,6 +160,12 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
     var seleccionandoAlternativa: [String]?
     var mensajeAlternativa: String?
     @ObservationIgnored var catalogoAlternativas: GTFSRouteCatalog?
+    /// Caminata máxima de la búsqueda que dio las alternativas: la normal o la
+    /// ampliada para sugerir al menos una ruta.
+    @ObservationIgnored var limiteCaminataAlternativas = MapaViewModel.radioBusquedaRuta
+    /// Catálogo con obras, cierres y desvíos aplicados a sus líneas (ver
+    /// RecorridoVigente). La guía se calcula sobre él.
+    @ObservationIgnored var catalogoVigente: CatalogoVigente?
     var calculandoItinerario = false
     var buscandoItinerarioInicial: Bool { calculandoItinerario && seleccionandoAlternativa == nil }
     var mensajeRuta: String?
@@ -148,6 +187,42 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
     /// Avisos por opción de ruta. Evita volver a proyectar cada aviso sobre el
     /// recorrido en cada redibujado del panel.
     @ObservationIgnored var cambiosPorOpcion: [[String]: [String]] = [:]
+
+    // Negocios con cupón a lo largo del recorrido (ver +Negocios).
+    /// Burbujas visibles: el corredor de la ruta, espaciado según el área del mapa.
+    var negociosEnMapa: [Negocio] = []
+    var hojaNegocios: PaginaNegocios? {
+        didSet {
+            guard oldValue != hojaNegocios else { return }
+            navegacionNegocios = []
+            refrescarNegociosEnMapa()
+        }
+    }
+    var navegacionNegocios: [PaginaNegocios] = [] {
+        didSet {
+            if oldValue != navegacionNegocios { refrescarNegociosEnMapa() }
+        }
+    }
+    var paginaNegocioActual: PaginaNegocios? { navegacionNegocios.last ?? hojaNegocios }
+
+    /// Sube cuando el área visible cambia lo bastante para elegir otras burbujas.
+    var revisionAreaNegocios = 0
+    /// Locales con cupón vigente junto al recorrido, ordenados por cercanía al trazado.
+    var corredorNegocios: [PromocionEnRuta] = []
+    /// Recorrido del corredor vigente: repetir el mismo no lo recalcula.
+    @ObservationIgnored var claveCorredorNegocios: [String]?
+    @ObservationIgnored var areaNegocios: MKCoordinateRegion?
+    @ObservationIgnored var rutaViajeNegocios: DetectionRouteGeometry?
+
+    /// Locales reales de Apple Maps a los costados de la ruta (ver LugaresEnRuta):
+    /// los visibles, espaciados según el zoom sin pisar las burbujas con cupón.
+    var lugaresEnMapa: [LugarEnRuta] = []
+    /// Todos los encontrados a lo largo del recorrido; llegan por partes.
+    @ObservationIgnored var lugaresEnRuta: [LugarEnRuta] = []
+    @ObservationIgnored var tareaLugares: Task<Void, Never>?
+    /// En un viaje sin guía, la línea con sus obras, cierres y desvíos
+    /// aplicados: es la que se dibuja y la que acompañan los negocios.
+    var recorridoViajeVigente: [CLLocationCoordinate2D]?
 
     // Buses Animados en Tiempo Real
     /// Estado VIVO de la simulación: avanza en cada tick (10 Hz) y NO se
@@ -344,6 +419,7 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
         guard sedeTrabajo?.id != nueva?.id || utpComoReferencia != campus else { return }
         sedeTrabajo = nueva
         utpComoReferencia = campus
+        refrescarDestinos()
         guard busquedaResultado == nil else { return }
         region = Self.regionDeReferencia(coordenadaInicio)
         recentrarToken += 1
@@ -356,6 +432,7 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
         lineasTask?.cancel()
         activeSearch?.cancel()
         busquedaLocalTask?.cancel()
+        tareaLugares?.cancel()
         busSimulationTask?.cancel()
         vehicleTrackingTask?.cancel()
         if let provider = vehicleProvider {
@@ -380,7 +457,13 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
                 }
             }
         }
+        rutaViajeNegocios = nil
         invalidarSeleccionAnterior()
+        prepararNegociosEnRuta(rutaViaje: nil)
+        // Las consultas a Apple Maps se rehacen al volver, con el recorrido de entonces.
+        tareaLugares?.cancel()
+        tareaLugares = nil
+        claveCorredorNegocios = nil
         // Al volver, el primer fix recalcula el destino que siga seleccionado.
         userRealCoordinate = nil
         recentrarAlRecibirUbicacion = false
@@ -473,5 +556,8 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
     /// pueda ser calculada sin tocar `UserDefaults` en cada render.
     /// Observation permite que refrescar la lista actualice sus chips.
     var lugaresParaChips: [LugarGuardado] = []
+
+    /// Destinos ya buscados, del más reciente al más antiguo (ver HistorialBusqueda).
+    var historialBusqueda: [LugarBuscado] = HistorialBusqueda.cargar()
 
 }

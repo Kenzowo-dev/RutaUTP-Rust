@@ -8,7 +8,6 @@ struct TransitMapCanvas: View {
     let marcadorUsuario: CLLocationCoordinate2D?
     let marcadorEsDestinoActual: Bool
     let modoColocarMarcador: Bool
-    @FocusState.Binding var campoEnfocado: Bool
     let onCameraChange: (MapCameraUpdateContext) -> Void
     let onPlacementPointChange: (CLLocationCoordinate2D?) -> Void
     let onCameraEnd: () -> Void
@@ -31,7 +30,8 @@ struct TransitMapCanvas: View {
         }
         if let rutaViaje {
             let tramo = TramoViaje(plan: vm.itinerario, rutaViaje: rutaViaje)
-            let bus = tramo?.bus ?? rutaViaje.shape
+            // Sin guía, la línea como va hoy: con la simulación, por sus desvíos.
+            let bus = tramo?.bus ?? vm.recorridoViajeVigente ?? rutaViaje.shape
             agregar("viaje-contorno-\(rutaViaje.id)", bus, .appSurface, contorno)
             agregar("viaje-linea-\(rutaViaje.id)", bus, .appPrimary, linea)
             if let transfer = tramo?.transbordo {
@@ -52,6 +52,8 @@ struct TransitMapCanvas: View {
                 agregar("plan-linea-\(transfer.route.id)", transfer.busDibujo, transfer.route.color, linea)
             }
             agregar("plan-caminata-final", plan.walkToDestination, .secondary, caminata)
+        } else if let directa = vm.caminataDirecta {
+            agregar("caminata-directa", directa.coordenadas, .secondary, caminata)
         }
         return trazos
     }
@@ -70,6 +72,27 @@ struct TransitMapCanvas: View {
 
     private func avisoConIcono(_ cambio: CambioRutaEnMapa) -> Bool {
         avisoConLineas(cambio) || mapaAcercado
+    }
+
+    /// Tramos y calles nuevas de los avisos que se dibujan con sus líneas,
+    /// cada trazo una sola vez. Las líneas de una incidencia comparten la calle
+    /// nueva y a menudo el tramo: tocar un cierre que afecta a doce líneas
+    /// agregaba de golpe decenas de trazos idénticos al mapa.
+    private var lineasCambios: [LineaCambio] {
+        var vistas = Set<LineaCambio.Firma>()
+        var lineas: [LineaCambio] = []
+        for cambio in vm.cambiosEnMapa where avisoConLineas(cambio) {
+            for (coordenadas, punteada) in [(cambio.tramo, true), (cambio.calleNueva, false)]
+            where coordenadas.count >= 2 {
+                let firma = LineaCambio.Firma(motivo: cambio.aviso.motivo, punteada: punteada,
+                                              puntos: coordenadas.flatMap { [$0.latitude, $0.longitude] })
+                guard vistas.insert(firma).inserted else { continue }
+                lineas.append(LineaCambio(id: cambio.id + (punteada ? "-tramo" : "-calle"),
+                                          coordenadas: coordenadas, tinta: cambio.aviso.motivo.tinta,
+                                          punteada: punteada))
+            }
+        }
+        return lineas
     }
 
     private var destinoCoincideConReferencia: Bool {
@@ -98,6 +121,7 @@ struct TransitMapCanvas: View {
                         onCameraChange(context)
                         onPlacementPointChange(proxy.convert(punto, from: .local))
                         onCameraEnd()
+                        vm.actualizarAreaNegocios(context.region)
                     }
                     .onChange(of: modoColocarMarcador) { _, colocando in
                         if colocando {
@@ -111,22 +135,17 @@ struct TransitMapCanvas: View {
                     }
             }
         }
+        // Publicar las burbujas fuera del callback de MapKit y agrupar
+        // movimientos rápidos del mapa, como en el demo de seguimiento.
+        .task(id: vm.revisionAreaNegocios) {
+            do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
+            vm.refrescarNegociosEnMapa()
+        }
         .ignoresSafeArea()
     }
 
     private var mapa: some View {
         Map(position: $cameraPosition) {
-
-            if vm.utpComoReferencia {
-                Annotation(L.t("Campus UTP Trujillo", "UTP Trujillo campus"),
-                           coordinate: GTFSRepository.coordenadaUTP) {
-                    MarcadorCampusUTP(busesUTPActivos: vm.busesUTPActivos)
-                }
-            } else if let sede = vm.sedeTrabajo {
-                Annotation(sede.nombre, coordinate: sede.coordinate, anchor: .bottom) {
-                    MarcadorSedeTrabajo(sede: sede)
-                }
-            }
 
             // 2. Marcador del Usuario (GPS Real o Peatón)
             if let userCoord = vm.userRealCoordinate {
@@ -140,6 +159,39 @@ struct TransitMapCanvas: View {
                 MapPolyline(coordinates: trazo.coordenadas)
                     .stroke(trazo.color, style: trazo.estilo)
             }
+
+            // Negocios con cupón junto a la ruta o al viaje, por debajo de
+            // paraderos y micros. Al tocarlos se abre su ficha en una hoja.
+            // Locales reales de Apple Maps a los costados de la ruta, por debajo
+            // de los de cupón: más pequeños y quietos.
+            ForEach(vm.lugaresEnMapa) { lugar in
+                Annotation(lugar.nombre, coordinate: lugar.coordinate, anchor: .bottom) {
+                    Button {
+                        AppHaptics.impact(.light)
+                        vm.abrirLugar(lugar)
+                    } label: {
+                        LugarBubbleMarker(lugar: lugar, seleccionado: vm.hojaNegocios == .lugar(lugar.id))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(vm.hojaNegocios == .lugar(lugar.id) ? .isSelected : [])
+                }
+            }
+
+            ForEach(vm.negociosEnMapa) { negocio in
+                Annotation(negocio.nombre, coordinate: negocio.coordinate, anchor: .bottom) {
+                    Button {
+                        AppHaptics.impact(.light)
+                        vm.abrirNegocio(negocio)
+                    } label: {
+                        NegocioBubbleMarker(negocio: negocio,
+                                            seleccionado: vm.paginaNegocioActual?.ofertaID == negocio.id)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(vm.paginaNegocioActual?.ofertaID == negocio.id ? .isSelected : [])
+                }
+                .annotationTitles(.hidden)
+            }
+
             if let rutaViaje {
                 if let resto = TramoViaje(plan: vm.itinerario, rutaViaje: rutaViaje) {
                     if let transfer = resto.transbordo {
@@ -170,29 +222,21 @@ struct TransitMapCanvas: View {
 
             // 3b. Cambios confirmados por la comunidad. El tramo que la línea
             // deja de recorrer se pinta punteado SOBRE su trazo continuo: el
-            // contorno claro lo borra y el punteado indica que ya no pasa.
+            // contorno claro lo borra y el punteado indica que ya no pasa. La
+            // calle nueva va en línea continua del mismo color: punteado es «ya
+            // no pasa»; continuo es «ahora pasa por aquí».
             // Mapa libre: un punto pequeño por aviso. El icono aparece al acercar
             // el mapa; las líneas, al tocarlo o cuando afecta a la ruta o al viaje.
+            ForEach(lineasCambios) { linea in
+                MapPolyline(coordinates: linea.coordenadas)
+                    .stroke(Color.appSurface, style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
+                MapPolyline(coordinates: linea.coordenadas)
+                    .stroke(linea.tinta, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round,
+                                                            dash: linea.punteada ? [2, 9] : []))
+            }
             ForEach(vm.cambiosEnMapa) { cambio in
-                if avisoConLineas(cambio), cambio.tramo.count >= 2 {
-                    MapPolyline(coordinates: cambio.tramo)
-                        .stroke(Color.appSurface, style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
-                    MapPolyline(coordinates: cambio.tramo)
-                        .stroke(cambio.aviso.motivo.tinta,
-                                style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round, dash: [2, 9]))
-                }
-                // Calle nueva: línea continua del mismo color. Punteado es «ya
-                // no pasa»; continuo es «ahora pasa por aquí».
-                if avisoConLineas(cambio), cambio.calleNueva.count >= 2 {
-                    MapPolyline(coordinates: cambio.calleNueva)
-                        .stroke(Color.appSurface, style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
-                    MapPolyline(coordinates: cambio.calleNueva)
-                        .stroke(cambio.aviso.motivo.tinta,
-                                style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
-                }
                 Annotation(cambio.aviso.motivo.tituloAviso, coordinate: cambio.aviso.coordenada) {
                     Button {
-                        campoEnfocado = false
                         vm.abrirCambios(vm.cambiosJuntoA(cambio.aviso))
                     } label: {
                         if avisoConIcono(cambio) {
@@ -208,6 +252,17 @@ struct TransitMapCanvas: View {
                                            "Shows the change on each affected line."))
                 }
                 .annotationTitles(avisoConLineas(cambio) ? .automatic : .hidden)
+            }
+
+            if vm.utpComoReferencia {
+                Annotation(L.t("Campus UTP Trujillo", "UTP Trujillo campus"),
+                           coordinate: GTFSRepository.coordenadaUTP) {
+                    MarcadorCampusUTP(busesUTPActivos: vm.busesUTPActivos)
+                }
+            } else if let sede = vm.sedeTrabajo {
+                Annotation(sede.nombre, coordinate: sede.coordinate, anchor: .bottom) {
+                    MarcadorSedeTrabajo(sede: sede)
+                }
             }
 
             // 4. Marcador del Destino Buscado (ej. UPAO, Casa, Mall Plaza)
@@ -244,7 +299,6 @@ struct TransitMapCanvas: View {
                            coordinate: bus.coordinate,
                            anchor: BusMarker3D.ancla) {
                     Button {
-                        campoEnfocado = false
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
                             vm.busSeleccionado = bus
                         }
@@ -260,6 +314,10 @@ struct TransitMapCanvas: View {
                 }
             }
         }
+        // Con locales de Apple Maps en la ruta, los de comida de Apple se ocultan:
+        // cada local aparece una sola vez, como burbuja que se puede tocar.
+        .mapStyle(.standard(pointsOfInterest: vm.lugaresEnMapa.isEmpty
+                            ? .all : .excluding(LugaresEnRuta.categorias)))
         .mapControls {
             MapCompass().mapControlVisibility(.hidden)
             if rutaViaje == nil { MapScaleView() }
@@ -274,6 +332,23 @@ struct TransitMapCanvas: View {
 /// coordenadas, conserva el estilo anterior: al empezar un viaje, la línea del
 /// viaje heredaba el contorno blanco de la guía y no se veía el color. Con un
 /// id por papel (guía o viaje) y línea, cada cambio crea una línea nueva.
+private struct LineaCambio: Identifiable {
+    /// Coordenadas, motivo y estilo: dos avisos con la misma firma dibujan
+    /// exactamente la misma línea.
+    struct Firma: Hashable {
+        let motivo: MotivoCambioRuta
+        let punteada: Bool
+        let puntos: [Double]
+    }
+
+    /// Aviso del primero que la trae y papel: tramo o calle nueva.
+    let id: String
+    let coordenadas: [CLLocationCoordinate2D]
+    let tinta: Color
+    /// Tramo que la línea deja de recorrer; si no, la calle por la que va.
+    let punteada: Bool
+}
+
 private struct TrazoMapa: Identifiable {
     let id: String
     let coordenadas: [CLLocationCoordinate2D]
@@ -284,12 +359,17 @@ private struct TrazoMapa: Identifiable {
 /// El tramo del pasajero durante el viaje: desde donde sube hasta donde baja,
 /// con el transbordo y la caminata final si los hay. `nil` si no hay destino o
 /// si la línea del viaje no es la de la ruta calculada.
-private struct TramoViaje {
+struct TramoViaje {
     let bus: [CLLocationCoordinate2D]
     let transbordo: TransitTransfer?
     let caminata: [CLLocationCoordinate2D]
     let bajada: ParaderoGTFS
     let numeroBajada: String
+
+    /// Todo lo que queda por recorrer, en orden: el corredor de los negocios.
+    var recorrido: [CLLocationCoordinate2D] {
+        bus + (transbordo.map { $0.walk + $0.busDibujo } ?? []) + caminata
+    }
 
     init?(plan: TransitItinerary?, rutaViaje: DetectionRouteGeometry) {
         guard let plan else { return nil }

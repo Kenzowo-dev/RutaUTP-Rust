@@ -20,9 +20,7 @@ struct PerfilView: View {
     private var apilarContenido: Bool { textSize >= .xxxLarge }
     private var acentoPerfil: Color { colorScheme == .dark ? .primaryFixed : .appPrimary }
 
-    // Dato institucional del prototipo. DatosPersonalesSheet lo presenta como
-    // "solo lectura" (viene de la universidad), así que aquí no se edita.
-    @State private var nombre: String = "Joaquín Díaz"
+    private let cuenta = CuentaPerfil.muestra
     /// Preferencias del usuario. En @AppStorage para que sobrevivan al cambio
     /// de pestaña: RootView reconstruye cada pantalla al navegar, así que con
     /// @State se perdían en cada visita.
@@ -43,7 +41,7 @@ struct PerfilView: View {
     //  CORREGIDO V3: estado para Wallet
     @State private var showTarjetaSheet: Bool = false
     @State private var showRecargarSaldo: Bool = false
-    @State private var showQRPasaje: Bool = false
+    @State private var showPagarConQR: Bool = false
     @State private var showCarneDigital: Bool = false
     @State private var showCarnetScanner: Bool = false
     @State private var empresaDelCarnet: TematicaEmpresa = .utp
@@ -61,10 +59,6 @@ struct PerfilView: View {
     private var mostrarCarnetFoto: Bool { preferenciasVisuales.visible(.foto, empresa: empresa) }
     private var mostrarCarnetDigital: Bool { preferenciasVisuales.visible(.digital, empresa: empresa) }
     private var hayCarnetGuardado: Bool { carnetGuardado && empresaFotoVerificada == empresa }
-    private var rolPerfil: String {
-        empresa == .utp ? L.t("ESTUDIANTE UTP", "UTP STUDENT")
-            : L.t("COLABORADOR · ", "EMPLOYEE · ") + empresa.nombre.uppercased()
-    }
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -118,7 +112,7 @@ struct PerfilView: View {
                 showCarneDigital = true
             }
             // Monedero: permite mirar sus hojas sin navegar hasta ellas.
-            if ProcessInfo.processInfo.arguments.contains("--qr") { showQRPasaje = true }
+            if ProcessInfo.processInfo.arguments.contains("--qr") { showPagarConQR = true }
             if ProcessInfo.processInfo.arguments.contains("--recargar") { showRecargarSaldo = true }
             #endif
         }
@@ -173,19 +167,25 @@ struct PerfilView: View {
             .presentationDetents([.large])
         }
         // Monedero: saldo propio de la app. Recarga y cobro simulados.
+        // Altura completa: la recarga apila pasos (conectar, solicitud,
+        // constancia) y a media altura quedarían cortados.
         .sheet(isPresented: $showRecargarSaldo) {
             RecargarSaldoSheet(store: monederoStore)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
-        }
-        .sheet(isPresented: $showQRPasaje) {
-            QRPasajeSheet(store: monederoStore)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
+        // Pagar con QR abre directo el lector, como en las apps de billetera y
+        // de bancos. Un pasajero paga el pasaje, no cobra: por eso aquí no hay
+        // un QR propio para recibir dinero.
+        .fullScreenCover(isPresented: $showPagarConQR) {
+            EscanerQRView(errorPago: { monederoStore.errorParaCobrarPasaje($0) }) { importe in
+                monederoStore.cobrarPasaje(importe)
+            }
+            .seguirTemaForzado()
+        }
         // Sheet del Carné Digital (identificación con código de barras)
         .sheet(isPresented: $showCarneDigital) {
-            CarneDigitalView(nombre: nombre, empresa: empresaDelCarnet)
+            CarneDigitalView(nombre: cuenta.nombre, empresa: empresaDelCarnet)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
                 .seguirTemaForzado()
@@ -202,8 +202,10 @@ struct PerfilView: View {
         }
         // Sheet de Datos Personales (reutilizado del SideDrawer)
         .sheet(isPresented: $showDatosPersonales) {
-            DatosPersonalesSheet()
-                .presentationDetents([.medium, .large])
+            DatosPersonalesSheet(empresa: empresa)
+                .id(empresa)
+                .seguirTemaForzado()
+                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
         // Disponibilidad y límites de los datos sin conexión
@@ -260,7 +262,7 @@ struct PerfilView: View {
                             .resizable()
                             .scaledToFill()
                     } else {
-                        Text(iniciales(nombre))
+                        Text(cuenta.iniciales)
                             .font(.headlineMd)
                             .foregroundStyle(acentoPerfil)
                     }
@@ -270,10 +272,10 @@ struct PerfilView: View {
                 .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(nombre)
+                    Text(cuenta.nombre)
                         .font(.title2.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(rolPerfil)
+                    Text(empresa.afiliacionPerfil)
                         .font(.caption.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .foregroundStyle(Color.onSurfaceVariant)
@@ -287,7 +289,7 @@ struct PerfilView: View {
                 if !apilarContenido { Spacer(minLength: 0) }
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel(nombre + ", " + rolPerfil
+            .accessibilityLabel(cuenta.nombre + ", " + empresa.afiliacionPerfil
                 + (mostrarCarnetFoto && hayCarnetGuardado
                    ? L.t(", carné guardado", ", card saved") : ""))
         }
@@ -323,7 +325,7 @@ struct PerfilView: View {
 
             MonederoCard(store: monederoStore,
                          onRecargar: { showRecargarSaldo = true },
-                         onMostrarQR: { showQRPasaje = true },
+                         onPagarConQR: { showPagarConQR = true },
                          empresa: empresa)
 
             grupoFilas {
@@ -528,11 +530,6 @@ struct PerfilView: View {
         .accessibilityHint(L.t("Doble toque para abrir", "Double tap to open"))
     }
 
-    // MARK: - Helpers
-    private func iniciales(_ name: String) -> String {
-        let parts = name.split(separator: " ").prefix(2)
-        return parts.compactMap { $0.first }.map { String($0) }.joined()
-    }
 }
 
 #Preview {

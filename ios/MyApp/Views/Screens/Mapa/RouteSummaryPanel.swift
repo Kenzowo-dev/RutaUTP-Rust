@@ -30,6 +30,7 @@ struct RouteSummaryPanel: View {
 
     var body: some View {
         tarjeta
+            .modifier(TambaleoCaminata(activo: vm.caminataDirecta != nil))
     }
 
     /// Tarjeta compacta para que el recorrido se vea en el mapa: el resumen se
@@ -84,9 +85,17 @@ struct RouteSummaryPanel: View {
         ScrollView(.vertical) {
             VStack(alignment: .leading, spacing: 6) {
                 header
-                if !pages.isEmpty {
+                if let caminata = vm.caminataDirecta {
+                    // A un paso: ni micros ni acciones de viaje, solo las ofertas
+                    // por si algo queda de camino.
+                    CaminataDirectaResumen(caminata: caminata)
+                        .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
+                    if !vm.corredorNegocios.isEmpty { filaOfertas }
+                } else if !pages.isEmpty {
                     carousel
+                    if puedeConfirmarSubida, !vm.corredorNegocios.isEmpty { filaOfertas }
                     avisoCambios
+                    avisoCaminataLarga
                 } else if let mensaje = vm.mensajeRuta {
                     Text(L.aviso(mensaje)).foregroundStyle(Color.onSurfaceVariant)
                     if !vm.alternativasItinerario.isEmpty {
@@ -119,6 +128,50 @@ struct RouteSummaryPanel: View {
         .onPreferenceChange(RoutePanelHeightKey.self) { height in
             let rounded = ceil(height)
             if rounded > 0, contentHeight != rounded { contentHeight = rounded }
+        }
+    }
+
+    private var filaOfertas: some View {
+        Button { vm.hojaNegocios = .lista } label: {
+            HStack {
+                Label(L.t("Ofertas en ruta", "Offers along the route"), systemImage: "ticket")
+                Spacer()
+                Text(vm.corredorNegocios.count.formatted()).monospacedDigit()
+                Image(systemName: "chevron.right").font(.caption)
+                    .accessibilityHidden(true)
+            }
+            .font(.subheadline)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Color.appAccent)
+    }
+
+    /// Ningún micro llega más cerca: la opción es una sugerencia y dice dónde
+    /// bajar, o dónde subir, y cuánto caminar.
+    @ViewBuilder
+    private var avisoCaminataLarga: some View {
+        if let plan = pages.first(where: { $0.optionID == visibleOptionID }) ?? pages.first {
+            let installed = vm.itinerarioInstalado
+            let metrics = (installed?.plan.optionID == plan.optionID ? installed?.metrics : nil)
+                ?? ItineraryMetrics(plan: plan)
+            Group {
+                if metrics.walkToDestinationMeters > MapaViewModel.radioBusquedaRuta {
+                    Label(L.f("Ningún micro llega más cerca. Baja en {0} y camina {1} m hasta tu destino.",
+                              "No bus gets any closer. Get off at {0} and walk {1} m to your destination.",
+                              [plan.alight.nombreVisible, "\(Int(ceil(metrics.walkToDestinationMeters)))"]),
+                          systemImage: "figure.walk")
+                } else if metrics.walkToBoardMeters > MapaViewModel.radioBusquedaRuta {
+                    Label(L.f("Ningún micro pasa más cerca. Camina {0} m hasta {1} para subir.",
+                              "No bus passes any closer. Walk {0} m to {1} to board.",
+                              ["\(Int(ceil(metrics.walkToBoardMeters)))", plan.board.nombreVisible]),
+                          systemImage: "figure.walk")
+                }
+            }
+            .font(.caption)
+            .foregroundStyle(Color.onSurfaceVariant)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

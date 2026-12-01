@@ -27,6 +27,8 @@ struct SeguridadView: View {
     @AppStorage(ContactoEmergencia.claveNumero) private var contactoNumero = ""
     @AppStorage(ContactoEmergencia.claveParentesco) private var contactoParentesco = ""
     @AppStorage(ContactoEmergencia.claveAlternativo) private var contactoAlternativo = ""
+    /// Contactos 2 y 3; el principal sigue en las claves de arriba.
+    private var contactos = ContactosEmergenciaGuardados()
     @State private var selectedReporte: ReporteComunidad?
     @State private var comentarAlAbrir = false
     /// Likes/dislikes de la sección Comunidad (compartido entre las cards
@@ -107,25 +109,35 @@ struct SeguridadView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 14)
                 selectorSeccion
-                ScrollView(.vertical, showsIndicators: false) {
-                    LazyVStack(spacing: 24) {
-                        if Self.soloComunidadDebug {
-                            comunidadSection
-                        } else if Self.soloZonasDebug {
-                            paraderosSection
-                            AvisosLineasSeguridad(rutas: catalogoLineas)
-                        } else if seccion == .ayuda {
-                            accesosRapidos
-                            cercaDeTi
-                            paraderosSection
-                            AvisosLineasSeguridad(rutas: catalogoLineas)
-                        } else {
-                            comunidadSection
+                // Cada sección tiene su propio desplazamiento y empieza arriba.
+                // Con uno compartido, volver a Ayuda tras bajar por Comunidad
+                // conservaba el desplazamiento de Comunidad, más larga: Ayuda
+                // quedaba por encima de lo visible y la pantalla se veía vacía.
+                // El ZStack superpone las dos durante el fundido, sin repartir
+                // la altura entre ellas.
+                ZStack {
+                    ScrollView(.vertical, showsIndicators: false) {
+                        LazyVStack(spacing: 24) {
+                            if Self.soloComunidadDebug {
+                                comunidadSection
+                            } else if Self.soloZonasDebug {
+                                paraderosSection
+                                AvisosLineasSeguridad(rutas: catalogoLineas)
+                            } else if seccion == .ayuda {
+                                accesosRapidos
+                                cercaDeTi
+                                paraderosSection
+                                AvisosLineasSeguridad(rutas: catalogoLineas)
+                            } else {
+                                comunidadSection
+                            }
+                            Spacer(minLength: 20)
                         }
-                        Spacer(minLength: 20)
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 16)
+                    .id(seccion)
+                    .transition(.opacity)
                 }
             }
             .padding(.bottom, tabBarHeight)
@@ -181,7 +193,9 @@ struct SeguridadView: View {
         }
         .sheet(isPresented: $showReportarSheet) {
             ReportarSheet(locationService: locationService)
-                .presentationDetents([.medium, .large])
+                // Alto completo: la alerta pide qué pasó, dónde y cuándo.
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
         }
         // AÑADIR (Comunidad): sheet propio, distinto al de reportar, con foto
         // (cámara/galería) y ubicación en Apple Maps.
@@ -213,6 +227,13 @@ struct SeguridadView: View {
             if let alternativo = ContactoEmergencia.telefonoValido(contactoAlternativo), alternativo != numeroContacto {
                 Button(L.t("Llamar al otro número", "Call the alternate number")) {
                     if let url = URL(string: "tel://" + alternativo) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+            }
+            ForEach(contactos.llamables.filter { $0.ranura > 0 }) { otro in
+                Button(L.t("Llamar a ", "Call ") + otro.nombreVisible) {
+                    if let numero = otro.numero, let url = URL(string: "tel://" + numero) {
                         UIApplication.shared.open(url)
                     }
                 }

@@ -46,8 +46,14 @@ struct NavegacionRutaView: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverOn
     @AccessibilityFocusState(for: .voiceOver) private var enfocarLlegada: Bool
 
-    init(ruta: RutaOpcion, locationService: LocationServiceProtocol, onFinish: @escaping () -> Void) {
+    /// Recorrido del feed cuando `ruta` ya trae obras, cierres o desvíos
+    /// aplicados: el tramo que la línea deja de atender se mide sobre él.
+    let recorridoFeed: [CLLocationCoordinate2D]?
+
+    init(ruta: RutaOpcion, locationService: LocationServiceProtocol,
+         recorridoFeed: [CLLocationCoordinate2D]? = nil, onFinish: @escaping () -> Void) {
         self.ruta = ruta
+        self.recorridoFeed = recorridoFeed
         self.onFinish = onFinish
         _viewModel = StateObject(wrappedValue: NavegacionRutaViewModel(ruta: ruta, locationService: locationService))
     }
@@ -85,6 +91,9 @@ struct NavegacionRutaView: View {
                 )
                 .ignoresSafeArea()
                 .accessibilityHidden(llego)
+                // VoiceOver: el mapa empieza arriba y expone cada paradero; sin
+                // esto se leían todos antes que la cabecera y su botón de volver.
+                .accessibilitySortPriority(-1)
 
                 VStack(spacing: 12) {
                     cabecera
@@ -148,10 +157,17 @@ struct NavegacionRutaView: View {
             default: break
             }
             guard voiceOverOn, scenePhase == .active, pantallaVisible else { return }
-            enfocarLlegada = viewModel.estado == .finalizado
-            if !enfocarLlegada {
+            // La llegada no se anuncia: su alerta recibe el foco (abajo).
+            if viewModel.estado != .finalizado {
                 AccesibilidadIdioma.anunciar(instruccion + ". " + subtitulo)
             }
+        }
+        // La alerta de llegada se inserta en la misma actualización que cambia
+        // `llego`: el foco se pide cuando ya existe para VoiceOver.
+        .task(id: llego) {
+            enfocarLlegada = false
+            guard llego, voiceOverOn, await FocoAccesible.esperar() else { return }
+            enfocarLlegada = true
         }
         .sheet(isPresented: $eligiendoParadero) {
             SelectorParaderoBajada(viewModel: viewModel, linea: ruta.linea, finalDeLinea: ruta.paradaFinVisible)
@@ -176,11 +192,12 @@ struct NavegacionRutaView: View {
     /// avisos, no en cada lectura del GPS.
     private func actualizarCambios(_ alertas: [RouteChangeAlert]) {
         let recorrido = viewModel.shape
+        let feed = recorridoFeed ?? recorrido
         var afectan: [RouteChangeAlert] = []
         var enMapa: [CambioRutaEnMapa] = []
         for aviso in alertas {
             let misma = aviso.routeId == ruta.id
-            let tramo = misma ? TramoCambioRuta.coordenadas(de: aviso, en: recorrido) : nil
+            let tramo = misma ? TramoCambioRuta.coordenadas(de: aviso, en: feed) : nil
             guard TramoCambioRuta.afecta(aviso, tramo: tramo, recorrido: recorrido, mismaRuta: misma) else { continue }
             afectan.append(aviso)
             enMapa.append(CambioRutaEnMapa(aviso: aviso, tramo: tramo ?? [], calleNueva: aviso.calleNueva))
@@ -645,6 +662,9 @@ struct NavegacionRutaView: View {
             .frame(maxWidth: 340)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .padding(.horizontal, 24)
+            // Modal para VoiceOver: el mapa de UIKit queda fuera de su alcance.
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
         }
     }
 }

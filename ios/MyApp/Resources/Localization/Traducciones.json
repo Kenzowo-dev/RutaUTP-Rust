@@ -1,4 +1,193 @@
 {
+  "Seleccionar empresa": {
+    "en": "Select company",
+    "fr": "Choisir une entreprise",
+    "pt-BR": "Selecionar empresa",
+    "de": "Unternehmen auswählen",
+    "zh-Hans": "选择企业"
+  },
+  "Seleccionar sede": {
+    "en": "Select workplace",
+    "fr": "Choisir un site",
+    "pt-BR": "Selecionar unidade",
+    "de": "Standort auswählen",
+    "zh-Hans": "选择地点"
+  },
+  "Seleccionar empresa sin sede": {
+    "en": "Select company without a workplace",
+    "fr": "Choisir cette entreprise sans site",
+    "pt-BR": "Selecionar empresa sem unidade",
+    "de": "Unternehmen ohne Standort auswählen",
+    "zh-Hans": "仅选择企业"
+  },
+  "La sede será tu referencia en el mapa y la app usará los colores de tu empresa.": {
+    "en": "Your workplace will be your map reference and the app will use your company colors.",
+    "fr": "Le site servira de repère sur la carte et l’application utilisera les couleurs de votre entreprise.",
+    "pt-BR": "A unidade será sua referência no mapa e o app usará as cores da sua empresa.",
+    "de": "Der Standort dient als Bezugspunkt auf der Karte und die App übernimmt die Farben deines Unternehmens.",
+    "zh-Hans": "所选地点将作为地图参考点，应用会使用企业配色。"
+  },
+  "Estudiante UTP": {
+    "en": "UTP student",
+    "fr": "Étudiant UTP",
+    "pt-BR": "Estudante da UTP",
+    "de": "Studierende der UTP",
+    "zh-Hans": "UTP 学生"
+  },
+  "Comunidad escolar · {0}": {
+    "en": "School community · {0}",
+    "fr": "Communauté scolaire · {0}",
+    "pt-BR": "Comunidade escolar · {0}",
+    "de": "Schulgemeinschaft · {0}",
+    "zh-Hans": "{0} · 学校成员"
+  },
+  "Colaborador · {0}": {
+    "en": "Employee · {0}",
+    "fr": "Personnel · {0}",
+    "pt-BR": "Colaborador · {0}",
+    "de": "Mitarbeitende · {0}",
+    "zh-Hans": "{0} · 员工"
+  },
+  "Correo UTP de muestra": {
+    "en": "Sample UTP email",
+    "fr": "Exemple d’adresse e-mail UTP",
+    "pt-BR": "E-mail de exemplo da UTP",
+    "de": "UTP-Beispieladresse",
+    "zh-Hans": "UTP 示例邮箱"
+  },
+  "Datos de contacto": {
+    "en": "Contact details",
+    "fr": "Coordonnées",
+    "pt-BR": "Dados de contato",
+    "de": "Kontaktdaten",
+    "zh-Hans": "联系方式"
+  },
+  "Carrera": {
+    "en": "Degree program",
+    "fr": "Filière",
+    "pt-BR": "Curso",
+    "de": "Studiengang",
+    "zh-Hans": "专业"
+  },
+  "Ingeniería de Software": {
+    "en": "Software Engineering",
+    "fr": "Génie logiciel",
+    "pt-BR": "Engenharia de Software",
+    "de": "Softwaretechnik",
+    "zh-Hans": "软件工程"
+  },
+  "Código UTP": {
+    "en": "UTP code",
+    "fr": "Code UTP",
+    "pt-BR": "Código UTP",
+    "de": "UTP-Kennung",
+    "zh-Hans": "UTP 编号"
+  },
+  "Modalidad": {
+    "en": "Study mode",
+    "fr": "Mode d’enseignement",
+    "pt-BR": "Modalidade de ensino",
+    "de": "Studienform",
+    "zh-Hans": "授课方式"
+  },
+  "Presencial": {
+    "en": "In person",
+    "fr": "En présentiel",
+    "pt-BR": "Presencial",
+    "de": "In Präsenz",
+    "zh-Hans": "面授"
+  },
+  "Datos académicos": {
+    "en": "Academic details",
+    "fr": "Informations universitaires",
+    "pt-BR": "Dados acadêmicos",
+    "de": "Studiendaten",
+    "zh-Hans": "学业信息"
+  },
+  "Datos del colegio": {
+    "en": "School details",
+    "fr": "Informations scolaires",
+    "pt-BR": "Dados escolares",
+    "de": "Schuldaten",
+    "zh-Hans": "学校信息"
+  },
+  "Datos laborales": {
+    "en": "Employment details",
+    "fr": "Informations professionnelles",
+    "pt-BR": "Dados profissionais",
+    "de": "Berufliche Angaben",
+    "zh-Hans": "工作信息"
+  },
+  "Campus": {
+    "en": "Campus",
+    "fr": "Campus",
+    "pt-BR": "Campus",
+    "de": "Campus",
+    "zh-Hans": "校区"
+  },
+  "Sede escolar": {
+    "en": "School location",
+    "fr": "Site scolaire",
+    "pt-BR": "Unidade escolar",
+    "de": "Schulstandort",
+    "zh-Hans": "学校校区"
+  },
+  "El correo institucional es de solo lectura.": {
+    "en": "Your institutional email is read-only.",
+    "fr": "Votre adresse e-mail institutionnelle est en lecture seule.",
+    "pt-BR": "O e-mail institucional é somente leitura.",
+    "de": "Die Hochschul-E-Mail-Adresse ist schreibgeschützt.",
+    "zh-Hans": "学校邮箱为只读。"
+  },
+  "Estándar": {
+    "en": "Standard",
+    "fr": "Standard",
+    "pt-BR": "Padrão",
+    "de": "Standard",
+    "zh-Hans": "标准"
+  },
+  "Satelital": {
+    "en": "Satellite",
+    "fr": "Satellite",
+    "pt-BR": "Satélite",
+    "de": "Satellit",
+    "zh-Hans": "卫星"
+  },
+  "Híbrido": {
+    "en": "Hybrid",
+    "fr": "Hybride",
+    "pt-BR": "Híbrido",
+    "de": "Hybrid",
+    "zh-Hans": "混合"
+  },
+  "Centrar en el lugar guardado": {
+    "en": "Center on saved place",
+    "fr": "Centrer sur le lieu enregistré",
+    "pt-BR": "Centralizar no lugar salvo",
+    "de": "Auf den gespeicherten Ort zentrieren",
+    "zh-Hans": "将地图居中到已保存的地点"
+  },
+  "Ocultar detalles": {
+    "en": "Hide details",
+    "fr": "Masquer les détails",
+    "pt-BR": "Ocultar detalhes",
+    "de": "Details ausblenden",
+    "zh-Hans": "隐藏详情"
+  },
+  "Mostrar detalles": {
+    "en": "Show details",
+    "fr": "Afficher les détails",
+    "pt-BR": "Mostrar detalhes",
+    "de": "Details anzeigen",
+    "zh-Hans": "显示详情"
+  },
+  "Transporte cercano": {
+    "en": "Nearby transit",
+    "fr": "Transports à proximité",
+    "pt-BR": "Transporte por perto",
+    "de": "Nahverkehr in der Nähe",
+    "zh-Hans": "附近的公交线路"
+  },
   "Elige la línea y el ramal del cambio.": {
     "en": "Choose the line and branch affected by the change.",
     "fr": "Choisissez la ligne et la branche concernées par le changement.",
@@ -2281,13 +2470,6 @@
     "pt-BR": "Busque uma avenida ou um ponto de ônibus",
     "zh-Hans": "搜索大道或公交站点"
   },
-  "Busca una dirección o lugar": {
-    "de": "Suchen Sie eine Adresse oder einen Ort",
-    "en": "Search an address or place",
-    "fr": "Rechercher une adresse ou un lieu",
-    "pt-BR": "Pesquise um endereço ou lugar",
-    "zh-Hans": "搜索地址或地点"
-  },
   "Busca una ruta desde tu ubicación hasta este destino.": {
     "de": "Findet Wegbeschreibungen von Ihrem Standort zu diesem Ziel.",
     "en": "Finds directions from your location to this destination.",
@@ -2364,13 +2546,6 @@
     "fr": "Recherche de position",
     "pt-BR": "Buscando localização",
     "zh-Hans": "正在定位"
-  },
-  "Buscando…": {
-    "de": "Suche…",
-    "en": "Searching…",
-    "fr": "Recherche…",
-    "pt-BR": "Procurando…",
-    "zh-Hans": "正在寻找..."
   },
   "Buscar cerca de mí": {
     "de": "Finden Sie Haltestellen in meiner Nähe",
@@ -3443,13 +3618,6 @@
     "pt-BR": "Copiado",
     "zh-Hans": "已复制"
   },
-  "Copiar código ": {
-    "de": "Code kopieren ",
-    "en": "Copy code ",
-    "fr": "Copier le code ",
-    "pt-BR": "Copiar código ",
-    "zh-Hans": "复制代码 "
-  },
   "Copiar código del cupón": {
     "de": "Gutscheincode kopieren",
     "en": "Copy coupon code",
@@ -3583,20 +3751,6 @@
     "pt-BR": "Cuidado com os batedores de carteira na parada Mercado Mayorista durante a hora do rush.",
     "zh-Hans": "高峰时段在 Mercado Mayorista 车站提防扒手。"
   },
-  "Cupón demo": {
-    "de": "Demo-Gutschein",
-    "en": "Demo coupon",
-    "fr": "Coupon de démonstration",
-    "pt-BR": "Cupom de demonstração",
-    "zh-Hans": "演示优惠券"
-  },
-  "Cupón vencido": {
-    "de": "Gutschein abgelaufen",
-    "en": "Coupon expired",
-    "fr": "Coupon expiré",
-    "pt-BR": "Cupom expirou",
-    "zh-Hans": "优惠券已过期"
-  },
   "CÓDIGO DE MUESTRA": {
     "de": "BEISPIELCODE",
     "en": "SAMPLE CODE",
@@ -3702,26 +3856,12 @@
     "pt-BR": "DEMONSTRAÇÃO",
     "zh-Hans": "演示版"
   },
-  "DEMO DE SEGUIMIENTO": {
-    "de": "TRACKING-DEMO",
-    "en": "TRACKING DEMO",
-    "fr": "DÉMO DE SUIVI",
-    "pt-BR": "DEMONSTRAÇÃO DE RASTREAMENTO",
-    "zh-Hans": "追踪演示"
-  },
   "DESCRIPCIÓN": {
     "de": "BESCHREIBUNG",
     "en": "DESCRIPTION",
     "fr": "DESCRIPTION",
     "pt-BR": "DESCRIÇÃO",
     "zh-Hans": "描述"
-  },
-  "DESTINO": {
-    "de": "ZIEL",
-    "en": "DESTINATION",
-    "fr": "DESTINATION",
-    "pt-BR": "DESTINO",
-    "zh-Hans": "目的地"
   },
   "DIRECCIÓN": {
     "de": "ADRESSE",
@@ -4016,13 +4156,6 @@
     "fr": "Adresse du lieu marqué ✓",
     "pt-BR": "Endereço do local marcado ✓",
     "zh-Hans": "标记地点的地址 ✓"
-  },
-  "Dirección o lugar en Trujillo": {
-    "de": "Adresse oder Ort in Trujillo",
-    "en": "Address or place in Trujillo",
-    "fr": "Adresse ou lieu à Trujillo",
-    "pt-BR": "Endereço ou local em Trujillo",
-    "zh-Hans": "地址或地点在 Trujillo"
   },
   "Diseño y desarrollo": {
     "de": "Design und Entwicklung",
@@ -4619,13 +4752,6 @@
     "pt-BR": "Escolha câmera ou biblioteca de fotos",
     "zh-Hans": "选择相机或照片库"
   },
-  "Elige la billetera que quieres mostrar.": {
-    "de": "Wählen Sie die Brieftasche aus, die Sie anzeigen möchten.",
-    "en": "Choose the wallet you want to show.",
-    "fr": "Choisissez le portefeuille que vous souhaitez afficher.",
-    "pt-BR": "Escolha a carteira que deseja mostrar.",
-    "zh-Hans": "选择您要显示的钱包。"
-  },
   "Elige la empresa a la que perteneces. Después podrás confirmar tu sede.": {
     "de": "Wählen Sie das Unternehmen aus, zu dem Sie gehören. Anschließend können Sie Ihren Arbeitsplatz bestätigen.",
     "en": "Choose the company you belong to. Then you can confirm your workplace.",
@@ -4969,20 +5095,6 @@
     "pt-BR": "É hora de sair para {0}. Abra o RutaUTP para conferir seu destino.",
     "zh-Hans": "该出发前往{0}了。打开RutaUTP查看目的地。"
   },
-  "Es una demostración: el código lleva los datos de una cuenta inventada y ninguna app de pagos lo leerá como un cobro. No se mueve dinero real.": {
-    "de": "Dies ist eine Demo: Der Code enthält die Details eines erstellten Kontos und wird von keiner Zahlungs-App als Belastung gelesen. Es bewegt sich kein echtes Geld.",
-    "en": "This is a demo: the code carries the details of a made-up account and no payment app will read it as a charge. No real money moves.",
-    "fr": "Il s'agit d'une démo : le code contient les détails d'un compte créé et aucune application de paiement ne le lira comme un frais. Aucun mouvement d'argent réel.",
-    "pt-BR": "Esta é uma demonstração: o código contém os detalhes de uma conta inventada e nenhum aplicativo de pagamento irá lê-lo como uma cobrança. Não há movimentação de dinheiro real.",
-    "zh-Hans": "这是一个演示：代码包含虚构帐户的详细信息，任何支付应用程序都不会将其读取为收费。没有真正的资金流动。"
-  },
-  "Escanea el QR del cobrador y se descuenta el pasaje ({0}) del saldo de demostración.": {
-    "de": "Scannen Sie den QR-Code des Fahrgeldkassierers. Der Fahrpreis ({0}) wird vom Demo-Guthaben abgezogen.",
-    "en": "Scan the collector's QR and the fare ({0}) is deducted from the demo balance.",
-    "fr": "Scannez le QR du receveur : le tarif ({0}) sera déduit du solde de démonstration.",
-    "pt-BR": "Escaneie o QR do cobrador e a passagem ({0}) será descontada do saldo de demonstração.",
-    "zh-Hans": "扫描收款员的二维码，将从演示余额中扣除车费（{0}）。"
-  },
   "Escanear QR": {
     "de": "QR scannen",
     "en": "Scan QR",
@@ -4996,20 +5108,6 @@
     "fr": "Scanner un autre",
     "pt-BR": "Digitalize outro",
     "zh-Hans": "扫描另一个"
-  },
-  "Escanear un QR": {
-    "de": "Scannen Sie einen QR",
-    "en": "Scan a QR",
-    "fr": "Scanner un QR",
-    "pt-BR": "Digitalize um QR",
-    "zh-Hans": "扫描二维码"
-  },
-  "Escribe el nombre del lugar o su dirección. Al encontrarlo, lo seleccionaremos como destino del viaje.": {
-    "de": "Geben Sie einen Ortsnamen oder eine Adresse ein. Sobald es gefunden wurde, wird es als Ihr Reiseziel ausgewählt.",
-    "en": "Enter a place name or address. Once found, it will be selected as your trip destination.",
-    "fr": "Saisissez un nom de lieu ou une adresse. Une fois trouvé, il sera sélectionné comme destination de votre voyage.",
-    "pt-BR": "Insira um nome de local ou endereço. Uma vez encontrado, ele será selecionado como destino de viagem.",
-    "zh-Hans": "输入地名或地址。一旦找到，它将被选为您的旅行目的地。"
   },
   "Escribe una dirección o elige un punto con las acciones del mapa": {
     "de": "Geben Sie eine Adresse ein oder wählen Sie mithilfe der Kartenaktionen einen Punkt aus",
@@ -5465,20 +5563,6 @@
     "fr": "Football",
     "pt-BR": "Futebol",
     "zh-Hans": "足球"
-  },
-  "GPS ACTIVO": {
-    "de": "GPS EIN",
-    "en": "GPS ON",
-    "fr": "GPS activé",
-    "pt-BR": "GPS LIGADO",
-    "zh-Hans": "GPS 开启"
-  },
-  "GPS DESACTIVADO": {
-    "de": "GPS AUS",
-    "en": "GPS OFF",
-    "fr": "GPS désactivé",
-    "pt-BR": "GPS DESLIGADO",
-    "zh-Hans": "GPS 关闭"
   },
   "GPS listo · elige un destino": {
     "de": "GPS-fähig · Wählen Sie ein Ziel",
@@ -7265,13 +7349,6 @@
     "pt-BR": "Mercado",
     "zh-Hans": "市场"
   },
-  "Mi QR para recibir": {
-    "de": "Mein QR-Code zum Empfangen",
-    "en": "My QR to receive",
-    "fr": "Mon QR pour recevoir",
-    "pt-BR": "Meu QR para receber",
-    "zh-Hans": "我的收款二维码"
-  },
   "Mi Ubicación": {
     "de": "Mein Standort",
     "en": "My Location",
@@ -7587,13 +7664,6 @@
     "pt-BR": "Mostra a rota, paradas e opções de navegação",
     "zh-Hans": "显示路线、停靠站和导航选项"
   },
-  "Muestra este código para recibir una transferencia.": {
-    "de": "Zeigen Sie diesen Code vor, um eine Überweisung zu erhalten.",
-    "en": "Show this code to receive a transfer.",
-    "fr": "Montrez ce code pour recevoir un virement.",
-    "pt-BR": "Mostre este código para receber uma transferência.",
-    "zh-Hans": "显示此代码即可接收转账。"
-  },
   "Muestra este recorrido en el mapa.": {
     "de": "Zeigt diese Route auf der Karte.",
     "en": "Shows this route on the map.",
@@ -7762,13 +7832,6 @@
     "pt-BR": "NE",
     "zh-Hans": "东北"
   },
-  "NEGOCIO DEMO · PROMOCIÓN DE EJEMPLO": {
-    "de": "DEMO-GESCHÄFT · MUSTERANGEBOT",
-    "en": "DEMO BUSINESS · SAMPLE OFFER",
-    "fr": "ENTREPRISE DE DÉMO · EXEMPLE D'OFFRE",
-    "pt-BR": "NEGÓCIO DEMO · OFERTA DE AMOSTRA",
-    "zh-Hans": "演示业务·样品优惠"
-  },
   "NO": {
     "de": "NW",
     "en": "NW",
@@ -7852,13 +7915,6 @@
     "fr": "Cette ligne est introuvable.",
     "pt-BR": "Não encontramos essa linha.",
     "zh-Hans": "未找到该线路。"
-  },
-  "No encontramos ese lugar en Trujillo.": {
-    "de": "Kein passender Ort in Trujillo gefunden.",
-    "en": "No matching place found in Trujillo.",
-    "fr": "Aucun lieu correspondant trouvé dans Trujillo.",
-    "pt-BR": "Nenhum local correspondente encontrado em Trujillo.",
-    "zh-Hans": "在 Trujillo 中找不到匹配的地方。"
   },
   "No encontramos esta ubicación.": {
     "de": "Dieser Ort wurde nicht gefunden.",
@@ -7992,13 +8048,6 @@
     "fr": "Impossible de trouver l'emplacement. Vérifiez votre connexion.",
     "pt-BR": "Não foi possível encontrar o local. Verifique sua conexão.",
     "zh-Hans": "找不到位置。检查您的连接。"
-  },
-  "No pudimos buscar ese destino. Comprueba tu conexión.": {
-    "de": "Dieses Ziel konnte nicht gesucht werden. Überprüfen Sie Ihre Verbindung.",
-    "en": "Could not search for that destination. Check your connection.",
-    "fr": "Impossible de rechercher cette destination. Vérifiez votre connexion.",
-    "pt-BR": "Não foi possível pesquisar esse destino. Verifique sua conexão.",
-    "zh-Hans": "无法搜索该目的地。检查您的连接。"
   },
   "No pudimos cargar el catálogo de paraderos.": {
     "de": "Der Haltestellenkatalog konnte nicht geladen werden.",
@@ -8636,13 +8685,6 @@
     "fr": "PAYER AVEC",
     "pt-BR": "PAGUE COM",
     "zh-Hans": "支付方式"
-  },
-  "PAGAR": {
-    "de": "ZAHLEN",
-    "en": "PAY",
-    "fr": "PAYER",
-    "pt-BR": "PAGAR",
-    "zh-Hans": "支付"
   },
   "PARADERO": {
     "de": "HALTESTELLE",
@@ -9575,13 +9617,6 @@
     "pt-BR": "Página {0} de 3",
     "zh-Hans": "第 {0} 页（共 3 页）"
   },
-  "QR de cobro de demostración": {
-    "de": "Demo-QR-Code zum Empfangen",
-    "en": "Demo payment QR",
-    "fr": "QR de réception de démonstration",
-    "pt-BR": "QR de recebimento de demonstração",
-    "zh-Hans": "演示收款二维码"
-  },
   "QR de pago": {
     "de": "Zahlungs-QR",
     "en": "Payment QR",
@@ -9679,6 +9714,13 @@
     "fr": "ITINÉRAIRE OFFICIEL",
     "pt-BR": "ROTA OFICIAL",
     "zh-Hans": "官方路线"
+  },
+  "RECORRIDO CON CAMBIOS": {
+    "en": "ROUTE WITH CHANGES",
+    "fr": "ITINÉRAIRE MODIFIÉ",
+    "pt-BR": "ROTA COM MUDANÇAS",
+    "de": "GEÄNDERTE ROUTE",
+    "zh-Hans": "路线有变更"
   },
   "REPORTAR": {
     "de": "MELDEN",
@@ -10316,13 +10358,6 @@
     "fr": "PAS D'ETA",
     "pt-BR": "SEM hora prevista de chegada",
     "zh-Hans": "没有预计到达时间"
-  },
-  "SIN GPS": {
-    "de": "KEIN GPS",
-    "en": "NO GPS",
-    "fr": "PAS DE GPS",
-    "pt-BR": "SEM GPS",
-    "zh-Hans": "无 GPS 定位"
   },
   "SO": {
     "de": "SW",
@@ -11213,13 +11248,6 @@
     "pt-BR": "Tipo de veículo",
     "zh-Hans": "车辆类型"
   },
-  "Titular": {
-    "de": "Kontoinhaber",
-    "en": "Holder",
-    "fr": "Titulaire",
-    "pt-BR": "Titular",
-    "zh-Hans": "账户持有人"
-  },
   "Toca Añadir lugar para guardar tu primer lugar.": {
     "de": "Tippen Sie auf Ort hinzufügen, um Ihren ersten Ort zu speichern.",
     "en": "Tap Add place to save your first place.",
@@ -11738,13 +11766,6 @@
     "pt-BR": "Sua viagem",
     "zh-Hans": "你的旅行"
   },
-  "Tu viaje, paso a paso": {
-    "de": "Ihre Reise, Schritt für Schritt",
-    "en": "Your journey, step by step",
-    "fr": "Votre voyage, étape par étape",
-    "pt-BR": "Sua jornada, passo a passo",
-    "zh-Hans": "你的旅程，一步一步"
-  },
   "Tus datos se conservaron. Reintenta la lectura para recuperarlos.": {
     "de": "Ihre Daten blieben erhalten. Versuchen Sie es noch einmal zu lesen, um Ihre Ziele wiederherzustellen.",
     "en": "Your data was preserved. Retry reading it to recover your destinations.",
@@ -11752,12 +11773,12 @@
     "pt-BR": "Seus dados foram preservados. Tente lê-lo novamente para recuperar seus destinos.",
     "zh-Hans": "您的数据已保留。重试读取它以恢复您的目的地。"
   },
-  "Tus lugares guardados de la pestaña Guardado. UTP siempre aparece.": {
-    "de": "Ihre gespeicherten Orte. UTP erscheint immer.",
-    "en": "Your saved places. UTP always appears.",
-    "fr": "Vos lieux enregistrés. UTP apparaît toujours.",
-    "pt-BR": "Seus lugares salvos. UTP sempre aparece.",
-    "zh-Hans": "您保存的地点。 UTP 总是出现。"
+  "La sede que elijas en Ajustes aparece automáticamente.": {
+    "de": "Der in den Einstellungen gewählte Arbeitsort erscheint automatisch.",
+    "en": "The workplace you choose in Settings appears automatically.",
+    "fr": "Le lieu de travail choisi dans les réglages apparaît automatiquement.",
+    "pt-BR": "O local de trabalho escolhido nos Ajustes aparece automaticamente.",
+    "zh-Hans": "你在设置中选择的工作地点会自动显示。"
   },
   "Tus lugares y líneas guardados, y las fotos del perfil y carné que hayas añadido.": {
     "de": "Ihre gespeicherten Orte und Linien sowie alle von Ihnen hinzugefügten Profil- und Kartenfotos.",
@@ -12031,13 +12052,6 @@
     "fr": "Vitesse de simulation",
     "pt-BR": "Velocidade de simulação",
     "zh-Hans": "模拟速度"
-  },
-  "Vence: ": {
-    "de": "Läuft ab: ",
-    "en": "Expires: ",
-    "fr": "Expire : ",
-    "pt-BR": "Expira: ",
-    "zh-Hans": "到期时间： "
   },
   "Vencido": {
     "de": "Abgelaufen",
@@ -15399,13 +15413,6 @@
     "de": "Verfolgung schließen",
     "zh-Hans": "关闭跟踪"
   },
-  "SEGUIMIENTO": {
-    "en": "TRACKING",
-    "fr": "SUIVI",
-    "pt-BR": "ACOMPANHAMENTO",
-    "de": "VERFOLGUNG",
-    "zh-Hans": "跟踪"
-  },
   "Ubicación del vehículo": {
     "en": "Vehicle location",
     "fr": "Position du véhicule",
@@ -15615,5 +15622,3162 @@
     "pt-BR": "Sem estimativa",
     "de": "Keine Schätzung",
     "zh-Hans": "暂无预计时间"
+  },
+  "Sugeridos": {
+    "en": "Suggested",
+    "fr": "Suggérés",
+    "pt-BR": "Sugeridos",
+    "de": "Vorschläge",
+    "zh-Hans": "建议"
+  },
+  "Guardados": {
+    "en": "Saved",
+    "fr": "Enregistrés",
+    "pt-BR": "Salvos",
+    "de": "Gespeichert",
+    "zh-Hans": "已保存"
+  },
+  "Lista de destinos": {
+    "en": "Destination list",
+    "fr": "Liste des destinations",
+    "pt-BR": "Lista de destinos",
+    "de": "Zielliste",
+    "zh-Hans": "目的地列表"
+  },
+  "Recientes": {
+    "en": "Recent",
+    "fr": "Récents",
+    "pt-BR": "Recentes",
+    "de": "Zuletzt gesucht",
+    "zh-Hans": "最近"
+  },
+  "Borrar": {
+    "en": "Clear",
+    "fr": "Effacer",
+    "pt-BR": "Limpar",
+    "de": "Löschen",
+    "zh-Hans": "清除"
+  },
+  "Borrar historial": {
+    "en": "Clear history",
+    "fr": "Effacer l'historique",
+    "pt-BR": "Limpar histórico",
+    "de": "Verlauf löschen",
+    "zh-Hans": "清除历史记录"
+  },
+  "¿Borrar el historial de búsqueda?": {
+    "en": "Clear search history?",
+    "fr": "Effacer l'historique de recherche ?",
+    "pt-BR": "Limpar o histórico de pesquisa?",
+    "de": "Suchverlauf löschen?",
+    "zh-Hans": "要清除搜索历史记录吗？"
+  },
+  "Aquí aparecerán los lugares que busques.": {
+    "en": "Places you search for will appear here.",
+    "fr": "Les lieux que vous recherchez apparaîtront ici.",
+    "pt-BR": "Os lugares que você pesquisar aparecerão aqui.",
+    "de": "Hier erscheinen die Orte, nach denen gesucht wurde.",
+    "zh-Hans": "你搜索过的地点会显示在这里。"
+  },
+  "Toca el marcador junto a un lugar buscado para guardarlo.": {
+    "en": "Tap the bookmark next to a searched place to save it.",
+    "fr": "Touchez le signet à côté d'un lieu recherché pour l'enregistrer.",
+    "pt-BR": "Toque no marcador ao lado de um lugar pesquisado para salvá-lo.",
+    "de": "Auf das Lesezeichen neben einem gesuchten Ort tippen, um ihn zu speichern.",
+    "zh-Hans": "轻点已搜索地点旁的书签即可保存。"
+  },
+  "Ningún lugar guardado coincide.": {
+    "en": "No saved place matches.",
+    "fr": "Aucun lieu enregistré ne correspond.",
+    "pt-BR": "Nenhum lugar salvo corresponde.",
+    "de": "Kein gespeicherter Ort passt.",
+    "zh-Hans": "没有匹配的已保存地点。"
+  },
+  "Buscado antes": {
+    "en": "Searched before",
+    "fr": "Déjà recherché",
+    "pt-BR": "Pesquisado antes",
+    "de": "Bereits gesucht",
+    "zh-Hans": "以前搜索过"
+  },
+  "Quitar del historial": {
+    "en": "Remove from history",
+    "fr": "Retirer de l'historique",
+    "pt-BR": "Remover do histórico",
+    "de": "Aus dem Verlauf entfernen",
+    "zh-Hans": "从历史记录中移除"
+  },
+  "Quitar de Guardados": {
+    "en": "Remove from Saved",
+    "fr": "Retirer des enregistrés",
+    "pt-BR": "Remover dos salvos",
+    "de": "Aus „Gespeichert“ entfernen",
+    "zh-Hans": "从“已保存”中移除"
+  },
+  "¿Quitar «{0}» de Guardados?": {
+    "en": "Remove “{0}” from Saved?",
+    "fr": "Retirer « {0} » des enregistrés ?",
+    "pt-BR": "Remover “{0}” dos salvos?",
+    "de": "„{0}“ aus „Gespeichert“ entfernen?",
+    "zh-Hans": "要将“{0}”从“已保存”中移除吗？"
+  },
+  "También dejará de aparecer en Guardado.": {
+    "en": "It will also disappear from Saved.",
+    "fr": "Il n'apparaîtra plus non plus dans Enregistrés.",
+    "pt-BR": "Também deixará de aparecer em Salvos.",
+    "de": "Er wird auch unter „Gespeichert“ nicht mehr angezeigt.",
+    "zh-Hans": "它也不会再出现在“已保存”中。"
+  },
+  "Guardado en tus lugares": {
+    "en": "Saved to your places",
+    "fr": "Enregistré dans vos lieux",
+    "pt-BR": "Salvo nos seus lugares",
+    "de": "In deinen Orten gespeichert",
+    "zh-Hans": "已保存到你的地点"
+  },
+  "Quitado de Guardados": {
+    "en": "Removed from Saved",
+    "fr": "Retiré des enregistrés",
+    "pt-BR": "Removido dos salvos",
+    "de": "Aus „Gespeichert“ entfernt",
+    "zh-Hans": "已从“已保存”中移除"
+  },
+  "No se pudieron cambiar tus lugares guardados.": {
+    "en": "Couldn't update your saved places.",
+    "fr": "Impossible de modifier vos lieux enregistrés.",
+    "pt-BR": "Não foi possível alterar seus lugares salvos.",
+    "de": "Die gespeicherten Orte konnten nicht geändert werden.",
+    "zh-Hans": "无法更新你保存的地点。"
+  },
+  "Escribe un nombre para guardar el contacto.": {
+    "en": "Enter a name to save the contact.",
+    "fr": "Saisissez un nom pour enregistrer le contact.",
+    "pt-BR": "Digite um nome para salvar o contato.",
+    "de": "Einen Namen eingeben, um den Kontakt zu speichern.",
+    "zh-Hans": "请输入姓名以保存联系人。"
+  },
+  "Sugerencias": {
+    "en": "Suggestions",
+    "fr": "Suggestions",
+    "pt-BR": "Sugestões",
+    "de": "Vorschläge",
+    "zh-Hans": "建议"
+  },
+  "Sin búsquedas recientes": {
+    "en": "No recent searches",
+    "fr": "Aucune recherche récente",
+    "pt-BR": "Nenhuma pesquisa recente",
+    "de": "Keine letzten Suchen",
+    "zh-Hans": "没有最近的搜索"
+  },
+  "Buscar «{0}»": {
+    "en": "Search for “{0}”",
+    "fr": "Rechercher « {0} »",
+    "pt-BR": "Pesquisar “{0}”",
+    "de": "Nach „{0}“ suchen",
+    "zh-Hans": "搜索“{0}”"
+  },
+  "Abre la búsqueda de destinos": {
+    "en": "Opens destination search",
+    "fr": "Ouvre la recherche de destinations",
+    "pt-BR": "Abre a pesquisa de destinos",
+    "de": "Öffnet die Zielsuche",
+    "zh-Hans": "打开目的地搜索"
+  },
+  "Línea afectada": {
+    "en": "Affected line",
+    "fr": "Ligne concernée",
+    "pt-BR": "Linha afetada",
+    "de": "Betroffene Linie",
+    "zh-Hans": "受影响线路"
+  },
+  "Líneas afectadas": {
+    "en": "Affected lines",
+    "fr": "Lignes concernées",
+    "pt-BR": "Linhas afetadas",
+    "de": "Betroffene Linien",
+    "zh-Hans": "受影响线路"
+  },
+  "Reportado desde": {
+    "en": "Reported from",
+    "fr": "Signalé depuis",
+    "pt-BR": "Relatado a partir de",
+    "de": "Gemeldet von",
+    "zh-Hans": "报告来自"
+  },
+  "Afecta a las líneas que pasan por aquí.": {
+    "en": "Affects the lines that pass here.",
+    "fr": "Concerne les lignes qui passent par ici.",
+    "pt-BR": "Afeta as linhas que passam por aqui.",
+    "de": "Betrifft die Linien, die hier vorbeifahren.",
+    "zh-Hans": "影响经过此处的线路。"
+  },
+  "Ahora va por": {
+    "en": "Now runs along",
+    "fr": "Passe maintenant par",
+    "pt-BR": "Agora passa por",
+    "de": "Fährt jetzt über",
+    "zh-Hans": "现改经"
+  },
+  "En el mapa, la línea continua es la calle por la que va ahora; la punteada, el tramo que deja de recorrer.": {
+    "en": "On the map, the solid line is the street it now takes; the dotted one, the stretch it no longer covers.",
+    "fr": "Sur la carte, la ligne continue est la rue empruntée désormais ; la ligne pointillée, le tronçon qui n’est plus desservi.",
+    "pt-BR": "No mapa, a linha contínua é a rua por onde passa agora; a pontilhada, o trecho que deixa de percorrer.",
+    "de": "Auf der Karte ist die durchgezogene Linie die Straße, die sie jetzt nimmt; die gepunktete der Abschnitt, den sie nicht mehr befährt.",
+    "zh-Hans": "地图上，实线是现在经过的街道；虚线是不再经过的路段。"
+  },
+  "En el mapa, el tramo punteado es el que la línea deja de recorrer.": {
+    "en": "On the map, the dotted stretch is the part the line no longer covers.",
+    "fr": "Sur la carte, le tronçon pointillé est celui que la ligne ne dessert plus.",
+    "pt-BR": "No mapa, o trecho pontilhado é o que a linha deixa de percorrer.",
+    "de": "Auf der Karte ist der gepunktete Abschnitt der Teil, den die Linie nicht mehr befährt.",
+    "zh-Hans": "地图上，虚线路段是该线路不再经过的部分。"
+  },
+  "Promoción cerca: {0}": {
+    "en": "Deal nearby: {0}",
+    "fr": "Offre à proximité : {0}",
+    "pt-BR": "Promoção por perto: {0}",
+    "de": "Angebot in der Nähe: {0}",
+    "zh-Hans": "附近有优惠：{0}"
+  },
+  "Seguimiento": {
+    "en": "Tracking",
+    "fr": "Suivi",
+    "pt-BR": "Rastreamento",
+    "de": "Tracking",
+    "zh-Hans": "跟踪"
+  },
+  "GPS activo": {
+    "en": "GPS on",
+    "fr": "GPS activé",
+    "pt-BR": "GPS ligado",
+    "de": "GPS an",
+    "zh-Hans": "GPS 已开启"
+  },
+  "GPS desactivado": {
+    "en": "GPS off",
+    "fr": "GPS désactivé",
+    "pt-BR": "GPS desligado",
+    "de": "GPS aus",
+    "zh-Hans": "GPS 已关闭"
+  },
+  "Sin GPS": {
+    "en": "No GPS",
+    "fr": "Sans GPS",
+    "pt-BR": "Sem GPS",
+    "de": "Kein GPS",
+    "zh-Hans": "无 GPS"
+  },
+  "Esperando datos": {
+    "en": "Waiting for data",
+    "fr": "En attente de données",
+    "pt-BR": "Aguardando dados",
+    "de": "Warten auf Daten",
+    "zh-Hans": "正在等待数据"
+  },
+  "Datos recientes": {
+    "en": "Recent data",
+    "fr": "Données récentes",
+    "pt-BR": "Dados recentes",
+    "de": "Aktuelle Daten",
+    "zh-Hans": "最新数据"
+  },
+  "Flota simulada": {
+    "en": "Simulated fleet",
+    "fr": "Flotte simulée",
+    "pt-BR": "Frota simulada",
+    "de": "Simulierte Flotte",
+    "zh-Hans": "模拟车队"
+  },
+  "Pasos del viaje": {
+    "en": "Trip steps",
+    "fr": "Étapes du trajet",
+    "pt-BR": "Etapas da viagem",
+    "de": "Schritte der Fahrt",
+    "zh-Hans": "行程步骤"
+  },
+  "Abre la promoción y su cupón": {
+    "en": "Opens the offer and its coupon",
+    "fr": "Ouvre l'offre et son coupon",
+    "pt-BR": "Abre a oferta e o cupom",
+    "de": "Öffnet das Angebot und seinen Gutschein",
+    "zh-Hans": "打开优惠及其优惠券"
+  },
+  "En tu ruta": {
+    "en": "On your route",
+    "fr": "Sur votre trajet",
+    "pt-BR": "No seu trajeto",
+    "de": "Auf deiner Route",
+    "zh-Hans": "在你的路线上"
+  },
+  "Pasas por aquí": {
+    "en": "You're passing by",
+    "fr": "Vous passez devant",
+    "pt-BR": "Você está passando por aqui",
+    "de": "Du kommst hier vorbei",
+    "zh-Hans": "你正经过这里"
+  },
+  "Estás cerca": {
+    "en": "You're close",
+    "fr": "Vous êtes tout près",
+    "pt-BR": "Você está perto",
+    "de": "Du bist in der Nähe",
+    "zh-Hans": "你就在附近"
+  },
+  "Promociones cerca de ti": {
+    "en": "Deals near you",
+    "fr": "Offres près de vous",
+    "pt-BR": "Promoções perto de você",
+    "de": "Angebote in deiner Nähe",
+    "zh-Hans": "你附近的优惠"
+  },
+  "Cerca de tu destino": {
+    "en": "Near your destination",
+    "fr": "Près de votre destination",
+    "pt-BR": "Perto do seu destino",
+    "de": "In der Nähe deines Ziels",
+    "zh-Hans": "目的地附近"
+  },
+  "Viste 1 promoción en tu ruta": {
+    "en": "You saw 1 deal on your route",
+    "fr": "Vous avez vu 1 offre sur votre trajet",
+    "pt-BR": "Você viu 1 promoção no seu trajeto",
+    "de": "Du hast 1 Angebot auf deiner Route gesehen",
+    "zh-Hans": "你在路线上看到了 1 个优惠"
+  },
+  "Viste {0} promociones en tu ruta": {
+    "en": "You saw {0} deals on your route",
+    "fr": "Vous avez vu {0} offres sur votre trajet",
+    "pt-BR": "Você viu {0} promoções no seu trajeto",
+    "de": "Du hast {0} Angebote auf deiner Route gesehen",
+    "zh-Hans": "你在路线上看到了 {0} 个优惠"
+  },
+  "1 cupón guardado": {
+    "en": "1 coupon saved",
+    "fr": "1 coupon enregistré",
+    "pt-BR": "1 cupom salvo",
+    "de": "1 Gutschein gespeichert",
+    "zh-Hans": "已保存 1 张优惠券"
+  },
+  "{0} cupones guardados": {
+    "en": "{0} coupons saved",
+    "fr": "{0} coupons enregistrés",
+    "pt-BR": "{0} cupons salvos",
+    "de": "{0} Gutscheine gespeichert",
+    "zh-Hans": "已保存 {0} 张优惠券"
+  },
+  "Cupón": {
+    "en": "Coupon",
+    "fr": "Coupon",
+    "pt-BR": "Cupom",
+    "de": "Gutschein",
+    "zh-Hans": "优惠券"
+  },
+  "Abre la promoción": {
+    "en": "Opens the offer",
+    "fr": "Ouvre l'offre",
+    "pt-BR": "Abre a oferta",
+    "de": "Öffnet das Angebot",
+    "zh-Hans": "打开优惠"
+  },
+  "Código": {
+    "en": "Code",
+    "fr": "Code",
+    "pt-BR": "Código",
+    "de": "Code",
+    "zh-Hans": "代码"
+  },
+  "Venció el {0}": {
+    "en": "Expired on {0}",
+    "fr": "Expiré le {0}",
+    "pt-BR": "Expirou em {0}",
+    "de": "Abgelaufen am {0}",
+    "zh-Hans": "已于{0}过期"
+  },
+  "Negocio demo · promoción de ejemplo": {
+    "en": "Demo business · sample offer",
+    "fr": "Commerce de démonstration · offre d'exemple",
+    "pt-BR": "Negócio de demonstração · oferta de exemplo",
+    "de": "Demo-Geschäft · Beispielangebot",
+    "zh-Hans": "演示商家 · 示例优惠"
+  },
+  "Calificación {0} de 5": {
+    "en": "Rated {0} out of 5",
+    "fr": "Note de {0} sur 5",
+    "pt-BR": "Avaliação {0} de 5",
+    "de": "Bewertung {0} von 5",
+    "zh-Hans": "评分 {0}（满分 5）"
+  },
+  "Lo quita de Mis cupones": {
+    "en": "Removes it from My coupons",
+    "fr": "Le retire de Mes bons de réduction",
+    "pt-BR": "Remove de Meus cupons",
+    "de": "Entfernt ihn aus Meine Gutscheine",
+    "zh-Hans": "将其从“我的优惠券”中移除"
+  },
+  "Lo guarda en Mis cupones, en Perfil": {
+    "en": "Saves it to My coupons, in Profile",
+    "fr": "L'enregistre dans Mes bons de réduction, dans Profil",
+    "pt-BR": "Salva em Meus cupons, no Perfil",
+    "de": "Speichert ihn unter Meine Gutscheine im Profil",
+    "zh-Hans": "保存到“个人中心”的“我的优惠券”"
+  },
+  "Lo encuentras en Perfil, en Mis cupones.": {
+    "en": "You'll find it in Profile, under My coupons.",
+    "fr": "Vous le trouverez dans Profil, sous Mes bons de réduction.",
+    "pt-BR": "Você o encontra no Perfil, em Meus cupons.",
+    "de": "Du findest ihn im Profil unter Meine Gutscheine.",
+    "zh-Hans": "可在“个人中心”的“我的优惠券”中找到。"
+  },
+  "Ningún micro llega más cerca. Baja en {0} y camina {1} m hasta tu destino.": {
+    "en": "No bus gets any closer. Get off at {0} and walk {1} m to your destination.",
+    "fr": "Aucun bus ne va plus près. Descendez à {0} et marchez {1} m jusqu'à votre destination.",
+    "pt-BR": "Nenhum ônibus chega mais perto. Desça em {0} e caminhe {1} m até o seu destino.",
+    "de": "Kein Bus fährt näher heran. Steig an {0} aus und geh {1} m bis zu deinem Ziel.",
+    "zh-Hans": "没有公交车更靠近目的地。请在{0}下车，再步行 {1} 米到达目的地。"
+  },
+  "Ningún micro pasa más cerca. Camina {0} m hasta {1} para subir.": {
+    "en": "No bus passes any closer. Walk {0} m to {1} to board.",
+    "fr": "Aucun bus ne passe plus près. Marchez {0} m jusqu'à {1} pour monter.",
+    "pt-BR": "Nenhum ônibus passa mais perto. Caminhe {0} m até {1} para embarcar.",
+    "de": "Kein Bus fährt näher vorbei. Geh {0} m bis {1}, um einzusteigen.",
+    "zh-Hans": "没有公交车经过更近的地方。请步行 {0} 米到{1}上车。"
+  },
+  "Demo": {
+    "en": "Demo",
+    "fr": "Démo",
+    "pt-BR": "Demo",
+    "de": "Demo",
+    "zh-Hans": "演示"
+  },
+  "Negocio de demostración con una promoción de ejemplo": {
+    "en": "Demo business with a sample offer",
+    "fr": "Commerce de démonstration avec une offre d'exemple",
+    "pt-BR": "Negócio de demonstração com uma promoção de exemplo",
+    "de": "Demo-Geschäft mit einem Beispielangebot",
+    "zh-Hans": "演示商家，示例优惠"
+  },
+  "Muestra el lugar de Apple Maps": {
+    "en": "Shows the Apple Maps place",
+    "fr": "Affiche le lieu dans Plans d'Apple",
+    "pt-BR": "Mostra o local do Apple Maps",
+    "de": "Zeigt den Ort aus Apple Karten",
+    "zh-Hans": "显示 Apple 地图中的地点"
+  },
+  "Sitio web": {
+    "en": "Website",
+    "fr": "Site web",
+    "pt-BR": "Site",
+    "de": "Website",
+    "zh-Hans": "网站"
+  },
+  "{0} min a pie": {
+    "en": "{0} min walk",
+    "fr": "{0} min à pied",
+    "pt-BR": "{0} min a pé",
+    "de": "{0} Min. zu Fuß",
+    "zh-Hans": "步行 {0} 分钟"
+  },
+  "Copiar": {
+    "en": "Copy",
+    "fr": "Copier",
+    "pt-BR": "Copiar",
+    "de": "Kopieren",
+    "zh-Hans": "复制"
+  },
+  "Válido hasta": {
+    "en": "Valid until",
+    "fr": "Valable jusqu'au",
+    "pt-BR": "Válido até",
+    "de": "Gültig bis",
+    "zh-Hans": "有效期至"
+  },
+  "Ver en Mapas": {
+    "en": "View in Maps",
+    "fr": "Voir dans Plans",
+    "pt-BR": "Ver no Mapas",
+    "de": "In Karten ansehen",
+    "zh-Hans": "在地图中查看"
+  },
+  "Muestra este código al pagar": {
+    "en": "Show this code when you pay",
+    "fr": "Montrez ce code au moment de payer",
+    "pt-BR": "Mostre este código ao pagar",
+    "de": "Zeig diesen Code beim Bezahlen",
+    "zh-Hans": "付款时出示此代码"
+  },
+  "Aún sin cupones en RutaUTP · Información de Apple Maps": {
+    "en": "No coupons on RutaUTP yet · Information from Apple Maps",
+    "fr": "Pas encore de coupons sur RutaUTP · Informations de Plans d'Apple",
+    "pt-BR": "Ainda sem cupons no RutaUTP · Informações do Apple Maps",
+    "de": "Noch keine Gutscheine in RutaUTP · Informationen aus Apple Karten",
+    "zh-Hans": "RutaUTP 上暂无优惠券 · 信息来自 Apple 地图"
+  },
+  "Ofertas en ruta": {
+    "en": "Offers along the route",
+    "fr": "Offres sur le trajet",
+    "pt-BR": "Ofertas no trajeto",
+    "de": "Angebote entlang der Route",
+    "zh-Hans": "沿途优惠"
+  },
+  "Ver cupón": {
+    "en": "View coupon",
+    "fr": "Voir le coupon",
+    "pt-BR": "Ver cupom",
+    "de": "Gutschein ansehen",
+    "zh-Hans": "查看优惠券"
+  },
+  "Patrocinado": {
+    "en": "Sponsored",
+    "fr": "Sponsorisé",
+    "pt-BR": "Patrocinado",
+    "de": "Gesponsert",
+    "zh-Hans": "赞助"
+  },
+  "Aprox. {0} min a pie desde {1}": {
+    "en": "About {0} min walk from {1}",
+    "fr": "À environ {0} min à pied de {1}",
+    "pt-BR": "Cerca de {0} min a pé a partir de {1}",
+    "de": "Ca. {0} Min. zu Fuß ab {1}",
+    "zh-Hans": "从{1}步行约 {0} 分钟"
+  },
+  "Sin vencimiento": {
+    "en": "No expiration date",
+    "fr": "Sans date d’expiration",
+    "pt-BR": "Sem vencimento",
+    "de": "Ohne Ablaufdatum",
+    "zh-Hans": "无到期日"
+  },
+  "1/4 de pollo + chicha a S/ 14": {
+    "en": "1/4 chicken + chicha for S/ 14",
+    "fr": "Quart de poulet et chicha à S/ 14",
+    "pt-BR": "1/4 de frango com chicha por S/ 14",
+    "de": "Viertelhähnchen mit Chicha für S/ 14",
+    "zh-Hans": "四分之一只鸡配奇恰饮料，S/ 14"
+  },
+  "15 % dscto. en el trío marino": {
+    "en": "15% off the seafood trio",
+    "fr": "15 % de réduction sur le trio de la mer",
+    "pt-BR": "15% de desconto no trio de frutos do mar",
+    "de": "15 % Rabatt auf das Meeresfrüchte-Trio",
+    "zh-Hans": "海鲜三拼享 8.5 折"
+  },
+  "2.º café a mitad de precio": {
+    "en": "2nd coffee at half price",
+    "fr": "Le deuxième café à moitié prix",
+    "pt-BR": "Segundo café pela metade do preço",
+    "de": "Zweiter Kaffee zum halben Preis",
+    "zh-Hans": "第二杯咖啡半价"
+  },
+  "2.º menú a mitad de precio": {
+    "en": "2nd set menu at half price",
+    "fr": "Le deuxième menu à moitié prix",
+    "pt-BR": "Segundo prato feito pela metade do preço",
+    "de": "Zweites Tagesmenü zum halben Preis",
+    "zh-Hans": "第二份套餐半价"
+  },
+  "20 % dscto. en copas heladas": {
+    "en": "20% off sundaes",
+    "fr": "20 % de réduction sur les coupes glacées",
+    "pt-BR": "20% de desconto nas taças de sorvete",
+    "de": "20 % Rabatt auf Eisbecher",
+    "zh-Hans": "冰淇淋圣代享 8 折"
+  },
+  "20 % dscto. en el combo familiar": {
+    "en": "20% off the family combo",
+    "fr": "20 % de réduction sur la formule familiale",
+    "pt-BR": "20% de desconto no combo família",
+    "de": "20 % Rabatt auf das Familienmenü",
+    "zh-Hans": "家庭套餐享 8 折"
+  },
+  "2x1 en batidos de fruta": {
+    "en": "2-for-1 fruit smoothies",
+    "fr": "Deux smoothies aux fruits pour le prix d’un",
+    "pt-BR": "Dois smoothies de frutas pelo preço de um",
+    "de": "Zwei Fruchtsmoothies zum Preis von einem",
+    "zh-Hans": "水果冰沙买一送一"
+  },
+  "2x1 en conos los martes": {
+    "en": "2-for-1 cones on Tuesdays",
+    "fr": "Deux cornets pour le prix d’un le mardi",
+    "pt-BR": "Duas casquinhas pelo preço de uma às terças",
+    "de": "Dienstags zwei Eistüten zum Preis von einer",
+    "zh-Hans": "周二甜筒买一送一"
+  },
+  "2x1 en hamburguesas clásicas": {
+    "en": "2-for-1 classic burgers",
+    "fr": "Deux burgers classiques pour le prix d’un",
+    "pt-BR": "Dois hambúrgueres clássicos pelo preço de um",
+    "de": "Zwei klassische Burger zum Preis von einem",
+    "zh-Hans": "经典汉堡买一送一"
+  },
+  "3 empanadas a S/ 9": {
+    "en": "3 empanadas for S/ 9",
+    "fr": "3 empanadas à S/ 9",
+    "pt-BR": "3 empanadas por S/ 9",
+    "de": "3 Empanadas für S/ 9",
+    "zh-Hans": "3 个馅饼，S/ 9"
+  },
+  "6 panes + 1 gratis": {
+    "en": "6 rolls + 1 free",
+    "fr": "6 petits pains achetés, 1 offert",
+    "pt-BR": "Compre 6 pães e ganhe 1",
+    "de": "6 Brötchen kaufen, 1 gratis dazu",
+    "zh-Hans": "面包买六送一"
+  },
+  "Aeropuerto para 2 a S/ 25": {
+    "en": "Aeropuerto for 2 at S/ 25",
+    "fr": "Aeropuerto pour deux à S/ 25",
+    "pt-BR": "Aeropuerto para duas pessoas por S/ 25",
+    "de": "Aeropuerto für zwei Personen für S/ 25",
+    "zh-Hans": "双人份 Aeropuerto 炒饭面，S/ 25"
+  },
+  "Café + postre a S/ 10": {
+    "en": "Coffee + dessert for S/ 10",
+    "fr": "Café et dessert à S/ 10",
+    "pt-BR": "Café com sobremesa por S/ 10",
+    "de": "Kaffee und Dessert für S/ 10",
+    "zh-Hans": "咖啡配甜点，S/ 10"
+  },
+  "Café gratis con tu desayuno": {
+    "en": "Free coffee with your breakfast",
+    "fr": "Café offert avec le petit-déjeuner",
+    "pt-BR": "Café grátis com seu café da manhã",
+    "de": "Gratis Kaffee zum Frühstück",
+    "zh-Hans": "早餐赠送咖啡"
+  },
+  "Capuchino gratis con tu sándwich": {
+    "en": "Free cappuccino with your sandwich",
+    "fr": "Cappuccino offert avec votre sandwich",
+    "pt-BR": "Cappuccino grátis com seu sanduíche",
+    "de": "Gratis Cappuccino zum Sandwich",
+    "zh-Hans": "三明治赠送卡布奇诺"
+  },
+  "Ceviche + chicha a S/ 18": {
+    "en": "Ceviche + chicha for S/ 18",
+    "fr": "Ceviche et chicha à S/ 18",
+    "pt-BR": "Ceviche com chicha por S/ 18",
+    "de": "Ceviche und Chicha für S/ 18",
+    "zh-Hans": "酸橘汁腌鱼配奇恰饮料，S/ 18"
+  },
+  "Chaufa + wantán frito a S/ 15": {
+    "en": "Fried rice + fried wonton for S/ 15",
+    "fr": "Riz chaufa et wontons frits à S/ 15",
+    "pt-BR": "Arroz chaufa com wonton frito por S/ 15",
+    "de": "Chaufa-Reis mit frittierten Wan-Tan für S/ 15",
+    "zh-Hans": "秘鲁炒饭配炸馄饨，S/ 15"
+  },
+  "Doble bola al precio de una": {
+    "en": "Double scoop for the price of one",
+    "fr": "Deux boules au prix d’une",
+    "pt-BR": "Duas bolas pelo preço de uma",
+    "de": "Zwei Kugeln Eis zum Preis von einer",
+    "zh-Hans": "双球冰淇淋享单球价"
+  },
+  "Empanada + café a S/ 6": {
+    "en": "Empanada + coffee for S/ 6",
+    "fr": "Empanada et café à S/ 6",
+    "pt-BR": "Empanada com café por S/ 6",
+    "de": "Empanada und Kaffee für S/ 6",
+    "zh-Hans": "馅饼配咖啡，S/ 6"
+  },
+  "Hamburguesa + papas a S/ 12": {
+    "en": "Burger + fries for S/ 12",
+    "fr": "Burger et frites à S/ 12",
+    "pt-BR": "Hambúrguer com fritas por S/ 12",
+    "de": "Burger mit Pommes für S/ 12",
+    "zh-Hans": "汉堡配薯条，S/ 12"
+  },
+  "Jugo surtido a S/ 6": {
+    "en": "Mixed juice for S/ 6",
+    "fr": "Jus multifruits à S/ 6",
+    "pt-BR": "Suco de frutas mistas por S/ 6",
+    "de": "Mehrfruchtsaft für S/ 6",
+    "zh-Hans": "混合果汁，S/ 6"
+  },
+  "Leche de tigre gratis con tu ceviche": {
+    "en": "Free leche de tigre with your ceviche",
+    "fr": "Leche de tigre offerte avec votre ceviche",
+    "pt-BR": "Leche de tigre grátis com seu ceviche",
+    "de": "Gratis Leche de Tigre zum Ceviche",
+    "zh-Hans": "点酸橘汁腌鱼赠送一杯虎奶汁"
+  },
+  "Papas y ensalada gratis con tu 1/2 pollo": {
+    "en": "Free fries and salad with your 1/2 chicken",
+    "fr": "Frites et salade offertes avec votre demi-poulet",
+    "pt-BR": "Fritas e salada grátis com seu meio frango",
+    "de": "Pommes und Salat gratis zum halben Hähnchen",
+    "zh-Hans": "半只鸡赠送薯条和沙拉"
+  },
+  "Pizza personal + gaseosa a S/ 15": {
+    "en": "Personal pizza + soda for S/ 15",
+    "fr": "Pizza individuelle et soda à S/ 15",
+    "pt-BR": "Pizza individual com refrigerante por S/ 15",
+    "de": "Einzelpizza und Limonade für S/ 15",
+    "zh-Hans": "单人披萨配汽水，S/ 15"
+  },
+  "Refresco gratis con tu menú": {
+    "en": "Free drink with your set menu",
+    "fr": "Boisson offerte avec votre menu",
+    "pt-BR": "Bebida grátis com seu prato feito",
+    "de": "Gratis Getränk zum Tagesmenü",
+    "zh-Hans": "套餐赠送饮料"
+  },
+  "Salchipapa XL + gaseosa a S/ 12": {
+    "en": "XL salchipapa + soda for S/ 12",
+    "fr": "Salchipapa XL et soda à S/ 12",
+    "pt-BR": "Salchipapa XL com refrigerante por S/ 12",
+    "de": "XL-Salchipapa und Limonade für S/ 12",
+    "zh-Hans": "超大份香肠薯条配汽水，S/ 12"
+  },
+  "Salchipapa clásica a S/ 7": {
+    "en": "Classic salchipapa for S/ 7",
+    "fr": "Salchipapa classique à S/ 7",
+    "pt-BR": "Salchipapa clássica por S/ 7",
+    "de": "Klassische Salchipapa für S/ 7",
+    "zh-Hans": "经典香肠薯条，S/ 7"
+  },
+  "Sopa wantán gratis con tu combinado": {
+    "en": "Free wonton soup with your combo",
+    "fr": "Soupe de wontons offerte avec votre formule",
+    "pt-BR": "Sopa de wonton grátis com seu combinado",
+    "de": "Gratis Wan-Tan-Suppe zum Kombigericht",
+    "zh-Hans": "组合餐赠送馄饨汤"
+  },
+  "Sándwich + jugo a S/ 10": {
+    "en": "Sandwich + juice for S/ 10",
+    "fr": "Sandwich et jus à S/ 10",
+    "pt-BR": "Sanduíche com suco por S/ 10",
+    "de": "Sandwich und Saft für S/ 10",
+    "zh-Hans": "三明治配果汁，S/ 10"
+  },
+  "Torta en tajada a S/ 4": {
+    "en": "Cake slice for S/ 4",
+    "fr": "Part de gâteau à S/ 4",
+    "pt-BR": "Fatia de bolo por S/ 4",
+    "de": "Stück Kuchen für S/ 4",
+    "zh-Hans": "切片蛋糕，S/ 4"
+  },
+  "De lunes a sábado.": {
+    "en": "Monday to Saturday.",
+    "fr": "Du lundi au samedi.",
+    "pt-BR": "De segunda a sábado.",
+    "de": "Montag bis Samstag.",
+    "zh-Hans": "周一至周六。"
+  },
+  "De lunes a viernes.": {
+    "en": "Monday to Friday.",
+    "fr": "Du lundi au vendredi.",
+    "pt-BR": "De segunda a sexta.",
+    "de": "Montag bis Freitag.",
+    "zh-Hans": "周一至周五。"
+  },
+  "Fines de semana.": {
+    "en": "Weekends.",
+    "fr": "Le week-end.",
+    "pt-BR": "Nos fins de semana.",
+    "de": "Am Wochenende.",
+    "zh-Hans": "仅限周末。"
+  },
+  "Lun a jue desde las 3 p. m.": {
+    "en": "Mon–Thu from 3 pm.",
+    "fr": "Du lundi au jeudi à partir de 15 h.",
+    "pt-BR": "De segunda a quinta a partir das 15h.",
+    "de": "Montag bis Donnerstag ab 15 Uhr.",
+    "zh-Hans": "周一至周四 15:00 起。"
+  },
+  "Lun a jue desde las 3 p. m. Solo en salón.": {
+    "en": "Mon–Thu from 3 pm. Dine-in only.",
+    "fr": "Du lundi au jeudi à partir de 15 h. Sur place uniquement.",
+    "pt-BR": "De segunda a quinta a partir das 15h. Somente para consumo no local.",
+    "de": "Montag bis Donnerstag ab 15 Uhr. Nur vor Ort.",
+    "zh-Hans": "周一至周四 15:00 起。仅限堂食。"
+  },
+  "Lun a jue.": {
+    "en": "Mon–Thu.",
+    "fr": "Du lundi au jeudi.",
+    "pt-BR": "De segunda a quinta.",
+    "de": "Montag bis Donnerstag.",
+    "zh-Hans": "周一至周四。"
+  },
+  "Lun a jue. Solo en salón.": {
+    "en": "Mon–Thu. Dine-in only.",
+    "fr": "Du lundi au jeudi. Sur place uniquement.",
+    "pt-BR": "De segunda a quinta. Somente para consumo no local.",
+    "de": "Montag bis Donnerstag. Nur vor Ort.",
+    "zh-Hans": "周一至周四。仅限堂食。"
+  },
+  "Lun a jue. Solo para recoger.": {
+    "en": "Mon–Thu. Pick-up only.",
+    "fr": "Du lundi au jeudi. À emporter uniquement.",
+    "pt-BR": "De segunda a quinta. Somente para retirada.",
+    "de": "Montag bis Donnerstag. Nur zur Abholung.",
+    "zh-Hans": "周一至周四。仅限自取。"
+  },
+  "Lun a mié.": {
+    "en": "Mon–Wed.",
+    "fr": "Du lundi au mercredi.",
+    "pt-BR": "De segunda a quarta.",
+    "de": "Montag bis Mittwoch.",
+    "zh-Hans": "周一至周三。"
+  },
+  "Lun a sáb de 12 m. a 3 p. m.": {
+    "en": "Mon–Sat, noon to 3 pm.",
+    "fr": "Du lundi au samedi de midi à 15 h.",
+    "pt-BR": "De segunda a sábado, do meio-dia às 15h.",
+    "de": "Montag bis Samstag von 12 bis 15 Uhr.",
+    "zh-Hans": "周一至周六 12:00 至 15:00。"
+  },
+  "Lun a sáb de 7 a. m. a 10 a. m.": {
+    "en": "Mon–Sat, 7 to 10 am.",
+    "fr": "Du lundi au samedi de 7 h à 10 h.",
+    "pt-BR": "De segunda a sábado, das 7h às 10h.",
+    "de": "Montag bis Samstag von 7 bis 10 Uhr.",
+    "zh-Hans": "周一至周六 7:00 至 10:00。"
+  },
+  "Lun a sáb hasta las 11 a. m.": {
+    "en": "Mon–Sat until 11 am.",
+    "fr": "Du lundi au samedi jusqu’à 11 h.",
+    "pt-BR": "De segunda a sábado até as 11h.",
+    "de": "Montag bis Samstag bis 11 Uhr.",
+    "zh-Hans": "周一至周六 11:00 前。"
+  },
+  "Lun a sáb hasta las 12 m.": {
+    "en": "Mon–Sat until noon.",
+    "fr": "Du lundi au samedi jusqu’à midi.",
+    "pt-BR": "De segunda a sábado até o meio-dia.",
+    "de": "Montag bis Samstag bis 12 Uhr.",
+    "zh-Hans": "周一至周六 12:00 前。"
+  },
+  "Lun a vie de 8 a. m. a 11 a. m.": {
+    "en": "Mon–Fri, 8 to 11 am.",
+    "fr": "Du lundi au vendredi de 8 h à 11 h.",
+    "pt-BR": "De segunda a sexta, das 8h às 11h.",
+    "de": "Montag bis Freitag von 8 bis 11 Uhr.",
+    "zh-Hans": "周一至周五 8:00 至 11:00。"
+  },
+  "Lun a vie, en salón.": {
+    "en": "Mon–Fri, dine-in.",
+    "fr": "Du lundi au vendredi, sur place.",
+    "pt-BR": "De segunda a sexta, para consumo no local.",
+    "de": "Montag bis Freitag, vor Ort.",
+    "zh-Hans": "周一至周五，限堂食。"
+  },
+  "Lun a vie, pidiendo dos menús juntos.": {
+    "en": "Mon–Fri, ordering two menus together.",
+    "fr": "Du lundi au vendredi, pour deux menus commandés ensemble.",
+    "pt-BR": "De segunda a sexta, ao pedir dois pratos feitos juntos.",
+    "de": "Montag bis Freitag bei gemeinsamer Bestellung von zwei Tagesmenüs.",
+    "zh-Hans": "周一至周五，须同时点两份套餐。"
+  },
+  "Para 4 personas. Sábados y domingos.": {
+    "en": "For 4 people. Saturdays and Sundays.",
+    "fr": "Pour 4 personnes. Le samedi et le dimanche.",
+    "pt-BR": "Para 4 pessoas. Aos sábados e domingos.",
+    "de": "Für 4 Personen. Samstags und sonntags.",
+    "zh-Hans": "供 4 人享用。限周六和周日。"
+  },
+  "Solo los martes.": {
+    "en": "Tuesdays only.",
+    "fr": "Le mardi uniquement.",
+    "pt-BR": "Somente às terças.",
+    "de": "Nur dienstags.",
+    "zh-Hans": "仅限周二。"
+  },
+  "Sábados y domingos.": {
+    "en": "Saturdays and Sundays.",
+    "fr": "Le samedi et le dimanche.",
+    "pt-BR": "Aos sábados e domingos.",
+    "de": "Samstags und sonntags.",
+    "zh-Hans": "周六和周日。"
+  },
+  "Todos los días de 12 m. a 5 p. m.": {
+    "en": "Every day, noon to 5 pm.",
+    "fr": "Tous les jours de midi à 17 h.",
+    "pt-BR": "Todos os dias, do meio-dia às 17h.",
+    "de": "Täglich von 12 bis 17 Uhr.",
+    "zh-Hans": "每天 12:00 至 17:00。"
+  },
+  "Todos los días desde las 4 p. m.": {
+    "en": "Every day from 4 pm.",
+    "fr": "Tous les jours à partir de 16 h.",
+    "pt-BR": "Todos os dias a partir das 16h.",
+    "de": "Täglich ab 16 Uhr.",
+    "zh-Hans": "每天 16:00 起。"
+  },
+  "Todos los días hasta agotar stock.": {
+    "en": "Every day while stock lasts.",
+    "fr": "Tous les jours, dans la limite des stocks disponibles.",
+    "pt-BR": "Todos os dias, enquanto durarem os estoques.",
+    "de": "Täglich, solange der Vorrat reicht.",
+    "zh-Hans": "每天供应，售完即止。"
+  },
+  "Todos los días hasta las 4 p. m.": {
+    "en": "Every day until 4 pm.",
+    "fr": "Tous les jours jusqu’à 16 h.",
+    "pt-BR": "Todos os dias até as 16h.",
+    "de": "Täglich bis 16 Uhr.",
+    "zh-Hans": "每天 16:00 前。"
+  },
+  "Todos los días hasta las 6 p. m.": {
+    "en": "Every day until 6 pm.",
+    "fr": "Tous les jours jusqu’à 18 h.",
+    "pt-BR": "Todos os dias até as 18h.",
+    "de": "Täglich bis 18 Uhr.",
+    "zh-Hans": "每天 18:00 前。"
+  },
+  "Todos los días hasta las 7 p. m.": {
+    "en": "Every day until 7 pm.",
+    "fr": "Tous les jours jusqu’à 19 h.",
+    "pt-BR": "Todos os dias até as 19h.",
+    "de": "Täglich bis 19 Uhr.",
+    "zh-Hans": "每天 19:00 前。"
+  },
+  "Todos los días, mientras dure la jarra.": {
+    "en": "Every day, while the jug lasts.",
+    "fr": "Tous les jours, tant qu’il reste de la boisson dans le pichet.",
+    "pt-BR": "Todos os dias, enquanto houver bebida na jarra.",
+    "de": "Täglich, solange der Krug reicht.",
+    "zh-Hans": "每天供应，壶中饮料送完即止。"
+  },
+  "Todos los días.": {
+    "en": "Every day.",
+    "fr": "Tous les jours.",
+    "pt-BR": "Todos os dias.",
+    "de": "Täglich.",
+    "zh-Hans": "每天。"
+  },
+  "Acompaña tu menú con una jarrita de chicha o maracuyá sin costo.": {
+    "en": "Get a small jug of chicha or passion fruit juice with your menu, free.",
+    "fr": "Un petit pichet de chicha ou de jus de fruit de la passion est offert avec votre menu.",
+    "pt-BR": "Ganhe uma jarrinha de chicha ou de suco de maracujá com seu prato feito.",
+    "de": "Zum Tagesmenü gibt es ein kleines Kännchen Chicha oder Maracujasaft gratis.",
+    "zh-Hans": "套餐赠送一小壶奇恰饮料或百香果汁。"
+  },
+  "Americano o capuchino con una porción de torta del día.": {
+    "en": "Americano or cappuccino with a slice of the day's cake.",
+    "fr": "Americano ou cappuccino avec une part du gâteau du jour.",
+    "pt-BR": "Americano ou cappuccino com uma fatia do bolo do dia.",
+    "de": "Americano oder Cappuccino mit einem Stück Kuchen des Tages.",
+    "zh-Hans": "美式咖啡或卡布奇诺，配一块当日蛋糕。"
+  },
+  "Arroz chaufa especial con una porción de wantán frito crocante.": {
+    "en": "Special fried rice with a portion of crispy fried wonton.",
+    "fr": "Riz chaufa spécial et portion de wontons frits croustillants.",
+    "pt-BR": "Arroz chaufa especial com uma porção de wontons fritos crocantes.",
+    "de": "Chaufa-Spezialreis mit einer Portion knusprig frittierter Wan-Tan.",
+    "zh-Hans": "特色秘鲁炒饭配一份酥炸馄饨。"
+  },
+  "Batidos de fresa, mango o maracuyá: el segundo va por la casa.": {
+    "en": "Strawberry, mango or passion fruit smoothies: the second is on the house.",
+    "fr": "Pour deux smoothies à la fraise, à la mangue ou au fruit de la passion, le deuxième est offert.",
+    "pt-BR": "Peça dois smoothies de morango, manga ou maracujá e ganhe o segundo.",
+    "de": "Bei Smoothies mit Erdbeere, Mango oder Maracuja geht der zweite aufs Haus.",
+    "zh-Hans": "草莓、芒果或百香果冰沙，第二杯免费。"
+  },
+  "Ceviche de pescado del día con camote, choclo y un vaso de chicha.": {
+    "en": "Catch-of-the-day ceviche with sweet potato, corn and a glass of chicha.",
+    "fr": "Ceviche de poisson du jour, patate douce, maïs et verre de chicha.",
+    "pt-BR": "Ceviche de peixe do dia com batata-doce, milho e um copo de chicha.",
+    "de": "Ceviche vom Tagesfisch mit Süßkartoffel, Mais und einem Glas Chicha.",
+    "zh-Hans": "当日鲜鱼制成的酸橘汁腌鱼，配红薯、玉米和一杯奇恰饮料。"
+  },
+  "Ceviche, chicharrón de pescado y arroz con mariscos para compartir.": {
+    "en": "Ceviche, fried fish and seafood rice to share.",
+    "fr": "Ceviche, poisson frit et riz aux fruits de mer à partager.",
+    "pt-BR": "Ceviche, peixe frito e arroz com frutos do mar para compartilhar.",
+    "de": "Ceviche, knusprig frittierter Fisch und Reis mit Meeresfrüchten zum Teilen.",
+    "zh-Hans": "可分享的酸橘汁腌鱼、酥炸鱼块和海鲜饭。"
+  },
+  "Con cada ceviche, un vasito de leche de tigre bien fría.": {
+    "en": "With every ceviche, a small glass of chilled leche de tigre.",
+    "fr": "Un petit verre de leche de tigre bien fraîche avec chaque ceviche.",
+    "pt-BR": "Um copinho de leche de tigre bem gelada com cada ceviche.",
+    "de": "Zu jedem Ceviche gibt es ein kleines Glas gut gekühlte Leche de Tigre.",
+    "zh-Hans": "每份酸橘汁腌鱼配一小杯冰镇虎奶汁。"
+  },
+  "Copas con tres sabores, fruta y salsa casera con 20 % de descuento.": {
+    "en": "Sundaes with three flavors, fruit and homemade sauce, 20% off.",
+    "fr": "20 % de réduction sur les coupes glacées à trois parfums, avec fruits et coulis maison.",
+    "pt-BR": "Taças com três sabores de sorvete, frutas e calda da casa com 20% de desconto.",
+    "de": "20 % Rabatt auf Eisbecher mit drei Sorten, Obst und hausgemachter Soße.",
+    "zh-Hans": "三种口味的冰淇淋圣代配水果和自制酱汁，享 8 折。"
+  },
+  "Cuarto de pollo a la leña con papas, ensalada y un vaso de chicha morada.": {
+    "en": "Wood-fired quarter chicken with fries, salad and a glass of chicha morada.",
+    "fr": "Quart de poulet au feu de bois avec pommes de terre, salade et verre de chicha morada.",
+    "pt-BR": "Um quarto de frango assado à lenha com batatas, salada e um copo de chicha morada.",
+    "de": "Ein Viertel Hähnchen vom Holzfeuer mit Kartoffeln, Salat und einem Glas Chicha Morada.",
+    "zh-Hans": "四分之一只柴火烤鸡，配土豆、沙拉和一杯紫玉米饮料。"
+  },
+  "Desayuno con pan, mantequilla y mermelada, y el café de pasada va por la casa.": {
+    "en": "Breakfast with bread, butter and jam, with brewed coffee on the house.",
+    "fr": "Petit-déjeuner avec pain, beurre et confiture. Le café filtre est offert.",
+    "pt-BR": "Café da manhã com pão, manteiga e geleia. O café coado é por conta da casa.",
+    "de": "Frühstück mit Brot, Butter und Marmelade. Der Filterkaffee geht aufs Haus.",
+    "zh-Hans": "早餐含面包、黄油和果酱，赠送滤泡咖啡。"
+  },
+  "Elige dos sabores artesanales y paga solo uno.": {
+    "en": "Choose two artisan flavors and pay for one.",
+    "fr": "Choisissez deux parfums de glace artisanale et n’en payez qu’un.",
+    "pt-BR": "Escolha dois sabores artesanais e pague apenas um.",
+    "de": "Zwei Sorten handgemachtes Eis wählen und nur eine bezahlen.",
+    "zh-Hans": "任选两种手工冰淇淋口味，只付一份的价格。"
+  },
+  "Empanada de tu elección con un café de pasada.": {
+    "en": "An empanada of your choice with brewed coffee.",
+    "fr": "Empanada au choix avec un café filtre.",
+    "pt-BR": "Empanada à sua escolha com café coado.",
+    "de": "Empanada nach Wahl mit Filterkaffee.",
+    "zh-Hans": "任选一款馅饼，配一杯滤泡咖啡。"
+  },
+  "Empanadas de carne, pollo o queso recién horneadas.": {
+    "en": "Freshly baked beef, chicken or cheese empanadas.",
+    "fr": "Empanadas tout juste sorties du four, au bœuf, au poulet ou au fromage.",
+    "pt-BR": "Empanadas recém-assadas de carne, frango ou queijo.",
+    "de": "Ofenfrische Empanadas mit Rindfleisch, Hähnchen oder Käse.",
+    "zh-Hans": "新鲜出炉的牛肉、鸡肉或奶酪馅饼。"
+  },
+  "Entrada, segundo criollo del día y refresco de la casa.": {
+    "en": "Starter, the day's criollo main and a house drink.",
+    "fr": "Entrée, plat créole du jour et boisson maison.",
+    "pt-BR": "Entrada, prato principal crioulo do dia e refresco da casa.",
+    "de": "Vorspeise, kreolisches Tagesgericht und ein Hausgetränk.",
+    "zh-Hans": "含前菜、当日秘鲁克里奥尔风味主菜和特调饮料。"
+  },
+  "Fuente de aeropuerto para compartir con dos gaseosas personales.": {
+    "en": "A sharing plate of aeropuerto with two personal sodas.",
+    "fr": "Plat d’aeropuerto à partager avec deux sodas individuels.",
+    "pt-BR": "Travessa de aeropuerto para compartilhar com dois refrigerantes individuais.",
+    "de": "Eine Platte Aeropuerto zum Teilen mit zwei kleinen Limonaden.",
+    "zh-Hans": "一盘可分享的 Aeropuerto 炒饭面，配两份单人汽水。"
+  },
+  "Hamburguesa clásica a la parrilla con papas nativas.": {
+    "en": "Classic grilled burger with native potato fries.",
+    "fr": "Burger classique grillé avec des pommes de terre de variétés locales.",
+    "pt-BR": "Hambúrguer clássico grelhado com batatas de variedades nativas.",
+    "de": "Klassischer Burger vom Grill mit einheimischen Kartoffelsorten.",
+    "zh-Hans": "经典烤汉堡，配当地品种的土豆。"
+  },
+  "Jugo surtido grande de papaya, plátano y naranja.": {
+    "en": "A large mixed juice of papaya, banana and orange.",
+    "fr": "Grand jus de papaye, banane et orange.",
+    "pt-BR": "Suco grande de mamão, banana e laranja.",
+    "de": "Großer Saft aus Papaya, Banane und Orange.",
+    "zh-Hans": "大杯木瓜、香蕉和橙子混合果汁。"
+  },
+  "La segunda hamburguesa clásica va por la casa.": {
+    "en": "The second classic burger is on the house.",
+    "fr": "Le deuxième burger classique est offert.",
+    "pt-BR": "O segundo hambúrguer clássico é por conta da casa.",
+    "de": "Der zweite klassische Burger geht aufs Haus.",
+    "zh-Hans": "第二个经典汉堡免费。"
+  },
+  "Los martes, cada cono simple viene con otro de regalo.": {
+    "en": "On Tuesdays, every single cone comes with a free one.",
+    "fr": "Le mardi, un deuxième cornet simple est offert pour chaque cornet simple acheté.",
+    "pt-BR": "Às terças, compre uma casquinha simples e ganhe outra.",
+    "de": "Dienstags gibt es zu jeder einfachen Eistüte eine zweite gratis.",
+    "zh-Hans": "每周二，单球甜筒买一送一。"
+  },
+  "Pan francés o de yema recién horneado: por cada seis, uno más de regalo.": {
+    "en": "Freshly baked French or egg rolls: one free for every six.",
+    "fr": "Petits pains français ou au jaune d’œuf tout juste sortis du four. Pour six achetés, un offert.",
+    "pt-BR": "Pães franceses ou de gema recém-assados. A cada seis, ganhe mais um.",
+    "de": "Ofenfrische französische Brötchen oder Eigelbbrötchen. Zu je sechs gibt es eines gratis.",
+    "zh-Hans": "新鲜出炉的法式小面包或蛋黄面包，每买六个再送一个。"
+  },
+  "Papas fritas con hot dog y tus cremas favoritas.": {
+    "en": "Fries with hot dog and your favorite sauces.",
+    "fr": "Frites et saucisse de hot-dog avec vos sauces préférées.",
+    "pt-BR": "Batata frita com salsicha e seus molhos favoritos.",
+    "de": "Pommes mit Hotdog-Würstchen und Soßen nach Wahl.",
+    "zh-Hans": "薯条配热狗肠和自选酱料。"
+  },
+  "Pide cualquier combinado y la sopa wantán va por la casa.": {
+    "en": "Order any combo and the wonton soup is on the house.",
+    "fr": "Commandez la formule de votre choix et la soupe de wontons est offerte.",
+    "pt-BR": "Peça qualquer combinado e ganhe a sopa de wonton.",
+    "de": "Zu jedem Kombigericht gibt es eine Wan-Tan-Suppe gratis.",
+    "zh-Hans": "点任意组合餐，赠送馄饨汤。"
+  },
+  "Pide un 1/4 de pollo a la brasa con papas doradas y el segundo va por la casa.": {
+    "en": "Order a 1/4 rotisserie chicken with golden fries and the second one is on the house.",
+    "fr": "Commandez un quart de poulet à la braise avec des pommes de terre dorées et le deuxième est offert.",
+    "pt-BR": "Peça um quarto de frango na brasa com batatas douradas e ganhe o segundo.",
+    "de": "Ein Viertel Grillhähnchen mit goldbraunen Kartoffeln bestellen und das zweite gratis bekommen.",
+    "zh-Hans": "点四分之一只炭烤鸡配金黄土豆，第二份免费。"
+  },
+  "Pide un sándwich de la carta y el capuchino va por la casa.": {
+    "en": "Order any sandwich and the cappuccino is on the house.",
+    "fr": "Commandez un sandwich à la carte et le cappuccino est offert.",
+    "pt-BR": "Peça um sanduíche do cardápio e ganhe o cappuccino.",
+    "de": "Zu einem Sandwich von der Karte gibt es den Cappuccino gratis.",
+    "zh-Hans": "点菜单上的任意三明治，赠送卡布奇诺。"
+  },
+  "Pide una pizza mediana de la carta y llévate otra igual.": {
+    "en": "Order any medium pizza and take another one free.",
+    "fr": "Commandez une pizza moyenne à la carte et recevez une deuxième pizza identique.",
+    "pt-BR": "Peça uma pizza média do cardápio e ganhe outra igual.",
+    "de": "Eine mittlere Pizza von der Karte bestellen und eine zweite gleiche dazu bekommen.",
+    "zh-Hans": "点菜单上的一份中号披萨，再得一份同款。"
+  },
+  "Pizza personal americana o hawaiana con gaseosa personal.": {
+    "en": "American or Hawaiian personal pizza with a soda.",
+    "fr": "Pizza individuelle américaine ou hawaïenne avec un soda individuel.",
+    "pt-BR": "Pizza individual americana ou havaiana com refrigerante individual.",
+    "de": "Eine amerikanische oder hawaiianische Einzelpizza mit einer kleinen Limonade.",
+    "zh-Hans": "单人份美式或夏威夷披萨，配一份单人汽水。"
+  },
+  "Pollo entero, papas familiares, ensalada y gaseosa de 1,5 L con 20 % de descuento.": {
+    "en": "Whole chicken, family fries, salad and a 1.5 L soda, 20% off.",
+    "fr": "Poulet entier, portion familiale de frites, salade et soda de 1,5 L avec 20 % de réduction.",
+    "pt-BR": "Frango inteiro, fritas em porção família, salada e refrigerante de 1,5 L com 20% de desconto.",
+    "de": "20 % Rabatt auf ein ganzes Hähnchen mit Familienportion Pommes, Salat und 1,5 l Limonade.",
+    "zh-Hans": "整只鸡、家庭份薯条、沙拉和 1.5 升汽水，享 8 折。"
+  },
+  "Por cada medio pollo, las papas y la ensalada van por la casa.": {
+    "en": "With every half chicken, fries and salad are on the house.",
+    "fr": "Les frites et la salade sont offertes avec chaque demi-poulet.",
+    "pt-BR": "Na compra de cada meio frango, as fritas e a salada são por conta da casa.",
+    "de": "Zu jedem halben Hähnchen gibt es Pommes und Salat gratis.",
+    "zh-Hans": "每份半只鸡均赠送薯条和沙拉。"
+  },
+  "Porción grande para compartir con una gaseosa personal.": {
+    "en": "A large sharing portion with a personal soda.",
+    "fr": "Grande portion à partager avec un soda individuel.",
+    "pt-BR": "Porção grande para compartilhar com um refrigerante individual.",
+    "de": "Große Portion zum Teilen mit einer kleinen Limonade.",
+    "zh-Hans": "可分享的大份餐点，配一份单人汽水。"
+  },
+  "Sándwich de pollo o de queso con un jugo de la casa.": {
+    "en": "Chicken or cheese sandwich with a house juice.",
+    "fr": "Sandwich au poulet ou au fromage avec un jus maison.",
+    "pt-BR": "Sanduíche de frango ou de queijo com um suco da casa.",
+    "de": "Sandwich mit Hähnchen oder Käse und ein Saft des Hauses.",
+    "zh-Hans": "鸡肉或奶酪三明治，配一杯特调果汁。"
+  },
+  "Tajada de torta de chocolate, tres leches o selva negra.": {
+    "en": "A slice of chocolate, tres leches or black forest cake.",
+    "fr": "Une part de gâteau au chocolat, de gâteau tres leches ou de forêt-noire.",
+    "pt-BR": "Uma fatia de bolo de chocolate, três leites ou floresta negra.",
+    "de": "Ein Stück Schokoladenkuchen, Tres-Leches-Kuchen oder Schwarzwälder Kirschtorte.",
+    "zh-Hans": "一块巧克力、三奶或黑森林蛋糕。"
+  },
+  "Tu segundo café de especialidad cuesta la mitad en las mañanas.": {
+    "en": "Your second specialty coffee is half price in the mornings.",
+    "fr": "Le matin, votre deuxième café de spécialité est à moitié prix.",
+    "pt-BR": "De manhã, o segundo café especial sai pela metade do preço.",
+    "de": "Vormittags kostet der zweite Spezialitätenkaffee die Hälfte.",
+    "zh-Hans": "上午第二杯精品咖啡半价。"
+  },
+  "Ven con un amigo: el segundo menú del día cuesta la mitad.": {
+    "en": "Bring a friend: the second set menu costs half.",
+    "fr": "Venez à deux et le deuxième menu du jour est à moitié prix.",
+    "pt-BR": "Venha com um amigo e pague metade do preço no segundo prato do dia.",
+    "de": "Zu zweit kommen und für das zweite Tagesmenü nur die Hälfte zahlen.",
+    "zh-Hans": "与朋友一同到店，第二份当日套餐半价。"
+  },
+  "Elegir de Fotos": {
+    "de": "Aus Fotos auswählen",
+    "en": "Choose from Photos",
+    "fr": "Choisir dans Photos",
+    "pt-BR": "Escolher em Fotos",
+    "zh-Hans": "从“照片”中选取"
+  },
+  "No se encontró un QR en esa imagen.": {
+    "de": "In diesem Bild wurde kein QR gefunden.",
+    "en": "No QR code was found in that image.",
+    "fr": "Aucun QR n'a été trouvé dans cette image.",
+    "pt-BR": "Nenhum QR foi encontrado nessa imagem.",
+    "zh-Hans": "未在该图片中找到二维码。"
+  },
+  "Busca un QR en una captura o una foto guardada.": {
+    "de": "Sucht einen QR in einem gespeicherten Bildschirmfoto oder Foto.",
+    "en": "Looks for a QR code in a saved screenshot or photo.",
+    "fr": "Cherche un QR dans une capture d'écran ou une photo enregistrée.",
+    "pt-BR": "Procura um QR em uma captura de tela ou foto salva.",
+    "zh-Hans": "在已保存的截图或照片中查找二维码。"
+  },
+  "Pago simulado": {
+    "de": "Simulierte Zahlung",
+    "en": "Simulated payment",
+    "fr": "Paiement simulé",
+    "pt-BR": "Pagamento simulado",
+    "zh-Hans": "模拟付款"
+  },
+  "Pasaje de micro": {
+    "de": "Busfahrpreis",
+    "en": "Bus fare",
+    "fr": "Tarif du bus",
+    "pt-BR": "Tarifa de ônibus",
+    "zh-Hans": "公交车票价"
+  },
+  "Sin dinero real": {
+    "de": "Kein echtes Geld",
+    "en": "No real money",
+    "fr": "Sans argent réel",
+    "pt-BR": "Sem dinheiro real",
+    "zh-Hans": "不涉及真实资金"
+  },
+  "Es una demostración: no se movió dinero real y esta pantalla no sirve como comprobante de pago.": {
+    "de": "Dies ist eine Demo: Es wurde kein echtes Geld bewegt, und dieser Bildschirm ist kein Zahlungsnachweis.",
+    "en": "This is a demo: no real money moved and this screen is not proof of payment.",
+    "fr": "Ceci est une démonstration : aucun argent réel n'a été transféré et cet écran ne constitue pas une preuve de paiement.",
+    "pt-BR": "Esta é uma demonstração: nenhum dinheiro real foi movimentado e esta tela não serve como comprovante de pagamento.",
+    "zh-Hans": "这是演示：没有真实资金转移，此页面不能作为付款凭证。"
+  },
+  "Cobrador": {
+    "de": "Fahrgeldkassierer",
+    "en": "Collector",
+    "fr": "Receveur",
+    "pt-BR": "Cobrador",
+    "zh-Hans": "收款员"
+  },
+  "Fecha y hora": {
+    "de": "Datum und Uhrzeit",
+    "en": "Date and time",
+    "fr": "Date et heure",
+    "pt-BR": "Data e hora",
+    "zh-Hans": "日期和时间"
+  },
+  "N.º de operación": {
+    "de": "Vorgangsnummer",
+    "en": "Transaction no.",
+    "fr": "N° d'opération",
+    "pt-BR": "Nº da operação",
+    "zh-Hans": "交易编号"
+  },
+  "Pagado con": {
+    "de": "Bezahlt mit",
+    "en": "Paid with",
+    "fr": "Payé avec",
+    "pt-BR": "Pago com",
+    "zh-Hans": "支付方式"
+  },
+  "Más": {
+    "en": "More",
+    "fr": "Plus",
+    "pt-BR": "Mais",
+    "de": "Mehr",
+    "zh-Hans": "更多"
+  },
+  "Compartir lugar": {
+    "en": "Share place",
+    "fr": "Partager ce lieu",
+    "pt-BR": "Compartilhar local",
+    "de": "Ort teilen",
+    "zh-Hans": "分享地点"
+  },
+  "Copiar dirección": {
+    "en": "Copy address",
+    "fr": "Copier l’adresse",
+    "pt-BR": "Copiar endereço",
+    "de": "Adresse kopieren",
+    "zh-Hans": "复制地址"
+  },
+  "Desde {0}": {
+    "en": "From {0}",
+    "fr": "Depuis {0}",
+    "pt-BR": "A partir de {0}",
+    "de": "Ab {0}",
+    "zh-Hans": "从{0}出发"
+  },
+  "Condiciones": {
+    "en": "Terms",
+    "fr": "Conditions",
+    "pt-BR": "Condições",
+    "de": "Bedingungen",
+    "zh-Hans": "使用条件"
+  },
+  "Horario": {
+    "en": "Hours",
+    "fr": "Horaires",
+    "pt-BR": "Horário",
+    "de": "Öffnungszeiten",
+    "zh-Hans": "营业时间"
+  },
+  "Consultar en Mapas": {
+    "en": "Check in Maps",
+    "fr": "Consulter dans Plans",
+    "pt-BR": "Consultar no Mapas",
+    "de": "In Karten nachsehen",
+    "zh-Hans": "在地图中查看"
+  },
+  "Raspa para descubrir tu cupón": {
+    "en": "Scratch to reveal your coupon",
+    "fr": "Grattez pour découvrir votre coupon",
+    "pt-BR": "Raspe para revelar seu cupom",
+    "de": "Rubbeln und Gutschein aufdecken",
+    "zh-Hans": "刮开查看你的优惠券"
+  },
+  "Revelar sin raspar": {
+    "en": "Reveal without scratching",
+    "fr": "Révéler sans gratter",
+    "pt-BR": "Revelar sem raspar",
+    "de": "Ohne Rubbeln aufdecken",
+    "zh-Hans": "直接揭晓"
+  },
+  "¡Felicidades!": {
+    "en": "Congratulations!",
+    "fr": "Félicitations !",
+    "pt-BR": "Parabéns!",
+    "de": "Glückwunsch!",
+    "zh-Hans": "恭喜！"
+  },
+  "Ganaste un cupón demo para estudiantes de la UTP.": {
+    "en": "You won a demo coupon for UTP students.",
+    "fr": "Vous avez gagné un coupon de démonstration pour les étudiants de l’UTP.",
+    "pt-BR": "Você ganhou um cupom de demonstração para estudantes da UTP.",
+    "de": "Du hast einen Demo-Gutschein für Studierende der UTP gewonnen.",
+    "zh-Hans": "你获得了一张面向 UTP 学生的演示优惠券。"
+  },
+  "Ganaste un cupón demo para el equipo de {0}.": {
+    "en": "You won a demo coupon for the {0} team.",
+    "fr": "Vous avez gagné un coupon de démonstration pour l’équipe de {0}.",
+    "pt-BR": "Você ganhou um cupom de demonstração para a equipe de {0}.",
+    "de": "Du hast einen Demo-Gutschein für das Team von {0} gewonnen.",
+    "zh-Hans": "你获得了一张面向 {0} 团队的演示优惠券。"
+  },
+  "Recarga de demostración: las pantallas de Yapo y Plun son simuladas y no se mueve dinero real. El saldo se guarda solo en este dispositivo.": {
+    "de": "Demo-Aufladung: Die Bildschirme von Yapo und Plun sind simuliert und es wird kein echtes Geld bewegt. Das Guthaben wird nur auf diesem Gerät gespeichert.",
+    "en": "Demo top-up: the Yapo and Plun screens are simulated and no real money moves. The balance is stored only on this device.",
+    "fr": "Recharge de démonstration : les écrans de Yapo et Plun sont simulés et aucun argent réel n'est déplacé. Le solde est enregistré uniquement sur cet appareil.",
+    "pt-BR": "Recarga de demonstração: as telas do Yapo e do Plun são simuladas e nenhum dinheiro real é movimentado. O saldo fica salvo somente neste dispositivo.",
+    "zh-Hans": "演示充值：Yapo 和 Plun 的界面均为模拟，不会动用真实资金。余额仅保存在此设备上。"
+  },
+  "RECARGAR CON": {
+    "de": "AUFLADEN MIT",
+    "en": "TOP UP WITH",
+    "fr": "RECHARGER AVEC",
+    "pt-BR": "RECARREGAR COM",
+    "zh-Hans": "充值方式"
+  },
+  "Desconectar Yapo": {
+    "de": "Yapo trennen",
+    "en": "Disconnect Yapo",
+    "fr": "Déconnecter Yapo",
+    "pt-BR": "Desconectar o Yapo",
+    "zh-Hans": "断开 Yapo"
+  },
+  "BILLETERA CONECTADA": {
+    "de": "VERBUNDENE WALLET",
+    "en": "CONNECTED WALLET",
+    "fr": "PORTEFEUILLE CONNECTÉ",
+    "pt-BR": "CARTEIRA CONECTADA",
+    "zh-Hans": "已连接的钱包"
+  },
+  "RutaUTP solo cobra las recargas que pides. Si desconectas Yapo, tendrás que aprobar la conexión otra vez.": {
+    "de": "RutaUTP bucht nur die Aufladungen ab, die Sie anfordern. Wenn Sie Yapo trennen, müssen Sie die Verbindung erneut bestätigen.",
+    "en": "RutaUTP only charges the top-ups you request. If you disconnect Yapo, you'll have to approve the connection again.",
+    "fr": "RutaUTP ne débite que les recharges que vous demandez. Si vous déconnectez Yapo, vous devrez approuver à nouveau la connexion.",
+    "pt-BR": "O RutaUTP só cobra as recargas que você pede. Se desconectar o Yapo, terá que aprovar a conexão de novo.",
+    "zh-Hans": "RutaUTP 只会收取你发起的充值。如果断开 Yapo，需要重新批准连接。"
+  },
+  "¿Desconectar Yapo?": {
+    "de": "Yapo trennen?",
+    "en": "Disconnect Yapo?",
+    "fr": "Déconnecter Yapo ?",
+    "pt-BR": "Desconectar o Yapo?",
+    "zh-Hans": "断开 Yapo？"
+  },
+  "Desconectar": {
+    "de": "Trennen",
+    "en": "Disconnect",
+    "fr": "Déconnecter",
+    "pt-BR": "Desconectar",
+    "zh-Hans": "断开"
+  },
+  "RutaUTP ya no podrá cobrar recargas en tu Yapo. Tu saldo y tus movimientos no cambian.": {
+    "de": "RutaUTP kann dann keine Aufladungen mehr über Ihr Yapo abbuchen. Ihr Guthaben und Ihre Umsätze bleiben unverändert.",
+    "en": "RutaUTP will no longer be able to charge top-ups to your Yapo. Your balance and activity don't change.",
+    "fr": "RutaUTP ne pourra plus débiter de recharges sur votre Yapo. Votre solde et vos opérations ne changent pas.",
+    "pt-BR": "O RutaUTP não poderá mais cobrar recargas no seu Yapo. Seu saldo e suas movimentações não mudam.",
+    "zh-Hans": "RutaUTP 将无法再通过你的 Yapo 收取充值费用。你的余额和交易记录不会改变。"
+  },
+  "Recargar con {0}": {
+    "de": "Mit {0} aufladen",
+    "en": "Top up with {0}",
+    "fr": "Recharger avec {0}",
+    "pt-BR": "Recarregar com {0}",
+    "zh-Hans": "使用 {0} 充值"
+  },
+  "Conectado · {0}": {
+    "de": "Verbunden · {0}",
+    "en": "Connected · {0}",
+    "fr": "Connecté · {0}",
+    "pt-BR": "Conectado · {0}",
+    "zh-Hans": "已连接 · {0}"
+  },
+  "Se conecta una vez": {
+    "de": "Wird einmal verbunden",
+    "en": "Connect it once",
+    "fr": "Se connecte une seule fois",
+    "pt-BR": "Conecta uma única vez",
+    "zh-Hans": "只需连接一次"
+  },
+  "Apruebas cada recarga en tu app": {
+    "de": "Sie bestätigen jede Aufladung in Ihrer App",
+    "en": "You approve each top-up in your app",
+    "fr": "Vous approuvez chaque recharge dans votre app",
+    "pt-BR": "Você aprova cada recarga no seu app",
+    "zh-Hans": "每次充值都在你的应用中批准"
+  },
+  "Yapo ya está conectado: la recarga se cobra al instante, sin salir de RutaUTP.": {
+    "de": "Yapo ist bereits verbunden: Die Aufladung wird sofort abgebucht, ohne RutaUTP zu verlassen.",
+    "en": "Yapo is already connected: the top-up is charged instantly, without leaving RutaUTP.",
+    "fr": "Yapo est déjà connecté : la recharge est débitée instantanément, sans quitter RutaUTP.",
+    "pt-BR": "O Yapo já está conectado: a recarga é cobrada na hora, sem sair do RutaUTP.",
+    "zh-Hans": "Yapo 已连接：充值会立即扣款，无需离开 RutaUTP。"
+  },
+  "La primera vez apruebas la conexión en Yapo. Después recargas con un toque.": {
+    "de": "Beim ersten Mal bestätigen Sie die Verbindung in Yapo. Danach laden Sie mit einem Tippen auf.",
+    "en": "The first time, you approve the connection in Yapo. After that, you top up with one tap.",
+    "fr": "La première fois, vous approuvez la connexion dans Yapo. Ensuite, vous rechargez d'un seul geste.",
+    "pt-BR": "Na primeira vez, você aprova a conexão no Yapo. Depois, recarrega com um toque.",
+    "zh-Hans": "第一次需要在 Yapo 中批准连接。之后轻点一下即可充值。"
+  },
+  "Te llega una solicitud a la app de tu banco y la confirmas allí. Tienes 3 minutos.": {
+    "de": "In der App Ihrer Bank kommt eine Anfrage an, die Sie dort bestätigen. Sie haben 3 Minuten Zeit.",
+    "en": "A request arrives in your bank's app and you confirm it there. You have 3 minutes.",
+    "fr": "Une demande arrive dans l'app de votre banque et vous la confirmez là-bas. Vous avez 3 minutes.",
+    "pt-BR": "Chega uma solicitação no app do seu banco e você a confirma lá. Você tem 3 minutos.",
+    "zh-Hans": "你的银行应用会收到一条请求，在那里确认即可。你有 3 分钟时间。"
+  },
+  "Recargando con Yapo…": {
+    "de": "Aufladen mit Yapo …",
+    "en": "Topping up with Yapo…",
+    "fr": "Recharge avec Yapo…",
+    "pt-BR": "Recarregando com o Yapo…",
+    "zh-Hans": "正在使用 Yapo 充值…"
+  },
+  "Conectar Yapo y recargar {0}": {
+    "de": "Yapo verbinden und {0} aufladen",
+    "en": "Connect Yapo and top up {0}",
+    "fr": "Connecter Yapo et recharger {0}",
+    "pt-BR": "Conectar o Yapo e recarregar {0}",
+    "zh-Hans": "连接 Yapo 并充值 {0}"
+  },
+  "Yapo desconectado.": {
+    "de": "Yapo getrennt.",
+    "en": "Yapo disconnected.",
+    "fr": "Yapo déconnecté.",
+    "pt-BR": "Yapo desconectado.",
+    "zh-Hans": "已断开 Yapo。"
+  },
+  "terminado en {0}": {
+    "de": "endet auf {0}",
+    "en": "ending in {0}",
+    "fr": "se terminant par {0}",
+    "pt-BR": "com final {0}",
+    "zh-Hans": "尾号 {0}"
+  },
+  "9 dígitos, empieza con 9": {
+    "de": "9 Ziffern, beginnt mit 9",
+    "en": "9 digits, starts with 9",
+    "fr": "9 chiffres, commence par 9",
+    "pt-BR": "9 dígitos, começa com 9",
+    "zh-Hans": "9 位数字，以 9 开头"
+  },
+  "Escribe los 9 dígitos de tu celular. Empieza con 9.": {
+    "de": "Geben Sie die 9 Ziffern Ihrer Handynummer ein. Sie beginnt mit 9.",
+    "en": "Enter the 9 digits of your phone number. It starts with 9.",
+    "fr": "Saisissez les 9 chiffres de votre numéro de mobile. Il commence par 9.",
+    "pt-BR": "Digite os 9 dígitos do seu celular. Começa com 9.",
+    "zh-Hans": "请输入你的 9 位手机号码，以 9 开头。"
+  },
+  "Conecta tu Yapo": {
+    "de": "Verbinden Sie Ihr Yapo",
+    "en": "Connect your Yapo",
+    "fr": "Connectez votre Yapo",
+    "pt-BR": "Conecte seu Yapo",
+    "zh-Hans": "连接你的 Yapo"
+  },
+  "Lo haces una sola vez. Después, cada recarga se cobra con un toque y sin salir de RutaUTP.": {
+    "de": "Das machen Sie nur einmal. Danach wird jede Aufladung mit einem Tippen abgebucht, ohne RutaUTP zu verlassen.",
+    "en": "You only do this once. After that, each top-up is charged with one tap, without leaving RutaUTP.",
+    "fr": "Vous ne le faites qu'une fois. Ensuite, chaque recharge est débitée d'un seul geste, sans quitter RutaUTP.",
+    "pt-BR": "Você faz isso uma única vez. Depois, cada recarga é cobrada com um toque, sem sair do RutaUTP.",
+    "zh-Hans": "只需操作一次。之后每次充值轻点一下即可扣款，无需离开 RutaUTP。"
+  },
+  "Rechazaste la conexión en Yapo. No se cobró nada.": {
+    "de": "Sie haben die Verbindung in Yapo abgelehnt. Es wurde nichts abgebucht.",
+    "en": "You declined the connection in Yapo. Nothing was charged.",
+    "fr": "Vous avez refusé la connexion dans Yapo. Rien n'a été débité.",
+    "pt-BR": "Você recusou a conexão no Yapo. Nada foi cobrado.",
+    "zh-Hans": "你已在 Yapo 中拒绝连接。未产生任何扣款。"
+  },
+  "Celular de Yapo": {
+    "de": "Yapo-Handynummer",
+    "en": "Yapo phone number",
+    "fr": "Numéro de mobile Yapo",
+    "pt-BR": "Celular do Yapo",
+    "zh-Hans": "Yapo 手机号"
+  },
+  "CELULAR DE YAPO": {
+    "de": "YAPO-HANDYNUMMER",
+    "en": "YAPO PHONE NUMBER",
+    "fr": "NUMÉRO DE MOBILE YAPO",
+    "pt-BR": "CELULAR DO YAPO",
+    "zh-Hans": "Yapo 手机号"
+  },
+  "Es el número con el que entras a Yapo.": {
+    "de": "Das ist die Nummer, mit der Sie sich bei Yapo anmelden.",
+    "en": "It's the number you use to sign in to Yapo.",
+    "fr": "C'est le numéro avec lequel vous vous connectez à Yapo.",
+    "pt-BR": "É o número com que você entra no Yapo.",
+    "zh-Hans": "即你登录 Yapo 时使用的号码。"
+  },
+  "RutaUTP solo cobra las recargas que tú pides.": {
+    "de": "RutaUTP bucht nur die Aufladungen ab, die Sie anfordern.",
+    "en": "RutaUTP only charges the top-ups you request.",
+    "fr": "RutaUTP ne débite que les recharges que vous demandez.",
+    "pt-BR": "O RutaUTP só cobra as recargas que você pede.",
+    "zh-Hans": "RutaUTP 只收取你发起的充值。"
+  },
+  "Yapo te avisa de cada cobro.": {
+    "de": "Yapo benachrichtigt Sie über jede Abbuchung.",
+    "en": "Yapo notifies you of every charge.",
+    "fr": "Yapo vous prévient à chaque débit.",
+    "pt-BR": "O Yapo avisa você de cada cobrança.",
+    "zh-Hans": "每次扣款 Yapo 都会通知你。"
+  },
+  "Puedes desconectarlo cuando quieras.": {
+    "de": "Sie können die Verbindung jederzeit trennen.",
+    "en": "You can disconnect it whenever you want.",
+    "fr": "Vous pouvez le déconnecter quand vous voulez.",
+    "pt-BR": "Você pode desconectá-lo quando quiser.",
+    "zh-Hans": "你可以随时断开连接。"
+  },
+  "AL CONECTAR YAPO": {
+    "de": "WENN SIE YAPO VERBINDEN",
+    "en": "WHEN YOU CONNECT YAPO",
+    "fr": "EN CONNECTANT YAPO",
+    "pt-BR": "AO CONECTAR O YAPO",
+    "zh-Hans": "连接 Yapo 后"
+  },
+  "Continuar en Yapo": {
+    "de": "In Yapo fortfahren",
+    "en": "Continue in Yapo",
+    "fr": "Continuer dans Yapo",
+    "pt-BR": "Continuar no Yapo",
+    "zh-Hans": "在 Yapo 中继续"
+  },
+  "Primera recarga: {0}. Simulación: se abre una pantalla de ejemplo de Yapo dentro de RutaUTP y no se mueve dinero.": {
+    "de": "Erste Aufladung: {0}. Simulation: In RutaUTP öffnet sich ein Beispielbildschirm von Yapo und es wird kein Geld bewegt.",
+    "en": "First top-up: {0}. Simulation: a sample Yapo screen opens inside RutaUTP and no money moves.",
+    "fr": "Première recharge : {0}. Simulation : un écran d'exemple de Yapo s'ouvre dans RutaUTP et aucun argent n'est déplacé.",
+    "pt-BR": "Primeira recarga: {0}. Simulação: abre uma tela de exemplo do Yapo dentro do RutaUTP e nenhum dinheiro é movimentado.",
+    "zh-Hans": "首次充值：{0}。模拟：将在 RutaUTP 内打开 Yapo 的示例界面，不会动用资金。"
+  },
+  "Conectar Yapo": {
+    "de": "Yapo verbinden",
+    "en": "Connect Yapo",
+    "fr": "Connecter Yapo",
+    "pt-BR": "Conectar Yapo",
+    "zh-Hans": "连接 Yapo"
+  },
+  "Recargar con Plun": {
+    "de": "Mit Plun aufladen",
+    "en": "Top up with Plun",
+    "fr": "Recharger avec Plun",
+    "pt-BR": "Recarregar com Plun",
+    "zh-Hans": "使用 Plun 充值"
+  },
+  "Paga desde la app de tu banco": {
+    "de": "Bezahlen Sie in der App Ihrer Bank",
+    "en": "Pay from your bank's app",
+    "fr": "Payez depuis l'app de votre banque",
+    "pt-BR": "Pague pelo app do seu banco",
+    "zh-Hans": "在你的银行应用中付款"
+  },
+  "Aprueba la recarga en Plun": {
+    "de": "Bestätigen Sie die Aufladung in Plun",
+    "en": "Approve the top-up in Plun",
+    "fr": "Approuvez la recharge dans Plun",
+    "pt-BR": "Aprove a recarga no Plun",
+    "zh-Hans": "在 Plun 中批准充值"
+  },
+  "La solicitud venció": {
+    "de": "Die Anfrage ist abgelaufen",
+    "en": "The request expired",
+    "fr": "La demande a expiré",
+    "pt-BR": "A solicitação expirou",
+    "zh-Hans": "请求已过期"
+  },
+  "Rechazaste la solicitud": {
+    "de": "Sie haben die Anfrage abgelehnt",
+    "en": "You declined the request",
+    "fr": "Vous avez refusé la demande",
+    "pt-BR": "Você recusou a solicitação",
+    "zh-Hans": "你已拒绝请求"
+  },
+  "Te enviaremos una solicitud de pago de {0}. La confirmas en Plun, dentro de la app de tu banco.": {
+    "de": "Wir senden Ihnen eine Zahlungsanfrage über {0}. Sie bestätigen sie in Plun, in der App Ihrer Bank.",
+    "en": "We'll send you a payment request for {0}. You confirm it in Plun, inside your bank's app.",
+    "fr": "Nous vous enverrons une demande de paiement de {0}. Vous la confirmez dans Plun, dans l'app de votre banque.",
+    "pt-BR": "Vamos enviar uma solicitação de pagamento de {0}. Você confirma no Plun, dentro do app do seu banco.",
+    "zh-Hans": "我们会向你发送一笔 {0} 的付款请求。你在银行应用内的 Plun 中确认即可。"
+  },
+  "Enviamos la solicitud al {0}. Tienes 3 minutos para confirmarla.": {
+    "de": "Wir haben die Anfrage an {0} gesendet. Sie haben 3 Minuten Zeit, sie zu bestätigen.",
+    "en": "We sent the request to {0}. You have 3 minutes to confirm it.",
+    "fr": "Nous avons envoyé la demande au {0}. Vous avez 3 minutes pour la confirmer.",
+    "pt-BR": "Enviamos a solicitação para o {0}. Você tem 3 minutos para confirmá-la.",
+    "zh-Hans": "请求已发送至 {0}。你有 3 分钟时间确认。"
+  },
+  "Pasaron 3 minutos sin confirmarla. No se cobró nada.": {
+    "de": "3 Minuten sind ohne Bestätigung vergangen. Es wurde nichts abgebucht.",
+    "en": "3 minutes passed without confirming it. Nothing was charged.",
+    "fr": "3 minutes se sont écoulées sans confirmation. Rien n'a été débité.",
+    "pt-BR": "Passaram 3 minutos sem a confirmação. Nada foi cobrado.",
+    "zh-Hans": "已过 3 分钟仍未确认。未产生任何扣款。"
+  },
+  "No se cobró nada. Puedes enviar otra solicitud cuando quieras.": {
+    "de": "Es wurde nichts abgebucht. Sie können jederzeit eine neue Anfrage senden.",
+    "en": "Nothing was charged. You can send another request whenever you want.",
+    "fr": "Rien n'a été débité. Vous pouvez envoyer une autre demande quand vous voulez.",
+    "pt-BR": "Nada foi cobrado. Você pode enviar outra solicitação quando quiser.",
+    "zh-Hans": "未产生任何扣款。你可以随时发送新的请求。"
+  },
+  "Celular afiliado a Plun": {
+    "de": "Mit Plun verknüpfte Handynummer",
+    "en": "Phone number linked to Plun",
+    "fr": "Numéro de mobile associé à Plun",
+    "pt-BR": "Celular cadastrado no Plun",
+    "zh-Hans": "绑定 Plun 的手机号"
+  },
+  "CELULAR AFILIADO A PLUN": {
+    "de": "MIT PLUN VERKNÜPFTE HANDYNUMMER",
+    "en": "PHONE NUMBER LINKED TO PLUN",
+    "fr": "NUMÉRO DE MOBILE ASSOCIÉ À PLUN",
+    "pt-BR": "CELULAR CADASTRADO NO PLUN",
+    "zh-Hans": "绑定 Plun 的手机号"
+  },
+  "Es el número que registraste en Plun, dentro de la app de tu banco.": {
+    "de": "Das ist die Nummer, die Sie in Plun in der App Ihrer Bank hinterlegt haben.",
+    "en": "It's the number you registered in Plun, inside your bank's app.",
+    "fr": "C'est le numéro que vous avez enregistré dans Plun, dans l'app de votre banque.",
+    "pt-BR": "É o número que você cadastrou no Plun, dentro do app do seu banco.",
+    "zh-Hans": "即你在银行应用内的 Plun 中登记的号码。"
+  },
+  "Enviar solicitud de {0}": {
+    "de": "Anfrage über {0} senden",
+    "en": "Send request for {0}",
+    "fr": "Envoyer une demande de {0}",
+    "pt-BR": "Enviar solicitação de {0}",
+    "zh-Hans": "发送 {0} 的请求"
+  },
+  "Simulación: la solicitud y la pantalla de Plun son de ejemplo y no se mueve dinero.": {
+    "de": "Simulation: Die Anfrage und der Plun-Bildschirm sind Beispiele und es wird kein Geld bewegt.",
+    "en": "Simulation: the request and the Plun screen are samples and no money moves.",
+    "fr": "Simulation : la demande et l'écran de Plun sont des exemples et aucun argent n'est déplacé.",
+    "pt-BR": "Simulação: a solicitação e a tela do Plun são de exemplo e nenhum dinheiro é movimentado.",
+    "zh-Hans": "模拟：请求和 Plun 界面均为示例，不会动用资金。"
+  },
+  "Vence en": {
+    "de": "Läuft ab in",
+    "en": "Expires in",
+    "fr": "Expire dans",
+    "pt-BR": "Expira em",
+    "zh-Hans": "剩余时间"
+  },
+  "ASÍ TE LLEGA EL AVISO": {
+    "de": "SO KOMMT DIE BENACHRICHTIGUNG AN",
+    "en": "THIS IS HOW THE ALERT ARRIVES",
+    "fr": "VOICI COMMENT ARRIVE L'ALERTE",
+    "pt-BR": "É ASSIM QUE O AVISO CHEGA",
+    "zh-Hans": "通知样式"
+  },
+  "Abre el aviso de Plun o entra a Plun en la app de tu banco.": {
+    "de": "Öffnen Sie die Plun-Benachrichtigung oder gehen Sie in der App Ihrer Bank zu Plun.",
+    "en": "Open the Plun alert or go to Plun in your bank's app.",
+    "fr": "Ouvrez l'alerte de Plun ou allez dans Plun depuis l'app de votre banque.",
+    "pt-BR": "Abra o aviso do Plun ou entre no Plun pelo app do seu banco.",
+    "zh-Hans": "打开 Plun 通知，或在银行应用中进入 Plun。"
+  },
+  "Revisa que el monto sea {0} y que lo pida RutaUTP.": {
+    "de": "Prüfen Sie, ob der Betrag {0} beträgt und ob RutaUTP ihn anfordert.",
+    "en": "Check that the amount is {0} and that RutaUTP is requesting it.",
+    "fr": "Vérifiez que le montant est de {0} et que c'est RutaUTP qui le demande.",
+    "pt-BR": "Confira se o valor é {0} e se quem pede é o RutaUTP.",
+    "zh-Hans": "确认金额为 {0}，且由 RutaUTP 发起。"
+  },
+  "Confírmalo con tu clave o token.": {
+    "de": "Bestätigen Sie mit Ihrer PIN oder Ihrem Token.",
+    "en": "Confirm it with your PIN or token.",
+    "fr": "Confirmez avec votre code ou votre token.",
+    "pt-BR": "Confirme com sua senha ou token.",
+    "zh-Hans": "使用密码或令牌确认。"
+  },
+  "EN LA APP DE TU BANCO": {
+    "de": "IN DER APP IHRER BANK",
+    "en": "IN YOUR BANK'S APP",
+    "fr": "DANS L'APP DE VOTRE BANQUE",
+    "pt-BR": "NO APP DO SEU BANCO",
+    "zh-Hans": "在你的银行应用中"
+  },
+  "Abrir Plun (simulación)": {
+    "de": "Plun öffnen (Simulation)",
+    "en": "Open Plun (simulation)",
+    "fr": "Ouvrir Plun (simulation)",
+    "pt-BR": "Abrir o Plun (simulação)",
+    "zh-Hans": "打开 Plun（模拟）"
+  },
+  "Cancelar solicitud": {
+    "de": "Anfrage abbrechen",
+    "en": "Cancel request",
+    "fr": "Annuler la demande",
+    "pt-BR": "Cancelar solicitação",
+    "zh-Hans": "取消请求"
+  },
+  "Enviar otra solicitud": {
+    "de": "Neue Anfrage senden",
+    "en": "Send another request",
+    "fr": "Envoyer une autre demande",
+    "pt-BR": "Enviar outra solicitação",
+    "zh-Hans": "再次发送请求"
+  },
+  "Cambiar celular": {
+    "de": "Handynummer ändern",
+    "en": "Change phone number",
+    "fr": "Changer de numéro",
+    "pt-BR": "Trocar celular",
+    "zh-Hans": "更换手机号"
+  },
+  "ahora": {
+    "de": "jetzt",
+    "en": "now",
+    "fr": "maintenant",
+    "pt-BR": "agora",
+    "zh-Hans": "现在"
+  },
+  "Solicitud de pago": {
+    "de": "Zahlungsanfrage",
+    "en": "Payment request",
+    "fr": "Demande de paiement",
+    "pt-BR": "Solicitação de pagamento",
+    "zh-Hans": "付款请求"
+  },
+  "RutaUTP te pide {0}. Toca para revisarla.": {
+    "de": "RutaUTP fordert {0} an. Tippen Sie, um die Anfrage zu prüfen.",
+    "en": "RutaUTP is requesting {0}. Tap to review it.",
+    "fr": "RutaUTP vous demande {0}. Touchez pour la vérifier.",
+    "pt-BR": "O RutaUTP está pedindo {0}. Toque para revisar.",
+    "zh-Hans": "RutaUTP 向你请求 {0}。轻点查看。"
+  },
+  "Aviso de ejemplo de Plun: RutaUTP te pide {0}": {
+    "de": "Beispielbenachrichtigung von Plun: RutaUTP fordert {0} an",
+    "en": "Sample Plun alert: RutaUTP is requesting {0}",
+    "fr": "Alerte d'exemple de Plun : RutaUTP vous demande {0}",
+    "pt-BR": "Aviso de exemplo do Plun: o RutaUTP está pedindo {0}",
+    "zh-Hans": "Plun 示例通知：RutaUTP 向你请求 {0}"
+  },
+  "Abre la simulación de Plun": {
+    "de": "Öffnet die Plun-Simulation",
+    "en": "Opens the Plun simulation",
+    "fr": "Ouvre la simulation de Plun",
+    "pt-BR": "Abre a simulação do Plun",
+    "zh-Hans": "打开 Plun 模拟界面"
+  },
+  "Solicitud enviada a Plun.": {
+    "de": "Anfrage an Plun gesendet.",
+    "en": "Request sent to Plun.",
+    "fr": "Demande envoyée à Plun.",
+    "pt-BR": "Solicitação enviada ao Plun.",
+    "zh-Hans": "请求已发送至 Plun。"
+  },
+  "Solicitud cancelada. No se cobró nada.": {
+    "de": "Anfrage abgebrochen. Es wurde nichts abgebucht.",
+    "en": "Request canceled. Nothing was charged.",
+    "fr": "Demande annulée. Rien n'a été débité.",
+    "pt-BR": "Solicitação cancelada. Nada foi cobrado.",
+    "zh-Hans": "请求已取消。未产生任何扣款。"
+  },
+  "Llegó el aviso de Plun.": {
+    "de": "Die Plun-Benachrichtigung ist angekommen.",
+    "en": "The Plun alert arrived.",
+    "fr": "L'alerte de Plun est arrivée.",
+    "pt-BR": "O aviso do Plun chegou.",
+    "zh-Hans": "已收到 Plun 通知。"
+  },
+  "La solicitud venció. No se cobró nada.": {
+    "de": "Die Anfrage ist abgelaufen. Es wurde nichts abgebucht.",
+    "en": "The request expired. Nothing was charged.",
+    "fr": "La demande a expiré. Rien n'a été débité.",
+    "pt-BR": "A solicitação expirou. Nada foi cobrado.",
+    "zh-Hans": "请求已过期。未产生任何扣款。"
+  },
+  "Rechazaste la solicitud. No se cobró nada.": {
+    "de": "Sie haben die Anfrage abgelehnt. Es wurde nichts abgebucht.",
+    "en": "You declined the request. Nothing was charged.",
+    "fr": "Vous avez refusé la demande. Rien n'a été débité.",
+    "pt-BR": "Você recusou a solicitação. Nada foi cobrado.",
+    "zh-Hans": "你已拒绝请求。未产生任何扣款。"
+  },
+  "Constancia": {
+    "de": "Beleg",
+    "en": "Receipt",
+    "fr": "Reçu",
+    "pt-BR": "Comprovante",
+    "zh-Hans": "凭证"
+  },
+  "Recarga simulada": {
+    "de": "Simulierte Aufladung",
+    "en": "Simulated top-up",
+    "fr": "Recharge simulée",
+    "pt-BR": "Recarga simulada",
+    "zh-Hans": "模拟充值"
+  },
+  "Recargado con {0}": {
+    "de": "Aufgeladen mit {0}",
+    "en": "Topped up with {0}",
+    "fr": "Rechargé avec {0}",
+    "pt-BR": "Recarregado com {0}",
+    "zh-Hans": "已通过 {0} 充值"
+  },
+  "Nuevo saldo": {
+    "de": "Neues Guthaben",
+    "en": "New balance",
+    "fr": "Nouveau solde",
+    "pt-BR": "Novo saldo",
+    "zh-Hans": "新余额"
+  },
+  "Esta solicitud venció. Vuelve a RutaUTP para pedir otra.": {
+    "de": "Diese Anfrage ist abgelaufen. Kehren Sie zu RutaUTP zurück, um eine neue anzufordern.",
+    "en": "This request expired. Go back to RutaUTP to ask for another one.",
+    "fr": "Cette demande a expiré. Revenez à RutaUTP pour en demander une autre.",
+    "pt-BR": "Esta solicitação expirou. Volte ao RutaUTP para pedir outra.",
+    "zh-Hans": "此请求已过期。请返回 RutaUTP 重新发起。"
+  },
+  "Volver a RutaUTP sin responder": {
+    "de": "Ohne Antwort zu RutaUTP zurückkehren",
+    "en": "Back to RutaUTP without answering",
+    "fr": "Revenir à RutaUTP sans répondre",
+    "pt-BR": "Voltar ao RutaUTP sem responder",
+    "zh-Hans": "不作回应，返回 RutaUTP"
+  },
+  "Aprobar compras": {
+    "de": "Käufe bestätigen",
+    "en": "Approve purchases",
+    "fr": "Approuver des achats",
+    "pt-BR": "Aprovar compras",
+    "zh-Hans": "批准购买"
+  },
+  "Revisa quién quiere conectarse a tu {0}.": {
+    "de": "Prüfen Sie, wer sich mit Ihrem {0} verbinden möchte.",
+    "en": "Review who wants to connect to your {0}.",
+    "fr": "Vérifiez qui veut se connecter à votre {0}.",
+    "pt-BR": "Confira quem quer se conectar ao seu {0}.",
+    "zh-Hans": "查看谁想连接你的 {0}。"
+  },
+  "{0} en la app de tu banco": {
+    "de": "{0} in der App Ihrer Bank",
+    "en": "{0} in your bank's app",
+    "fr": "{0} dans l'app de votre banque",
+    "pt-BR": "{0} no app do seu banco",
+    "zh-Hans": "银行应用中的 {0}"
+  },
+  "RutaUTP quiere conectarse a tu {0}": {
+    "de": "RutaUTP möchte sich mit Ihrem {0} verbinden",
+    "en": "RutaUTP wants to connect to your {0}",
+    "fr": "RutaUTP veut se connecter à votre {0}",
+    "pt-BR": "O RutaUTP quer se conectar ao seu {0}",
+    "zh-Hans": "RutaUTP 想要连接你的 {0}"
+  },
+  "RutaUTP te pide un pago": {
+    "de": "RutaUTP fordert eine Zahlung an",
+    "en": "RutaUTP is requesting a payment",
+    "fr": "RutaUTP vous demande un paiement",
+    "pt-BR": "O RutaUTP está pedindo um pagamento",
+    "zh-Hans": "RutaUTP 向你发起付款请求"
+  },
+  "Podrá cobrarte las recargas de saldo que pidas en su app.": {
+    "de": "Es kann Ihnen die Guthabenaufladungen abbuchen, die Sie in seiner App anfordern.",
+    "en": "It will be able to charge you for the balance top-ups you request in its app.",
+    "fr": "L'app pourra vous débiter les recharges de solde que vous y demandez.",
+    "pt-BR": "Ele poderá cobrar as recargas de saldo que você pedir no app dele.",
+    "zh-Hans": "它可以收取你在其应用中发起的余额充值费用。"
+  },
+  "Recarga de saldo para pasajes": {
+    "de": "Guthabenaufladung für Fahrten",
+    "en": "Balance top-up for fares",
+    "fr": "Recharge de solde pour les trajets",
+    "pt-BR": "Recarga de saldo para passagens",
+    "zh-Hans": "车费余额充值"
+  },
+  "Comercio": {
+    "de": "Händler",
+    "en": "Merchant",
+    "fr": "Commerçant",
+    "pt-BR": "Estabelecimento",
+    "zh-Hans": "商户"
+  },
+  "Primera recarga": {
+    "de": "Erste Aufladung",
+    "en": "First top-up",
+    "fr": "Première recharge",
+    "pt-BR": "Primeira recarga",
+    "zh-Hans": "首次充值"
+  },
+  "Monto": {
+    "de": "Betrag",
+    "en": "Amount",
+    "fr": "Montant",
+    "pt-BR": "Valor",
+    "zh-Hans": "金额"
+  },
+  "Cuenta de cargo": {
+    "de": "Belastungskonto",
+    "en": "Debit account",
+    "fr": "Compte débité",
+    "pt-BR": "Conta de débito",
+    "zh-Hans": "扣款账户"
+  },
+  "Ahorros •••• 4821": {
+    "de": "Sparkonto •••• 4821",
+    "en": "Savings •••• 4821",
+    "fr": "Épargne •••• 4821",
+    "pt-BR": "Poupança •••• 4821",
+    "zh-Hans": "储蓄账户 •••• 4821"
+  },
+  "Ahorros terminada en 4821": {
+    "de": "Sparkonto, endet auf 4821",
+    "en": "Savings ending in 4821",
+    "fr": "Épargne se terminant par 4821",
+    "pt-BR": "Poupança com final 4821",
+    "zh-Hans": "尾号 4821 的储蓄账户"
+  },
+  "Si apruebas, RutaUTP aparecerá en tus conexiones de {0} y podrás quitarla cuando quieras.": {
+    "de": "Wenn Sie zustimmen, erscheint RutaUTP in Ihren {0}-Verbindungen und Sie können es jederzeit entfernen.",
+    "en": "If you approve, RutaUTP will appear in your {0} connections and you can remove it whenever you want.",
+    "fr": "Si vous approuvez, RutaUTP apparaîtra dans vos connexions {0} et vous pourrez la retirer quand vous voulez.",
+    "pt-BR": "Se você aprovar, o RutaUTP aparecerá nas suas conexões do {0} e você poderá removê-lo quando quiser.",
+    "zh-Hans": "批准后，RutaUTP 将出现在你的 {0} 连接中，你可以随时移除。"
+  },
+  "En la app real confirmarías con tu clave o token del banco.": {
+    "de": "In der echten App würden Sie mit der PIN oder dem Token Ihrer Bank bestätigen.",
+    "en": "In the real app you'd confirm with your bank PIN or token.",
+    "fr": "Dans la vraie app, vous confirmeriez avec votre code ou votre token bancaire.",
+    "pt-BR": "No app real, você confirmaria com a senha ou o token do banco.",
+    "zh-Hans": "在真实应用中，你需要使用银行密码或令牌确认。"
+  },
+  "Pantalla de ejemplo dentro de RutaUTP: no es la app de {0} y no mueve dinero.": {
+    "de": "Beispielbildschirm in RutaUTP: Das ist nicht die {0}-App und es wird kein Geld bewegt.",
+    "en": "Sample screen inside RutaUTP: it isn't the {0} app and it doesn't move money.",
+    "fr": "Écran d'exemple dans RutaUTP : ce n'est pas l'app {0} et aucun argent n'est déplacé.",
+    "pt-BR": "Tela de exemplo dentro do RutaUTP: não é o app do {0} e não movimenta dinheiro.",
+    "zh-Hans": "RutaUTP 内的示例界面：并非 {0} 应用，不会动用资金。"
+  },
+  "Conectando…": {
+    "de": "Wird verbunden …",
+    "en": "Connecting…",
+    "fr": "Connexion…",
+    "pt-BR": "Conectando…",
+    "zh-Hans": "正在连接…"
+  },
+  "Confirmando…": {
+    "de": "Wird bestätigt …",
+    "en": "Confirming…",
+    "fr": "Confirmation…",
+    "pt-BR": "Confirmando…",
+    "zh-Hans": "正在确认…"
+  },
+  "Aprobar conexión": {
+    "de": "Verbindung bestätigen",
+    "en": "Approve connection",
+    "fr": "Approuver la connexion",
+    "pt-BR": "Aprovar conexão",
+    "zh-Hans": "批准连接"
+  },
+  "Confirmar pago": {
+    "de": "Zahlung bestätigen",
+    "en": "Confirm payment",
+    "fr": "Confirmer le paiement",
+    "pt-BR": "Confirmar pagamento",
+    "zh-Hans": "确认付款"
+  },
+  "Rechazar": {
+    "de": "Ablehnen",
+    "en": "Decline",
+    "fr": "Refuser",
+    "pt-BR": "Recusar",
+    "zh-Hans": "拒绝"
+  },
+  "La solicitud venció.": {
+    "de": "Die Anfrage ist abgelaufen.",
+    "en": "The request expired.",
+    "fr": "La demande a expiré.",
+    "pt-BR": "A solicitação expirou.",
+    "zh-Hans": "请求已过期。"
+  },
+  "Recarga con {0}": {
+    "de": "Aufladung mit {0}",
+    "en": "Top-up with {0}",
+    "fr": "Recharge avec {0}",
+    "pt-BR": "Recarga com {0}",
+    "zh-Hans": "通过 {0} 充值"
+  },
+  "Leyenda del mapa": {
+    "en": "Map legend",
+    "fr": "Légende de la carte",
+    "pt-BR": "Legenda do mapa",
+    "de": "Kartenlegende",
+    "zh-Hans": "地图图例"
+  },
+  "Explica qué significa cada símbolo del mapa": {
+    "en": "Explains what each map symbol means",
+    "fr": "Explique la signification de chaque symbole de la carte",
+    "pt-BR": "Explica o que significa cada símbolo do mapa",
+    "de": "Erklärt, was jedes Kartensymbol bedeutet",
+    "zh-Hans": "说明地图上每个符号的含义"
+  },
+  "Tú y tu destino": {
+    "en": "You and your destination",
+    "fr": "Vous et votre destination",
+    "pt-BR": "Você e seu destino",
+    "de": "Sie und Ihr Ziel",
+    "zh-Hans": "您和您的目的地"
+  },
+  "Se mueve contigo.": {
+    "en": "It moves with you.",
+    "fr": "Elle se déplace avec vous.",
+    "pt-BR": "Ela se move com você.",
+    "de": "Er bewegt sich mit Ihnen.",
+    "zh-Hans": "随您一起移动。"
+  },
+  "El lugar que buscaste.": {
+    "en": "The place you searched for.",
+    "fr": "Le lieu que vous avez recherché.",
+    "pt-BR": "O lugar que você buscou.",
+    "de": "Der Ort, den Sie gesucht haben.",
+    "zh-Hans": "您搜索的地点。"
+  },
+  "Lo pones con el botón de marcador. Tócalo para quitarlo.": {
+    "en": "You drop it with the marker button. Tap it to remove it.",
+    "fr": "Vous le placez avec le bouton du repère. Touchez-le pour le retirer.",
+    "pt-BR": "Você o coloca com o botão de marcador. Toque nele para removê-lo.",
+    "de": "Sie setzen ihn mit der Markierungstaste. Tippen Sie darauf, um ihn zu entfernen.",
+    "zh-Hans": "用标记按钮放置。轻点即可移除。"
+  },
+  "Referencia para tus rutas.": {
+    "en": "Reference point for your routes.",
+    "fr": "Point de repère pour vos trajets.",
+    "pt-BR": "Referência para suas rotas.",
+    "de": "Bezugspunkt für Ihre Routen.",
+    "zh-Hans": "您路线的参考点。"
+  },
+  "Tu sede de trabajo.": {
+    "en": "Your workplace.",
+    "fr": "Votre lieu de travail.",
+    "pt-BR": "Seu local de trabalho.",
+    "de": "Ihr Arbeitsort.",
+    "zh-Hans": "您的工作地点。"
+  },
+  "Micro o combi": {
+    "en": "Bus or minibus",
+    "fr": "Bus ou minibus",
+    "pt-BR": "Ônibus ou micro-ônibus",
+    "de": "Bus oder Kleinbus",
+    "zh-Hans": "公交车或小巴"
+  },
+  "La franja es el color de su línea y la flecha, hacia dónde va. Tócalo para ver su ficha.": {
+    "en": "The stripe is its line's color and the arrow shows where it's heading. Tap it to see its details.",
+    "fr": "La bande indique la couleur de sa ligne et la flèche, sa direction. Touchez-le pour voir sa fiche.",
+    "pt-BR": "A faixa é a cor da linha e a seta mostra para onde vai. Toque para ver os detalhes.",
+    "de": "Der Streifen zeigt die Farbe seiner Linie, der Pfeil die Fahrtrichtung. Tippen Sie darauf, um Details zu sehen.",
+    "zh-Hans": "色条表示所属线路的颜色，箭头表示行驶方向。轻点可查看详情。"
+  },
+  "En las tarjetas: {0}, {1} o {2}. El rojo indica que va lleno.": {
+    "en": "On the cards: {0}, {1} or {2}. Red means it's full.",
+    "fr": "Sur les fiches : {0}, {1} ou {2}. Le rouge indique qu'il est plein.",
+    "pt-BR": "Nos cartões: {0}, {1} ou {2}. O vermelho indica que está lotado.",
+    "de": "Auf den Karten: {0}, {1} oder {2}. Rot bedeutet, dass er voll ist.",
+    "zh-Hans": "卡片上显示：{0}、{1}或{2}。红色表示已满。"
+  },
+  "Tu ruta": {
+    "en": "Your route",
+    "fr": "Votre itinéraire",
+    "pt-BR": "Sua rota",
+    "de": "Ihre Route",
+    "zh-Hans": "您的路线"
+  },
+  "Tramo en micro": {
+    "en": "Bus leg",
+    "fr": "Trajet en bus",
+    "pt-BR": "Trecho de ônibus",
+    "de": "Busabschnitt",
+    "zh-Hans": "乘车路段"
+  },
+  "Línea continua del color de la línea.": {
+    "en": "Solid line in the line's color.",
+    "fr": "Trait continu de la couleur de la ligne.",
+    "pt-BR": "Linha contínua na cor da linha.",
+    "de": "Durchgezogene Linie in der Farbe der Linie.",
+    "zh-Hans": "与线路颜色相同的实线。"
+  },
+  "Tramo a pie": {
+    "en": "Walking leg",
+    "fr": "Trajet à pied",
+    "pt-BR": "Trecho a pé",
+    "de": "Fußweg",
+    "zh-Hans": "步行路段"
+  },
+  "Línea punteada.": {
+    "en": "Dotted line.",
+    "fr": "Trait pointillé.",
+    "pt-BR": "Linha pontilhada.",
+    "de": "Gepunktete Linie.",
+    "zh-Hans": "虚线。"
+  },
+  "Paradero donde tomas el micro.": {
+    "en": "Stop where you take the bus.",
+    "fr": "Arrêt où vous prenez le bus.",
+    "pt-BR": "Parada onde você pega o ônibus.",
+    "de": "Haltestelle, an der Sie einsteigen.",
+    "zh-Hans": "您上车的站点。"
+  },
+  "Paradero donde bajas. Es naranja si luego cambias de línea.": {
+    "en": "Stop where you get off. It's orange if you change lines next.",
+    "fr": "Arrêt où vous descendez. Il est orange si vous changez ensuite de ligne.",
+    "pt-BR": "Parada onde você desce. Fica laranja se depois você trocar de linha.",
+    "de": "Haltestelle, an der Sie aussteigen. Sie ist orange, wenn Sie danach umsteigen.",
+    "zh-Hans": "您下车的站点。之后需要换乘时显示为橙色。"
+  },
+  "Cambia de línea": {
+    "en": "Change lines",
+    "fr": "Changement de ligne",
+    "pt-BR": "Troca de linha",
+    "de": "Umsteigen",
+    "zh-Hans": "换乘"
+  },
+  "Paradero donde subes a la segunda línea. Lleva su color.": {
+    "en": "Stop where you board the second line. It has that line's color.",
+    "fr": "Arrêt où vous montez dans la deuxième ligne. Il prend sa couleur.",
+    "pt-BR": "Parada onde você embarca na segunda linha. Ela tem a cor dessa linha.",
+    "de": "Haltestelle, an der Sie in die zweite Linie einsteigen. Sie hat deren Farbe.",
+    "zh-Hans": "您换乘第二条线路的站点，颜色与该线路相同。"
+  },
+  "Aviso con el mapa alejado": {
+    "en": "Report when zoomed out",
+    "fr": "Signalement en vue éloignée",
+    "pt-BR": "Aviso com o mapa afastado",
+    "de": "Meldung bei verkleinerter Karte",
+    "zh-Hans": "地图缩小时的报告"
+  },
+  "Acerca el mapa para ver su icono.": {
+    "en": "Zoom in to see its icon.",
+    "fr": "Zoomez pour voir son icône.",
+    "pt-BR": "Aproxime o mapa para ver o ícone.",
+    "de": "Zoomen Sie hinein, um das Symbol zu sehen.",
+    "zh-Hans": "放大地图即可看到图标。"
+  },
+  "Avisos de la comunidad": {
+    "en": "Community reports",
+    "fr": "Signalements de la communauté",
+    "pt-BR": "Avisos da comunidade",
+    "de": "Meldungen der Community",
+    "zh-Hans": "社区报告"
+  },
+  "Tócalos para ver qué líneas cambian.": {
+    "en": "Tap them to see which lines change.",
+    "fr": "Touchez-les pour voir quelles lignes changent.",
+    "pt-BR": "Toque neles para ver quais linhas mudam.",
+    "de": "Tippen Sie darauf, um zu sehen, welche Linien sich ändern.",
+    "zh-Hans": "轻点即可查看哪些线路有变动。"
+  },
+  "Negocios y lugares": {
+    "en": "Businesses and places",
+    "fr": "Commerces et lieux",
+    "pt-BR": "Negócios e lugares",
+    "de": "Geschäfte und Orte",
+    "zh-Hans": "商家和地点"
+  },
+  "Negocio con cupón": {
+    "en": "Business with a coupon",
+    "fr": "Commerce avec coupon",
+    "pt-BR": "Negócio com cupom",
+    "de": "Geschäft mit Gutschein",
+    "zh-Hans": "有优惠券的商家"
+  },
+  "Lleva un ticket y se balancea mientras el cupón de demostración está vigente.": {
+    "en": "It has a ticket and sways while the demo coupon is valid.",
+    "fr": "Il porte un ticket et se balance tant que le coupon de démonstration est valable.",
+    "pt-BR": "Tem um ticket e balança enquanto o cupom de demonstração está válido.",
+    "de": "Es trägt ein Ticket und schwankt, solange der Demo-Gutschein gültig ist.",
+    "zh-Hans": "带有票券图标，演示优惠券有效期间会轻轻摇摆。"
+  },
+  "Negocio sin cupón": {
+    "en": "Business without a coupon",
+    "fr": "Commerce sans coupon",
+    "pt-BR": "Negócio sem cupom",
+    "de": "Geschäft ohne Gutschein",
+    "zh-Hans": "无优惠券的商家"
+  },
+  "Ahora no tiene un cupón vigente.": {
+    "en": "It has no valid coupon right now.",
+    "fr": "Il n'a pas de coupon valable pour le moment.",
+    "pt-BR": "No momento não tem cupom válido.",
+    "de": "Derzeit ohne gültigen Gutschein.",
+    "zh-Hans": "目前没有有效的优惠券。"
+  },
+  "Lugar de Apple Maps": {
+    "en": "Apple Maps place",
+    "fr": "Lieu de Plans d'Apple",
+    "pt-BR": "Local do Apple Maps",
+    "de": "Ort aus Apple Karten",
+    "zh-Hans": "Apple 地图中的地点"
+  },
+  "Local cerca de tu ruta. Es más pequeño y no se mueve.": {
+    "en": "A place near your route. It's smaller and doesn't move.",
+    "fr": "Un lieu proche de votre trajet. Il est plus petit et ne bouge pas.",
+    "pt-BR": "Um local perto da sua rota. É menor e não se move.",
+    "de": "Ein Ort in der Nähe Ihrer Route. Er ist kleiner und bewegt sich nicht.",
+    "zh-Hans": "您路线附近的地点，图标较小且不会移动。"
+  },
+  "Botones del mapa": {
+    "en": "Map buttons",
+    "fr": "Boutons de la carte",
+    "pt-BR": "Botões do mapa",
+    "de": "Kartentasten",
+    "zh-Hans": "地图按钮"
+  },
+  "Avisa a la comunidad de alertas, tráfico o cambios en una línea.": {
+    "en": "Tell the community about alerts, traffic or changes on a line.",
+    "fr": "Signalez à la communauté des alertes, le trafic ou des changements sur une ligne.",
+    "pt-BR": "Avise a comunidade sobre alertas, trânsito ou mudanças em uma linha.",
+    "de": "Melden Sie der Community Warnungen, Verkehr oder Änderungen an einer Linie.",
+    "zh-Hans": "向社区报告警报、交通情况或线路变动。"
+  },
+  "En gris, aún no hay ubicación.": {
+    "en": "Gray means there's no location yet.",
+    "fr": "En gris : pas encore de position.",
+    "pt-BR": "Em cinza, ainda não há localização.",
+    "de": "Grau bedeutet: noch kein Standort.",
+    "zh-Hans": "显示为灰色表示尚未获取位置。"
+  },
+  "Video en lengua de señas": {
+    "en": "Sign language video",
+    "fr": "Vidéo en langue des signes",
+    "pt-BR": "Vídeo em língua de sinais",
+    "de": "Gebärdensprachvideo",
+    "zh-Hans": "手语视频"
+  },
+  "Toca el elemento para ver su seña.": {
+    "en": "Tap the item to see its sign.",
+    "fr": "Touchez l'élément pour voir son signe.",
+    "pt-BR": "Toque no item para ver o sinal.",
+    "de": "Tippen Sie auf das Element, um sein Gebärdenzeichen zu sehen.",
+    "zh-Hans": "轻点该项即可查看对应的手语。"
+  },
+  "Robo o arrebato": {
+    "en": "Theft or snatching",
+    "fr": "Vol ou vol à l'arraché",
+    "pt-BR": "Roubo ou furto",
+    "de": "Raub oder Diebstahl",
+    "zh-Hans": "抢劫或抢夺"
+  },
+  "Agresión o pelea": {
+    "en": "Assault or fight",
+    "fr": "Agression ou bagarre",
+    "pt-BR": "Agressão ou briga",
+    "de": "Angriff oder Schlägerei",
+    "zh-Hans": "袭击或斗殴"
+  },
+  "Zona oscura o insegura": {
+    "en": "Dark or unsafe area",
+    "fr": "Zone sombre ou dangereuse",
+    "pt-BR": "Área escura ou perigosa",
+    "de": "Dunkler oder unsicherer Ort",
+    "zh-Hans": "昏暗或不安全的区域"
+  },
+  "Otro peligro": {
+    "en": "Other danger",
+    "fr": "Autre danger",
+    "pt-BR": "Outro perigo",
+    "de": "Andere Gefahr",
+    "zh-Hans": "其他危险"
+  },
+  "Te quitaron algo o lo intentaron": {
+    "en": "Someone took something from you or tried to",
+    "fr": "On vous a pris quelque chose ou on a essayé",
+    "pt-BR": "Levaram algo seu ou tentaram",
+    "de": "Ihnen wurde etwas weggenommen oder es wurde versucht",
+    "zh-Hans": "有人抢走或试图抢走您的东西"
+  },
+  "Comentarios, tocamientos o te siguieron": {
+    "en": "Comments, groping or being followed",
+    "fr": "Remarques, attouchements ou filature",
+    "pt-BR": "Comentários, toques ou perseguição",
+    "de": "Bemerkungen, Berührungen oder Verfolgung",
+    "zh-Hans": "言语骚扰、触碰或跟踪"
+  },
+  "Alguien vigila o sigue a la gente": {
+    "en": "Someone is watching or following people",
+    "fr": "Quelqu'un observe ou suit les gens",
+    "pt-BR": "Alguém observa ou segue as pessoas",
+    "de": "Jemand beobachtet oder verfolgt Menschen",
+    "zh-Hans": "有人在监视或跟踪他人"
+  },
+  "Golpes, amenazas o violencia": {
+    "en": "Blows, threats or violence",
+    "fr": "Coups, menaces ou violence",
+    "pt-BR": "Golpes, ameaças ou violência",
+    "de": "Schläge, Drohungen oder Gewalt",
+    "zh-Hans": "殴打、威胁或暴力"
+  },
+  "Paradero sin luz o calle peligrosa": {
+    "en": "Unlit stop or dangerous street",
+    "fr": "Arrêt non éclairé ou rue dangereuse",
+    "pt-BR": "Parada sem luz ou rua perigosa",
+    "de": "Unbeleuchtete Haltestelle oder gefährliche Straße",
+    "zh-Hans": "车站没有照明或街道危险"
+  },
+  "Algo que pone en riesgo a otros": {
+    "en": "Something that puts others at risk",
+    "fr": "Quelque chose qui met les autres en danger",
+    "pt-BR": "Algo que coloca outras pessoas em risco",
+    "de": "Etwas, das andere gefährdet",
+    "zh-Hans": "会让他人陷入危险的情况"
+  },
+  "Ej. Dos personas en moto me arrancharon el celular y huyeron hacia la avenida…": {
+    "en": "e.g. Two people on a motorbike snatched my phone and fled towards the avenue…",
+    "fr": "par ex. Deux personnes à moto m'ont arraché mon téléphone et ont fui vers l'avenue…",
+    "pt-BR": "Ex.: Duas pessoas de moto levaram meu celular e fugiram para a avenida…",
+    "de": "z.B. Zwei Personen auf einem Motorrad haben mir das Handy entrissen und sind zur Hauptstraße geflohen…",
+    "zh-Hans": "例如：两个人骑摩托车抢走了我的手机，朝大街方向逃跑了……"
+  },
+  "Ej. Una persona me siguió desde el paradero y me hizo comentarios…": {
+    "en": "e.g. Someone followed me from the stop and made comments…",
+    "fr": "par ex. Une personne m'a suivi depuis l'arrêt et m'a fait des remarques…",
+    "pt-BR": "Ex.: Uma pessoa me seguiu desde a parada e fez comentários…",
+    "de": "z.B. Eine Person ist mir von der Haltestelle aus gefolgt und hat Bemerkungen gemacht…",
+    "zh-Hans": "例如：有人从车站一路跟着我，还对我说了些话……"
+  },
+  "Ej. Alguien lleva rato mirando los celulares de la gente en el paradero…": {
+    "en": "e.g. Someone has been watching people's phones at the stop for a while…",
+    "fr": "par ex. Quelqu'un observe depuis un moment les téléphones des gens à l'arrêt…",
+    "pt-BR": "Ex.: Alguém está há um tempo olhando os celulares das pessoas na parada…",
+    "de": "z.B. Jemand beobachtet an der Haltestelle schon länger die Handys der Leute…",
+    "zh-Hans": "例如：有人在车站盯着别人的手机看了很久……"
+  },
+  "Ej. Hubo una pelea dentro del micro y golpearon a un pasajero…": {
+    "en": "e.g. There was a fight on the bus and a passenger was hit…",
+    "fr": "par ex. Il y a eu une bagarre dans le bus et un passager a été frappé…",
+    "pt-BR": "Ex.: Houve uma briga dentro do ônibus e um passageiro foi agredido…",
+    "de": "z.B. Im Bus gab es eine Schlägerei und ein Fahrgast wurde geschlagen…",
+    "zh-Hans": "例如：公交车上有人打架，一名乘客被打了……"
+  },
+  "Ej. El paradero no tiene luz y de noche queda vacío…": {
+    "en": "e.g. The stop has no lights and is empty at night…",
+    "fr": "par ex. L'arrêt n'est pas éclairé et il est désert la nuit…",
+    "pt-BR": "Ex.: A parada não tem luz e fica vazia à noite…",
+    "de": "z.B. Die Haltestelle ist unbeleuchtet und nachts menschenleer…",
+    "zh-Hans": "例如：这个车站没有照明，晚上空无一人……"
+  },
+  "Si puedes, describe a la persona (ropa, rasgos) y hacia dónde se fue.": {
+    "en": "If you can, describe the person (clothes, features) and where they went.",
+    "fr": "Si possible, décrivez la personne (vêtements, traits) et la direction qu'elle a prise.",
+    "pt-BR": "Se puder, descreva a pessoa (roupa, características) e para onde ela foi.",
+    "de": "Beschreiben Sie wenn möglich die Person (Kleidung, Merkmale) und wohin sie gegangen ist.",
+    "zh-Hans": "如果可以，请描述此人的特征（衣着、外貌）以及去向。"
+  },
+  "Cuenta qué hace inseguro el lugar y a qué hora lo notaste.": {
+    "en": "Explain what makes the place unsafe and when you noticed it.",
+    "fr": "Expliquez ce qui rend l'endroit dangereux et à quelle heure vous l'avez remarqué.",
+    "pt-BR": "Conte o que torna o lugar perigoso e a que horas você percebeu.",
+    "de": "Erklären Sie, was den Ort unsicher macht und wann es Ihnen aufgefallen ist.",
+    "zh-Hans": "请说明该地点为何不安全，以及您是什么时候注意到的。"
+  },
+  "Cuenta qué pasa para que otros estudiantes puedan evitarlo.": {
+    "en": "Explain what's happening so other students can avoid it.",
+    "fr": "Expliquez ce qui se passe pour que d'autres étudiants puissent l'éviter.",
+    "pt-BR": "Conte o que está acontecendo para que outros estudantes possam evitar.",
+    "de": "Erklären Sie, was los ist, damit andere Studierende es meiden können.",
+    "zh-Hans": "请说明发生了什么，让其他同学可以避开。"
+  },
+  "Billetera o dinero": {
+    "en": "Wallet or cash",
+    "fr": "Portefeuille ou argent",
+    "pt-BR": "Carteira ou dinheiro",
+    "de": "Geldbörse oder Bargeld",
+    "zh-Hans": "钱包或现金"
+  },
+  "Mochila o bolso": {
+    "en": "Backpack or bag",
+    "fr": "Sac à dos ou sac",
+    "pt-BR": "Mochila ou bolsa",
+    "de": "Rucksack oder Tasche",
+    "zh-Hans": "背包或手提包"
+  },
+  "Laptop o tablet": {
+    "en": "Laptop or tablet",
+    "fr": "Ordinateur portable ou tablette",
+    "pt-BR": "Notebook ou tablet",
+    "de": "Laptop oder Tablet",
+    "zh-Hans": "笔记本电脑或平板"
+  },
+  "DNI o carné": {
+    "en": "ID or student card",
+    "fr": "Pièce d'identité ou carte étudiante",
+    "pt-BR": "DNI ou carteirinha",
+    "de": "Ausweis oder Studierendenausweis",
+    "zh-Hans": "身份证或学生证"
+  },
+  "Otra cosa": {
+    "en": "Something else",
+    "fr": "Autre chose",
+    "pt-BR": "Outra coisa",
+    "de": "Etwas anderes",
+    "zh-Hans": "其他物品"
+  },
+  "En el paradero": {
+    "en": "At the stop",
+    "fr": "À l'arrêt",
+    "pt-BR": "Na parada",
+    "de": "An der Haltestelle",
+    "zh-Hans": "在车站"
+  },
+  "Dentro del micro": {
+    "en": "On the bus",
+    "fr": "Dans le bus",
+    "pt-BR": "Dentro do ônibus",
+    "de": "Im Bus",
+    "zh-Hans": "在公交车上"
+  },
+  "En la calle": {
+    "en": "On the street",
+    "fr": "Dans la rue",
+    "pt-BR": "Na rua",
+    "de": "Auf der Straße",
+    "zh-Hans": "在街上"
+  },
+  "Ahora mismo": {
+    "en": "Right now",
+    "fr": "À l'instant",
+    "pt-BR": "Agora mesmo",
+    "de": "Gerade eben",
+    "zh-Hans": "刚刚"
+  },
+  "Hace menos de una hora": {
+    "en": "Less than an hour ago",
+    "fr": "Il y a moins d'une heure",
+    "pt-BR": "Há menos de uma hora",
+    "de": "Vor weniger als einer Stunde",
+    "zh-Hans": "不到一小时前"
+  },
+  "Hoy, más temprano": {
+    "en": "Earlier today",
+    "fr": "Plus tôt aujourd'hui",
+    "pt-BR": "Hoje, mais cedo",
+    "de": "Heute, etwas früher",
+    "zh-Hans": "今天早些时候"
+  },
+  "Otro día": {
+    "en": "Another day",
+    "fr": "Un autre jour",
+    "pt-BR": "Outro dia",
+    "de": "An einem anderen Tag",
+    "zh-Hans": "其他日子"
+  },
+  "Llamar al 106": {
+    "en": "Call 106",
+    "fr": "Appelez le 106",
+    "pt-BR": "Ligue para 106",
+    "de": "Rufen Sie 106 an",
+    "zh-Hans": "拨打106"
+  },
+  "Llamar a la Línea 100": {
+    "en": "Call Línea 100",
+    "fr": "Appelez la Línea 100",
+    "pt-BR": "Ligue para a Línea 100",
+    "de": "Rufen Sie die Línea 100 an",
+    "zh-Hans": "拨打 Línea 100"
+  },
+  "Se abrirá la aplicación de teléfono para pedir una ambulancia al SAMU.": {
+    "en": "The Phone app will open to request an ambulance from SAMU.",
+    "fr": "L'application Téléphone s'ouvrira pour demander une ambulance au SAMU.",
+    "pt-BR": "O aplicativo Telefone será aberto para pedir uma ambulância ao SAMU.",
+    "de": "Die Telefon-App wird geöffnet, um beim SAMU einen Krankenwagen anzufordern.",
+    "zh-Hans": "电话应用程序将打开，向 SAMU 呼叫救护车。"
+  },
+  "Se abrirá la aplicación de teléfono para llamar a la Línea 100.": {
+    "en": "The Phone app will open to call Línea 100.",
+    "fr": "L'application Téléphone s'ouvrira pour appeler la Línea 100.",
+    "pt-BR": "O aplicativo Telefone será aberto para ligar para a Línea 100.",
+    "de": "Die Telefon-App wird geöffnet, um die Línea 100 anzurufen.",
+    "zh-Hans": "电话应用程序将打开以拨打 Línea 100。"
+  },
+  "Ponte a salvo": {
+    "en": "Get to safety",
+    "fr": "Mettez-vous en sécurité",
+    "pt-BR": "Fique em segurança",
+    "de": "Bringen Sie sich in Sicherheit",
+    "zh-Hans": "先确保自身安全"
+  },
+  "Busca un lugar con gente y luz. Si sigues en peligro, llama a la Policía al 105.": {
+    "en": "Find a busy, well-lit place. If you're still in danger, call the police at 105.",
+    "fr": "Rejoignez un endroit éclairé et fréquenté. Si vous êtes toujours en danger, appelez la police au 105.",
+    "pt-BR": "Procure um lugar iluminado e com gente. Se ainda estiver em perigo, ligue para a polícia no 105.",
+    "de": "Gehen Sie an einen belebten, beleuchteten Ort. Wenn Sie weiter in Gefahr sind, rufen Sie die Polizei unter 105 an.",
+    "zh-Hans": "前往人多且明亮的地方。如果仍有危险，请拨打 105 报警。"
+  },
+  "Si alguien está herido": {
+    "en": "If someone is hurt",
+    "fr": "Si quelqu'un est blessé",
+    "pt-BR": "Se alguém estiver ferido",
+    "de": "Wenn jemand verletzt ist",
+    "zh-Hans": "如果有人受伤"
+  },
+  "Llama al SAMU al 106 para pedir una ambulancia.": {
+    "en": "Call SAMU at 106 for an ambulance.",
+    "fr": "Appelez le SAMU au 106 pour demander une ambulance.",
+    "pt-BR": "Ligue para o SAMU no 106 para pedir uma ambulância.",
+    "de": "Rufen Sie den SAMU unter 106 an, um einen Krankenwagen anzufordern.",
+    "zh-Hans": "请拨打 106 联系 SAMU 呼叫救护车。"
+  },
+  "Pide orientación": {
+    "en": "Get support",
+    "fr": "Demandez de l'aide",
+    "pt-BR": "Peça orientação",
+    "de": "Holen Sie sich Unterstützung",
+    "zh-Hans": "寻求帮助"
+  },
+  "La Línea 100 atiende gratis casos de violencia y acoso sexual, las 24 horas.": {
+    "en": "Línea 100 offers free 24-hour support for violence and sexual harassment.",
+    "fr": "La Línea 100 traite gratuitement les cas de violence et de harcèlement sexuel, 24 h/24.",
+    "pt-BR": "A Línea 100 atende gratuitamente casos de violência e assédio sexual, 24 horas por dia.",
+    "de": "Die Línea 100 hilft kostenlos und rund um die Uhr bei Gewalt und sexueller Belästigung.",
+    "zh-Hans": "Línea 100 全天 24 小时免费处理暴力和性骚扰事件。"
+  },
+  "Bloquea tu celular": {
+    "en": "Block your phone",
+    "fr": "Bloquez votre téléphone",
+    "pt-BR": "Bloqueie seu celular",
+    "de": "Sperren Sie Ihr Handy",
+    "zh-Hans": "锁定您的手机"
+  },
+  "Pide a tu operador bloquear la línea y el equipo (IMEI). Si es un iPhone, márcalo como perdido en icloud.com/find.": {
+    "en": "Ask your carrier to block the line and the device (IMEI). If it's an iPhone, mark it as lost at icloud.com/find.",
+    "fr": "Demandez à votre opérateur de bloquer la ligne et l'appareil (IMEI). Si c'est un iPhone, signalez-le comme perdu sur icloud.com/find.",
+    "pt-BR": "Peça à sua operadora para bloquear a linha e o aparelho (IMEI). Se for um iPhone, marque-o como perdido em icloud.com/find.",
+    "de": "Bitten Sie Ihren Mobilfunkanbieter, die Leitung und das Gerät (IMEI) zu sperren. Ein iPhone markieren Sie auf icloud.com/find als verloren.",
+    "zh-Hans": "请运营商停用您的号码并锁定设备（IMEI）。如果是 iPhone，请在 icloud.com/find 将其标记为丢失。"
+  },
+  "Bloquea tus tarjetas": {
+    "en": "Block your cards",
+    "fr": "Faites opposition sur vos cartes",
+    "pt-BR": "Bloqueie seus cartões",
+    "de": "Sperren Sie Ihre Karten",
+    "zh-Hans": "冻结您的银行卡"
+  },
+  "Hazlo desde la app o la central telefónica de tu banco.": {
+    "en": "Do it from your bank's app or phone line.",
+    "fr": "Depuis l'application ou le service téléphonique de votre banque.",
+    "pt-BR": "Faça isso pelo aplicativo ou pela central de atendimento do seu banco.",
+    "de": "Über die App oder die Telefonhotline Ihrer Bank.",
+    "zh-Hans": "可通过银行 App 或客服电话办理。"
+  },
+  "Avisa a tu contacto": {
+    "en": "Tell your contact",
+    "fr": "Prévenez votre contact",
+    "pt-BR": "Avise seu contato",
+    "de": "Informieren Sie Ihren Kontakt",
+    "zh-Hans": "告知您的联系人"
+  },
+  "Avisa a {0}": {
+    "en": "Tell {0}",
+    "fr": "Prévenez {0}",
+    "pt-BR": "Avise {0}",
+    "de": "Informieren Sie {0}",
+    "zh-Hans": "告知{0}"
+  },
+  "Cuéntale dónde estás y cómo te encuentras.": {
+    "en": "Tell them where you are and how you're doing.",
+    "fr": "Dites-lui où vous êtes et comment vous allez.",
+    "pt-BR": "Conte onde você está e como se sente.",
+    "de": "Sagen Sie, wo Sie sind und wie es Ihnen geht.",
+    "zh-Hans": "告诉对方您在哪里、情况如何。"
+  },
+  "Haz la denuncia": {
+    "en": "File a police report",
+    "fr": "Portez plainte",
+    "pt-BR": "Registre um boletim de ocorrência",
+    "de": "Erstatten Sie Anzeige",
+    "zh-Hans": "报案"
+  },
+  "Acércate a la comisaría más cercana. La denuncia te servirá para seguros y trámites.": {
+    "en": "Go to the nearest police station. You'll need the report for insurance and paperwork.",
+    "fr": "Rendez-vous au commissariat le plus proche. La plainte vous servira pour l'assurance et les démarches.",
+    "pt-BR": "Vá até a delegacia mais próxima. O boletim servirá para seguros e trâmites.",
+    "de": "Gehen Sie zur nächsten Polizeiwache. Die Anzeige brauchen Sie für Versicherungen und Behördengänge.",
+    "zh-Hans": "前往最近的警察局。报案记录可用于保险理赔和补办手续。"
+  },
+  "Acércate a la comisaría más cercana; puedes ir con alguien de confianza.": {
+    "en": "Go to the nearest police station; you can bring someone you trust.",
+    "fr": "Rendez-vous au commissariat le plus proche ; vous pouvez y aller avec une personne de confiance.",
+    "pt-BR": "Vá até a delegacia mais próxima; você pode ir com alguém de confiança.",
+    "de": "Gehen Sie zur nächsten Polizeiwache; Sie können eine Vertrauensperson mitnehmen.",
+    "zh-Hans": "前往最近的警察局，可以请您信任的人陪同。"
+  },
+  "Recupera tus documentos": {
+    "en": "Replace your documents",
+    "fr": "Remplacez vos papiers",
+    "pt-BR": "Recupere seus documentos",
+    "de": "Ersetzen Sie Ihre Dokumente",
+    "zh-Hans": "补办证件"
+  },
+  "Pide un duplicado del DNI en RENIEC. Si era tu carné de la UTP, avisa en tu campus.": {
+    "en": "Request a duplicate ID from RENIEC. If it was your UTP card, let your campus know.",
+    "fr": "Demandez un duplicata de votre DNI au RENIEC. S'il s'agissait de votre carte UTP, prévenez votre campus.",
+    "pt-BR": "Peça a segunda via do DNI no RENIEC. Se era sua carteirinha da UTP, avise no seu campus.",
+    "de": "Beantragen Sie beim RENIEC einen Ersatz-DNI. War es Ihr UTP-Ausweis, melden Sie es auf Ihrem Campus.",
+    "zh-Hans": "请向 RENIEC 申请补办 DNI。如果丢失的是 UTP 学生证，请告知您的校区。"
+  },
+  "Busca compañía": {
+    "en": "Stay with others",
+    "fr": "Restez près d'autres personnes",
+    "pt-BR": "Fique perto de outras pessoas",
+    "de": "Bleiben Sie bei anderen",
+    "zh-Hans": "找人结伴"
+  },
+  "Espera el micro cerca de otras personas y guarda el celular mientras esperas.": {
+    "en": "Wait for the bus near other people and keep your phone out of sight.",
+    "fr": "Attendez le bus près d'autres personnes et rangez votre téléphone.",
+    "pt-BR": "Espere o ônibus perto de outras pessoas e guarde o celular enquanto espera.",
+    "de": "Warten Sie in der Nähe anderer Menschen auf den Bus und stecken Sie Ihr Handy weg.",
+    "zh-Hans": "在其他人附近等车，等车时把手机收好。"
+  },
+  "Prefiere un paradero con luz": {
+    "en": "Choose a well-lit stop",
+    "fr": "Choisissez un arrêt éclairé",
+    "pt-BR": "Prefira uma parada iluminada",
+    "de": "Wählen Sie eine beleuchtete Haltestelle",
+    "zh-Hans": "选择有照明的车站"
+  },
+  "De noche, espera en paraderos iluminados y con gente.": {
+    "en": "At night, wait at well-lit, busy stops.",
+    "fr": "La nuit, attendez à des arrêts éclairés et fréquentés.",
+    "pt-BR": "À noite, espere em paradas iluminadas e movimentadas.",
+    "de": "Warten Sie nachts an beleuchteten, belebten Haltestellen.",
+    "zh-Hans": "夜间请在有照明、人多的车站等车。"
+  },
+  "Reporte de seguridad": {
+    "en": "Safety report",
+    "fr": "Rapport de sécurité",
+    "pt-BR": "Relatório de segurança",
+    "de": "Sicherheitsbericht",
+    "zh-Hans": "安全报告"
+  },
+  "Qué pasó: {0}": {
+    "en": "What happened: {0}",
+    "fr": "Ce qui s'est passé : {0}",
+    "pt-BR": "O que aconteceu: {0}",
+    "de": "Was passiert ist: {0}",
+    "zh-Hans": "事件：{0}"
+  },
+  "Se llevaron: {0}": {
+    "en": "Taken: {0}",
+    "fr": "Objets pris : {0}",
+    "pt-BR": "Levaram: {0}",
+    "de": "Weggenommen: {0}",
+    "zh-Hans": "被抢物品：{0}"
+  },
+  "Lugar: {0}": {
+    "en": "Place: {0}",
+    "fr": "Lieu : {0}",
+    "pt-BR": "Local: {0}",
+    "de": "Ort: {0}",
+    "zh-Hans": "地点：{0}"
+  },
+  "Cuándo: {0}": {
+    "en": "When: {0}",
+    "fr": "Quand : {0}",
+    "pt-BR": "Quando: {0}",
+    "de": "Wann: {0}",
+    "zh-Hans": "时间：{0}"
+  },
+  "Ubicación: {0}": {
+    "en": "Location: {0}",
+    "fr": "Position : {0}",
+    "pt-BR": "Localização: {0}",
+    "de": "Standort: {0}",
+    "zh-Hans": "位置：{0}"
+  },
+  "Reportado: {0}": {
+    "en": "Reported: {0}",
+    "fr": "Signalé le : {0}",
+    "pt-BR": "Relatado em: {0}",
+    "de": "Gemeldet: {0}",
+    "zh-Hans": "报告时间：{0}"
+  },
+  "¿Estás en peligro ahora?": {
+    "en": "Are you in danger right now?",
+    "fr": "Êtes-vous en danger maintenant ?",
+    "pt-BR": "Você está em perigo agora?",
+    "de": "Sind Sie gerade in Gefahr?",
+    "zh-Hans": "您现在有危险吗？"
+  },
+  "Llama a la Policía al 105.": {
+    "en": "Call the police at 105.",
+    "fr": "Appelez la police au 105.",
+    "pt-BR": "Ligue para a polícia no 105.",
+    "de": "Rufen Sie die Polizei unter 105 an.",
+    "zh-Hans": "请拨打 105 报警。"
+  },
+  "¿Qué pasó?": {
+    "en": "What happened?",
+    "fr": "Que s'est-il passé ?",
+    "pt-BR": "O que aconteceu?",
+    "de": "Was ist passiert?",
+    "zh-Hans": "发生了什么？"
+  },
+  "¿Qué te quitaron?": {
+    "en": "What was taken?",
+    "fr": "Qu'est-ce qu'on vous a pris ?",
+    "pt-BR": "O que levaram?",
+    "de": "Was wurde Ihnen weggenommen?",
+    "zh-Hans": "被抢走了什么？"
+  },
+  "¿Dónde y cuándo?": {
+    "en": "Where and when?",
+    "fr": "Où et quand ?",
+    "pt-BR": "Onde e quando?",
+    "de": "Wo und wann?",
+    "zh-Hans": "地点和时间"
+  },
+  "Lugar": {
+    "en": "Place",
+    "fr": "Lieu",
+    "pt-BR": "Local",
+    "de": "Ort",
+    "zh-Hans": "地点"
+  },
+  "Cuándo": {
+    "en": "When",
+    "fr": "Quand",
+    "pt-BR": "Quando",
+    "de": "Wann",
+    "zh-Hans": "时间"
+  },
+  "Línea o placa del micro (opcional)": {
+    "en": "Bus line or plate (optional)",
+    "fr": "Ligne ou plaque du bus (facultatif)",
+    "pt-BR": "Linha ou placa do ônibus (opcional)",
+    "de": "Buslinie oder Kennzeichen (optional)",
+    "zh-Hans": "公交线路或车牌（可选）"
+  },
+  "Usar mi ubicación actual": {
+    "en": "Use my current location",
+    "fr": "Utiliser ma position actuelle",
+    "pt-BR": "Usar minha localização atual",
+    "de": "Meinen aktuellen Standort verwenden",
+    "zh-Hans": "使用我的当前位置"
+  },
+  "No pudimos obtener tu ubicación. Márcala en el mapa.": {
+    "en": "We couldn't get your location. Mark it on the map.",
+    "fr": "Impossible d'obtenir votre position. Indiquez-la sur la carte.",
+    "pt-BR": "Não foi possível obter sua localização. Marque-a no mapa.",
+    "de": "Ihr Standort konnte nicht ermittelt werden. Markieren Sie ihn auf der Karte.",
+    "zh-Hans": "无法获取您的位置，请在地图上标记。"
+  },
+  "Permite el acceso a tu ubicación en Ajustes o marca el lugar en el mapa.": {
+    "en": "Allow location access in Settings or mark the place on the map.",
+    "fr": "Autorisez l'accès à votre position dans Réglages ou indiquez le lieu sur la carte.",
+    "pt-BR": "Permita o acesso à sua localização em Ajustes ou marque o local no mapa.",
+    "de": "Erlauben Sie den Standortzugriff in den Einstellungen oder markieren Sie den Ort auf der Karte.",
+    "zh-Hans": "请在“设置”中允许访问位置，或在地图上标记地点。"
+  },
+  "Opcional": {
+    "en": "Optional",
+    "fr": "Facultatif",
+    "pt-BR": "Opcional",
+    "de": "Optional",
+    "zh-Hans": "可选"
+  },
+  "Reportar de forma anónima": {
+    "en": "Report anonymously",
+    "fr": "Signaler anonymement",
+    "pt-BR": "Relatar anonimamente",
+    "de": "Anonym melden",
+    "zh-Hans": "匿名报告"
+  },
+  "Otros estudiantes no verán tu nombre.": {
+    "en": "Other students won't see your name.",
+    "fr": "Les autres étudiants ne verront pas votre nom.",
+    "pt-BR": "Outros estudantes não verão seu nome.",
+    "de": "Andere Studierende sehen Ihren Namen nicht.",
+    "zh-Hans": "其他同学不会看到您的名字。"
+  },
+  "Tu reporte": {
+    "en": "Your report",
+    "fr": "Votre rapport",
+    "pt-BR": "Seu relatório",
+    "de": "Ihr Bericht",
+    "zh-Hans": "您的报告"
+  },
+  "Compartir reporte": {
+    "en": "Share report",
+    "fr": "Partager le rapport",
+    "pt-BR": "Compartilhar relatório",
+    "de": "Bericht teilen",
+    "zh-Hans": "分享报告"
+  },
+  "Sirve para la denuncia o para avisar a alguien de confianza.": {
+    "en": "Useful for a police report or to tell someone you trust.",
+    "fr": "Utile pour porter plainte ou prévenir une personne de confiance.",
+    "pt-BR": "Útil para o boletim de ocorrência ou para avisar alguém de confiança.",
+    "de": "Hilfreich für die Anzeige oder um eine Vertrauensperson zu informieren.",
+    "zh-Hans": "可用于报案，或告知您信任的人。"
+  },
+  "Qué hacer ahora": {
+    "en": "What to do now",
+    "fr": "Que faire maintenant",
+    "pt-BR": "O que fazer agora",
+    "de": "Was Sie jetzt tun können",
+    "zh-Hans": "接下来怎么做"
+  },
+  "Cuenta qué pasó con tus palabras…": {
+    "en": "Tell us what happened in your own words…",
+    "fr": "Racontez ce qui s'est passé avec vos mots…",
+    "pt-BR": "Conte o que aconteceu com suas palavras…",
+    "de": "Beschreiben Sie mit Ihren Worten, was passiert ist…",
+    "zh-Hans": "用您自己的话描述发生了什么……"
+  },
+  "Reporte anónimo": {
+    "en": "Anonymous report",
+    "fr": "Rapport anonyme",
+    "pt-BR": "Relatório anônimo",
+    "de": "Anonymer Bericht",
+    "zh-Hans": "匿名报告"
+  },
+  "Elige qué pasó para enviar.": {
+    "en": "Choose what happened to send.",
+    "fr": "Choisissez ce qui s'est passé pour envoyer.",
+    "pt-BR": "Escolha o que aconteceu para enviar.",
+    "de": "Wählen Sie aus, was passiert ist, um zu senden.",
+    "zh-Hans": "选择发生了什么后即可发送。"
+  },
+  "Ve caminando": {
+    "en": "Walk there",
+    "fr": "Allez-y à pied",
+    "pt-BR": "Vá a pé",
+    "de": "Gehen Sie zu Fuß",
+    "zh-Hans": "步行前往"
+  },
+  "Tu mejor opción es ir a pie: está tan cerca que no vale la pena tomar micro.": {
+    "en": "Your best option is to walk: it's so close a bus isn't worth it.",
+    "fr": "Le mieux est d'y aller à pied : c'est si proche que le bus n'en vaut pas la peine.",
+    "pt-BR": "Sua melhor opção é ir a pé: é tão perto que não vale a pena pegar ônibus.",
+    "de": "Am besten gehen Sie zu Fuß: Es ist so nah, dass sich der Bus nicht lohnt.",
+    "zh-Hans": "最好步行前往：距离很近，不值得乘车。"
+  },
+  "{0} m a pie · sin esperar micro ni pagar pasaje": {
+    "en": "{0} m on foot · no waiting, no fare",
+    "fr": "{0} m à pied · sans attendre ni payer de billet",
+    "pt-BR": "{0} m a pé · sem esperar ônibus nem pagar passagem",
+    "de": "{0} m zu Fuß · ohne Warten und ohne Fahrpreis",
+    "zh-Hans": "步行 {0} 米 · 无需等车，无需车费"
+  },
+  "Ningún micro te deja más cerca: ir a pie es tu mejor opción.": {
+    "en": "No bus gets you any closer: walking is your best option.",
+    "fr": "Aucun bus ne vous rapproche davantage : y aller à pied est la meilleure option.",
+    "pt-BR": "Nenhum ônibus deixa você mais perto: ir a pé é sua melhor opção.",
+    "de": "Kein Bus bringt Sie näher heran: Zu Fuß gehen ist die beste Option.",
+    "zh-Hans": "没有公交能让你更近：步行是最佳选择。"
+  },
+  "Puedes ir caminando": {
+    "en": "You can walk there",
+    "fr": "Vous pouvez y aller à pied",
+    "pt-BR": "Você pode ir a pé",
+    "de": "Sie können zu Fuß gehen",
+    "zh-Hans": "可步行前往"
+  },
+  "Tu ubicación actual": {
+    "en": "Your current location",
+    "fr": "Votre position actuelle",
+    "pt-BR": "Sua localização atual",
+    "de": "Dein aktueller Standort",
+    "zh-Hans": "你的当前位置"
+  },
+  "Si no marcas otro lugar, tu ubicación actual queda como punto de subida. Se guarda solo en tu teléfono.": {
+    "en": "If you don't mark another place, your current location becomes your boarding point. It's saved only on your phone.",
+    "fr": "Si vous ne marquez pas un autre lieu, votre position actuelle devient votre point de montée. Elle est enregistrée uniquement sur votre téléphone.",
+    "pt-BR": "Se você não marcar outro lugar, sua localização atual fica como ponto de embarque. Ela fica salva apenas no seu telefone.",
+    "de": "Wenn du keinen anderen Ort markierst, wird dein aktueller Standort zum Einstiegspunkt. Er wird nur auf deinem Telefon gespeichert.",
+    "zh-Hans": "如果你不标记其他地点，你的当前位置将作为上车地点，仅保存在你的手机上。"
+  },
+  "La descripción ya llegó al límite de caracteres.": {
+    "en": "The description has already reached the character limit.",
+    "fr": "La description a déjà atteint la limite de caractères.",
+    "pt-BR": "A descrição já atingiu o limite de caracteres.",
+    "de": "Die Beschreibung hat das Zeichenlimit bereits erreicht.",
+    "zh-Hans": "描述已达到字数上限。"
+  },
+  "Permite el micrófono y el reconocimiento de voz en Ajustes para dictar.": {
+    "en": "Allow the microphone and speech recognition in Settings to dictate.",
+    "fr": "Autorisez le micro et la reconnaissance vocale dans Réglages pour dicter.",
+    "pt-BR": "Permita o microfone e o reconhecimento de fala em Ajustes para ditar.",
+    "de": "Erlauben Sie Mikrofon und Spracherkennung in den Einstellungen, um zu diktieren.",
+    "zh-Hans": "请在“设置”中允许使用麦克风和语音识别，以便口述。"
+  },
+  "El dictado no está disponible ahora. Inténtalo más tarde o escribe la descripción.": {
+    "en": "Dictation isn't available right now. Try again later or type the description.",
+    "fr": "La dictée n'est pas disponible pour le moment. Réessayez plus tard ou saisissez la description.",
+    "pt-BR": "O ditado não está disponível agora. Tente mais tarde ou digite a descrição.",
+    "de": "Diktieren ist gerade nicht verfügbar. Versuchen Sie es später erneut oder tippen Sie die Beschreibung.",
+    "zh-Hans": "口述功能暂时不可用。请稍后再试，或直接输入描述。"
+  },
+  "Llegaste al límite de caracteres.": {
+    "en": "You reached the character limit.",
+    "fr": "Vous avez atteint la limite de caractères.",
+    "pt-BR": "Você atingiu o limite de caracteres.",
+    "de": "Sie haben das Zeichenlimit erreicht.",
+    "zh-Hans": "已达到字数上限。"
+  },
+  "No se entendió el audio. Vuelve a intentarlo.": {
+    "en": "The audio wasn't clear. Try again.",
+    "fr": "L'audio n'a pas été compris. Réessayez.",
+    "pt-BR": "Não foi possível entender o áudio. Tente novamente.",
+    "de": "Die Aufnahme war nicht verständlich. Versuchen Sie es erneut.",
+    "zh-Hans": "未能识别语音，请重试。"
+  },
+  "Dictar": {
+    "en": "Dictate",
+    "fr": "Dicter",
+    "pt-BR": "Ditar",
+    "de": "Diktieren",
+    "zh-Hans": "口述"
+  },
+  "Detener dictado": {
+    "en": "Stop dictation",
+    "fr": "Arrêter la dictée",
+    "pt-BR": "Parar ditado",
+    "de": "Diktat beenden",
+    "zh-Hans": "停止口述"
+  },
+  "Dictar descripción": {
+    "en": "Dictate description",
+    "fr": "Dicter la description",
+    "pt-BR": "Ditar descrição",
+    "de": "Beschreibung diktieren",
+    "zh-Hans": "口述描述"
+  },
+  "Escuchando…": {
+    "en": "Listening…",
+    "fr": "Écoute…",
+    "pt-BR": "Ouvindo…",
+    "de": "Hört zu…",
+    "zh-Hans": "正在聆听…"
+  },
+  "Habla y lo escribimos por ti. Para escribir, toca el campo.": {
+    "en": "Speak and we'll type it for you. To type, tap the field.",
+    "fr": "Parlez et nous l'écrivons pour vous. Pour saisir du texte, touchez le champ.",
+    "pt-BR": "Fale e nós escrevemos para você. Para digitar, toque no campo.",
+    "de": "Sprechen Sie, wir schreiben mit. Zum Schreiben tippen Sie auf das Feld.",
+    "zh-Hans": "说话即可自动转成文字。要打字，请轻点输入框。"
+  },
+  "Propón mejoras (frecuencias, limpieza, nuevos paraderos o precios justos) o cuéntanos otra cosa que debamos saber.": {
+    "en": "Suggest improvements (frequency, cleanliness, new stops or fair fares) or tell us anything else we should know.",
+    "fr": "Proposez des améliorations (fréquences, propreté, nouveaux arrêts ou tarifs justes) ou dites-nous autre chose que nous devrions savoir.",
+    "pt-BR": "Sugira melhorias (frequência, limpeza, novas paradas ou tarifas justas) ou conte outra coisa que devamos saber.",
+    "de": "Schlagen Sie Verbesserungen vor (Takt, Sauberkeit, neue Haltestellen oder faire Preise) oder teilen Sie uns etwas anderes mit.",
+    "zh-Hans": "提出改进建议（班次、清洁、新车站或合理票价），或告诉我们其他需要了解的事情。"
+  },
+  "Enviar sugerencia": {
+    "en": "Send suggestion",
+    "fr": "Envoyer la suggestion",
+    "pt-BR": "Enviar sugestão",
+    "de": "Vorschlag senden",
+    "zh-Hans": "发送建议"
+  },
+  "Escribe o dicta tu sugerencia para enviar.": {
+    "en": "Type or dictate your suggestion to send.",
+    "fr": "Saisissez ou dictez votre suggestion pour envoyer.",
+    "pt-BR": "Digite ou dite sua sugestão para enviar.",
+    "de": "Schreiben oder diktieren Sie Ihren Vorschlag, um zu senden.",
+    "zh-Hans": "输入或口述您的建议后即可发送。"
+  },
+  "Sugerencia o comentario": {
+    "en": "Suggestion or comment",
+    "fr": "Suggestion ou commentaire",
+    "pt-BR": "Sugestão ou comentário",
+    "de": "Vorschlag oder Kommentar",
+    "zh-Hans": "建议或意见"
+  },
+  "Gestionar ubicación en vivo": {
+    "en": "Manage live location",
+    "fr": "Gérer le partage en direct",
+    "pt-BR": "Gerenciar localização em tempo real",
+    "de": "Live-Standort verwalten",
+    "zh-Hans": "管理实时位置"
+  },
+  "Compartir mi ubicación": {
+    "en": "Share my location",
+    "fr": "Partager ma position",
+    "pt-BR": "Compartilhar minha localização",
+    "de": "Meinen Standort teilen",
+    "zh-Hans": "共享我的位置"
+  },
+  "Ubicación actual": {
+    "en": "Current location",
+    "fr": "Position actuelle",
+    "pt-BR": "Localização atual",
+    "de": "Aktueller Standort",
+    "zh-Hans": "当前位置"
+  },
+  "Lectura de las {0}": {
+    "en": "Location at {0}",
+    "fr": "Position relevée à {0}",
+    "pt-BR": "Posição obtida às {0}",
+    "de": "Standort von {0}",
+    "zh-Hans": "定位时间 {0}"
+  },
+  "Aún no hay una ubicación reciente.": {
+    "en": "A recent location is not available yet.",
+    "fr": "Aucune position récente pour le moment.",
+    "pt-BR": "Ainda não há uma localização recente.",
+    "de": "Noch kein aktueller Standort verfügbar.",
+    "zh-Hans": "暂无最近的定位。"
+  },
+  "Ubicación en vivo": {
+    "en": "Live location",
+    "fr": "Position en direct",
+    "pt-BR": "Localização em tempo real",
+    "de": "Live-Standort",
+    "zh-Hans": "实时位置"
+  },
+  "Quien tenga el enlace podrá seguirte incluso con la pantalla bloqueada. Se cierra al terminar el viaje o el tiempo elegido.": {
+    "en": "Anyone with the link can follow you even when your screen is locked. Sharing ends when the trip or the selected time ends.",
+    "fr": "Toute personne disposant du lien pourra suivre ta position, même si ton écran est verrouillé. Le partage cesse à la fin du trajet ou de la durée choisie.",
+    "pt-BR": "Quem tiver o link poderá acompanhar você mesmo com a tela bloqueada. O compartilhamento termina ao fim da viagem ou do tempo escolhido.",
+    "de": "Alle mit dem Link können deinen Standort auch bei gesperrtem Bildschirm sehen. Die Freigabe endet mit der Fahrt oder nach der gewählten Dauer.",
+    "zh-Hans": "拥有链接的人可以查看你的位置，即使屏幕已锁定。行程结束或所选时间到后，共享会自动停止。"
+  },
+  "15 minutos": {
+    "en": "15 minutes",
+    "fr": "15 minutes",
+    "pt-BR": "15 minutos",
+    "de": "15 Minuten",
+    "zh-Hans": "15 分钟"
+  },
+  "1 hora": {
+    "en": "1 hour",
+    "fr": "1 heure",
+    "pt-BR": "1 hora",
+    "de": "1 Stunde",
+    "zh-Hans": "1 小时"
+  },
+  "Compartir en vivo": {
+    "en": "Share live location",
+    "fr": "Partager en direct",
+    "pt-BR": "Compartilhar em tempo real",
+    "de": "Live-Standort teilen",
+    "zh-Hans": "共享实时位置"
+  },
+  "Enviar ubicación actual": {
+    "en": "Send current location",
+    "fr": "Envoyer ma position actuelle",
+    "pt-BR": "Enviar localização atual",
+    "de": "Aktuellen Standort senden",
+    "zh-Hans": "发送当前位置"
+  },
+  "Envía un punto de Apple Maps. El seguimiento en vivo aún no está disponible.": {
+    "en": "Send a pin in Apple Maps. Live sharing isn’t available yet.",
+    "fr": "Envoie un repère Plans. Le suivi en direct n’est pas encore disponible.",
+    "pt-BR": "Envie um ponto do Mapas da Apple. O acompanhamento em tempo real ainda não está disponível.",
+    "de": "Sende einen Punkt aus Apple Karten. Die Live-Freigabe ist noch nicht verfügbar.",
+    "zh-Hans": "发送 Apple 地图上的定位点。实时共享暂不可用。"
+  },
+  "Envía un punto fijo de Apple Maps.": {
+    "en": "Send a fixed pin in Apple Maps.",
+    "fr": "Envoie un repère fixe dans Plans.",
+    "pt-BR": "Envie um ponto fixo do Mapas da Apple.",
+    "de": "Sende einen festen Punkt aus Apple Karten.",
+    "zh-Hans": "发送 Apple 地图上的固定位置。"
+  },
+  "Compartiendo hasta las {0}": {
+    "en": "Sharing until {0}",
+    "fr": "Partage actif jusqu’à {0}",
+    "pt-BR": "Compartilhando até {0}",
+    "de": "Freigabe bis {0}",
+    "zh-Hans": "共享至 {0}"
+  },
+  "Conexión interrumpida. Reintentando…": {
+    "en": "Connection interrupted. Retrying…",
+    "fr": "Connexion interrompue. Nouvelle tentative…",
+    "pt-BR": "Conexão interrompida. Tentando novamente…",
+    "de": "Verbindung unterbrochen. Erneuter Versuch…",
+    "zh-Hans": "连接中断，正在重试…"
+  },
+  "Compartir enlace": {
+    "en": "Share link",
+    "fr": "Partager le lien",
+    "pt-BR": "Compartilhar link",
+    "de": "Link teilen",
+    "zh-Hans": "分享链接"
+  },
+  "Enlace copiado": {
+    "en": "Link copied",
+    "fr": "Lien copié",
+    "pt-BR": "Link copiado",
+    "de": "Link kopiert",
+    "zh-Hans": "链接已复制"
+  },
+  "Copiar enlace": {
+    "en": "Copy link",
+    "fr": "Copier le lien",
+    "pt-BR": "Copiar link",
+    "de": "Link kopieren",
+    "zh-Hans": "复制链接"
+  },
+  "Dejar de compartir": {
+    "en": "Stop sharing",
+    "fr": "Arrêter le partage",
+    "pt-BR": "Parar de compartilhar",
+    "de": "Freigabe beenden",
+    "zh-Hans": "停止共享"
+  },
+  "Te comparto mi ubicación en vivo": {
+    "en": "Follow my live location",
+    "fr": "Je partage ma position en direct",
+    "pt-BR": "Estou compartilhando minha localização em tempo real",
+    "de": "Ich teile meinen Live-Standort",
+    "zh-Hans": "我正在与你共享实时位置"
+  },
+  "No se pudo crear el enlace. Revisa tu conexión y vuelve a intentar.": {
+    "en": "Couldn’t create the link. Check your connection and try again.",
+    "fr": "Impossible de créer le lien. Vérifie ta connexion et réessaie.",
+    "pt-BR": "Não foi possível criar o link. Verifique a conexão e tente novamente.",
+    "de": "Der Link konnte nicht erstellt werden. Prüfe deine Verbindung und versuche es erneut.",
+    "zh-Hans": "未能创建链接。请检查连接并重试。"
+  },
+  "Este enlace ha finalizado.": {
+    "en": "This link has ended.",
+    "fr": "Ce lien a expiré.",
+    "pt-BR": "Este link expirou.",
+    "de": "Dieser Link ist abgelaufen.",
+    "zh-Hans": "此链接已失效。"
+  },
+  "Ubicación aproximada": {
+    "en": "Approximate location",
+    "fr": "Position approximative",
+    "pt-BR": "Localização aproximada",
+    "de": "Ungefährer Standort",
+    "zh-Hans": "大致位置"
+  },
+  "Preparando enlace…": {
+    "en": "Preparing link…",
+    "fr": "Préparation du lien…",
+    "pt-BR": "Preparando o link…",
+    "de": "Link wird vorbereitet…",
+    "zh-Hans": "正在准备链接…"
+  },
+  "Si el servicio estaba en reposo, puede tardar alrededor de un minuto.": {
+    "en": "If the service was asleep, this can take about a minute.",
+    "fr": "Si le service était en veille, cela peut prendre environ une minute.",
+    "pt-BR": "Se o serviço estava em repouso, isso pode levar cerca de um minuto.",
+    "de": "Wenn der Dienst im Ruhezustand war, kann es etwa eine Minute dauern.",
+    "zh-Hans": "如果服务处于休眠状态，可能需要大约一分钟。"
   }
 }
