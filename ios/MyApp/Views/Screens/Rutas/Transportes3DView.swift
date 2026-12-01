@@ -195,16 +195,6 @@ struct PanelTransporte3D: View {
             if scenePhase != .background && activo && visorListo {
                 VisorTransporte3D(tipo: tipo, variante: variante, color: UIColor(PaletasEmpresa.actual.colorMarca),
                                  intento: intento, orden: orden, identificacion: identificacion, estado: $estado)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(identificacion.map {
-                        L.f("Modelo 3D: {0}, letra {1}, {2}", "3D model: {0}, letter {1}, {2}", [$0.codigo, $0.letra, $0.empresa])
-                    } ?? L.f("Modelo 3D de {0}", "3D model of {0}", [tipo.nombre]))
-                    .accessibilityValue(descripcionModeloCargado)
-                    .accessibilityAction(named: L.t("Mover a la izquierda", "Move left")) { enviar(.moverIzquierda) }
-                    .accessibilityAction(named: L.t("Mover a la derecha", "Move right")) { enviar(.moverDerecha) }
-                    .accessibilityAction(named: L.t("Mover arriba", "Move up")) { enviar(.moverArriba) }
-                    .accessibilityAction(named: L.t("Mover abajo", "Move down")) { enviar(.moverAbajo) }
-                    .accessibilityIdentifier("transportes3d.modelo")
             }
             if !modeloListo && estado != .fallo {
                 ProgressView(L.t("Cargando modelo…", "Loading model…"))
@@ -228,6 +218,19 @@ struct PanelTransporte3D: View {
         }
         .frame(height: 340)
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        // El nodo accesible pertenece al contenedor de altura fija, no a la
+        // vista UIKit de RealityKit, cuyo marco puede quedar vacío durante
+        // algunos cambios de cámara y no permite a VoiceOver/XCTest capturarla.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(identificacion.map {
+            L.f("Modelo 3D: {0}, letra {1}, {2}", "3D model: {0}, letter {1}, {2}", [$0.codigo, $0.letra, $0.empresa])
+        } ?? L.f("Modelo 3D de {0}", "3D model of {0}", [tipo.nombre]))
+        .accessibilityValue(descripcionModeloCargado)
+        .accessibilityAction(named: L.t("Mover a la izquierda", "Move left")) { enviar(.moverIzquierda) }
+        .accessibilityAction(named: L.t("Mover a la derecha", "Move right")) { enviar(.moverDerecha) }
+        .accessibilityAction(named: L.t("Mover arriba", "Move up")) { enviar(.moverArriba) }
+        .accessibilityAction(named: L.t("Mover abajo", "Move down")) { enviar(.moverAbajo) }
+        .accessibilityIdentifier("transportes3d.modelo")
         .modifier(VisibilidadEnScroll(activa: esperarVisibilidad, visible: $visibleEnScroll,
                                       seguimiento: seguimiento))
         .task(id: puedeMontarVisor) {
