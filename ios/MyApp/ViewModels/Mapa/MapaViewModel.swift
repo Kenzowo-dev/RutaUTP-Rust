@@ -372,6 +372,12 @@ final class MapaViewModel: NSObject, MKLocalSearchCompleterDelegate {
                 detenerSimulacionBuses()
             } else {
                 pausarSimulacionBuses()
+                // No conservar una consulta GTFS iniciada por una pantalla
+                // que ya desapareció. Al volver, `iniciarSimulacionBuses()`
+                // debe poder consultar de nuevo aunque use la misma ancla.
+                if cargandoLineas {
+                    invalidarConsultaLineas()
+                }
             }
         }
         invalidarSeleccionAnterior()

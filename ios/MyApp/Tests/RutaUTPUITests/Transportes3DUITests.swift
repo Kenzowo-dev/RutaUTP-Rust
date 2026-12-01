@@ -14,7 +14,7 @@ final class Transportes3DUITests: XCTestCase {
             elegirTipo(tipo, en: app)
             elegirVariante(variante, en: app)
             esperarModelo(tipo, variante, en: app)
-            captura(modelo(app), nombre: tipo + "-" + variante)
+            captura(app, nombre: tipo + "-" + variante)
         }
     }
 
@@ -40,7 +40,7 @@ final class Transportes3DUITests: XCTestCase {
         XCUIDevice.shared.press(.home)
         app.activate()
         esperarModelo("Micro", "Detallado", en: app)
-        captura(modelo(app), nombre: "Ultima-opcion-tras-reabrir")
+        captura(app, nombre: "Ultima-opcion-tras-reabrir")
     }
 
     @MainActor
@@ -113,16 +113,16 @@ final class Transportes3DUITests: XCTestCase {
 
     @MainActor
     private func comprobarCambioVisual(_ accion: String, en app: XCUIApplication) {
-        let anterior = pixeles(modelo(app).screenshot().image)
+        let anterior = pixeles(app.screenshot().image)
         app.buttons["transportes3d.control." + accion].tap()
         let cambio = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            let actual = self.pixeles(self.modelo(app).screenshot().image)
+            let actual = self.pixeles(app.screenshot().image)
             let diferencia = zip(anterior, actual).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
             return Double(diferencia) / Double(max(actual.count, 1)) > 1.0
         }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [cambio], timeout: 5), .completed,
                        "\(accion) debe cambiar la imagen del vehiculo")
-        captura(modelo(app), nombre: "Control-" + accion)
+        captura(app, nombre: "Control-" + accion)
     }
 
     @MainActor
@@ -139,8 +139,8 @@ final class Transportes3DUITests: XCTestCase {
     }
 
     @MainActor
-    private func captura(_ elemento: XCUIElement, nombre: String) {
-        let adjunto = XCTAttachment(screenshot: elemento.screenshot())
+    private func captura(_ app: XCUIApplication, nombre: String) {
+        let adjunto = XCTAttachment(screenshot: app.screenshot())
         adjunto.name = nombre
         adjunto.lifetime = .keepAlways
         add(adjunto)

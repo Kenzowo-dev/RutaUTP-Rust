@@ -313,6 +313,9 @@ struct MainTabsView: View {
         ZStack {
             VStack(spacing: 0) {
                 contenidoPestanas
+                    // La pestaña debe volver a ocupar toda la altura cuando
+                    // el mapa retira la navegación inferior al mostrar una ruta.
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .environment(\.mainNavigationHostedExternally, true)
                     // La barra ocupa su propia fila; el contenido ya no necesita
                     // reservar su altura ni puede quedar encima de sus botones.
