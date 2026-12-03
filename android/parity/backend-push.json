@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "backend": "../backend",
+  "contracts": [
+    "tests/push-contract.json",
+    "tests/linea-contract.json"
+  ],
+  "requiredFiles": [
+    "rutautp_backend/fcm_provider.py",
+    "rutautp_backend/push_config.py",
+    "rutautp_backend/push_service.py",
+    "requirements-fcm.txt"
+  ],
+  "minimumBackendTests": 184,
+  "requiredTestModules": [
+    "tests.test_push_register_numbers",
+    "tests.test_push_retry_registration",
+    "tests.test_route_changes",
+    "tests.test_fcm_integration",
+    "tests.test_contract",
+    "tests.test_contract_kotlin",
+    "tests.test_topics"
+  ]
+}
