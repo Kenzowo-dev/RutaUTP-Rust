@@ -232,6 +232,9 @@ para los supervisores.
 
 Ambos extremos están copiados de los tipos Swift que ya existen, y hay pruebas
 que lo verifican leyendo el código del proyecto de Xcode (ver `tests/test_contract.py`).
+La app Android usa el mismo contrato; `tests/test_contract_kotlin.py` lo verifica
+leyendo el código Kotlin de `android/` (posiciones v1/v2/v3, observaciones,
+tópicos y paquete autorizado para FCM).
 
 **Entrada** — `rutautp/observaciones/{principal}/{sessionId}/posicion`, QoS 1,
 sin retención. En producción, `mqtt/config/acl.example` obliga a que
@@ -369,6 +372,12 @@ Ninguna otra prueba lo cubría: `tests/test_contract.py` compara los dos structs
 de payload y `tests/test_topics.py` los filtros de tópicos, pero nadie ejecutaba
 los dos parsers de nombres sobre el feed real. Esta comprobación sí, y falla en
 lugar de saltarse cuando no encuentra el parser de la app o el toolchain.
+
+Para Android no hace falta Xcode: `tests/linea-contract.json` fija la `linea` y la
+variante que `parse_short_name` deriva para cada ruta; `tests/test_contract_kotlin.py`
+comprueba que el archivo corresponde al feed y la prueba Kotlin
+`LineaContratoServidorTest` exige el mismo resultado a `GTFSNombreParser`. Si
+cambia `gtfs/routes.txt`, regenerar el archivo con `parse_short_name`.
 
 `smoke_test.sh` y `reconnect_test.sh` **necesitan los ejecutables locales de
 Mosquitto** (`mosquitto`, `mosquitto_pub`, `mosquitto_sub`). Levantan su propio

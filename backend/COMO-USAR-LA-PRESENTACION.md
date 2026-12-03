@@ -266,8 +266,9 @@ backend/.venv/bin/python backend/tools/presentacion.py iniciar --profile pasajer
 
 El perfil de 50 usa quince rutas, diez grupos de tres y cinco de cuatro. Mantiene
 el mínimo de dos participantes activos, la cadencia de cinco segundos y los
-topes de 6000 por run / 10000 por día. Su duración máxima inicial es 300 segundos;
-una sesión de 240 reserva hasta 2450 llamadas de observaciones. Los dos perfiles
+topes de 20000 por run / 30000 por día. Su duración máxima es 1800 segundos desde
+el 01/12/2026 (antes 300 s y 6000/10000); una sesión de 240 reserva hasta 2450
+llamadas de observaciones y una de 1800, 18050. Los dos perfiles
 comparten el mismo ledger para conservar la cuota diaria y no pueden ejecutarse
 simultáneamente. `detener` apaga el servicio propio cualquiera que sea el perfil.
 La configuración del iPhone es la misma; no necesita nuevas credenciales.

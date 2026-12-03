@@ -1,5 +1,11 @@
 # Avisos remotos en Android
 
+> **Integración en RutaUTP-Rust (02/12/2026).** El paquete `integrations/backend-push`
+> descrito aquí ya forma parte de `../backend` (FCM en el mismo worker que APNs) y se
+> retiró de esta carpeta junto con `tools/preparar_backend_push.py`. La única diferencia
+> con lo preparado: el aviso FCM vence a los 15 minutos o con la incidencia, lo que
+> ocurra primero. Ver `../../backend/PUSH-NOTIFICACIONES.md` y `../tools/README.md`.
+
 La contraparte de APNs es **Firebase Cloud Messaging (FCM)**. El proyecto incluye
 su SDK, `RutaFirebaseMessagingService`, registro del token, recepción de cambios
 de ruta, deduplicación y navegación al aviso. No necesita una conexión MQTT en

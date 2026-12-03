@@ -66,10 +66,31 @@ distintas a cada instalación y roles distintos para lectura y contribución.
 El APK solo admite valores públicos de canal (`MQTT_HOST`, `MQTT_PORT`,
 `MQTT_TLS` y `MQTT_CA_ASSET`); usuario y contraseña de compilación ya no se usan.
 Sin cuenta contribuyente ni consentimiento no se publica ubicación. El backend
-y sus permisos de broker se administran en el repositorio compartido iOS.
+y sus permisos de broker están en `../backend` y `../mqtt`, compartidos con iOS.
 
 No hace falta Firebase para compilar ni para programar recordatorios locales.
 Para avisos remotos se necesita un proyecto Firebase, su google-services.json
-y aplicar la integración FCM preparada al backend conforme a la guía de fase 7.
+y activar FCM en el backend compartido (`FCM_ENABLED`, ver
+[`../backend/PUSH-NOTIFICACIONES.md`](../backend/PUSH-NOTIFICACIONES.md#android-mediante-fcm)).
 La configuración y la entrega real siguen pendientes. Pagos, autenticación y comunidad
 siguen teniendo los límites de demostración del proyecto original.
+
+## En el repositorio compartido
+
+Esta carpeta proviene de `Defartion/RutaUTPAndroid` (main `fd57703`), incorporada
+con su historial. iOS (`../ios`) y Android usan el mismo servidor: broker EMQX,
+backend Python de `../backend` y el GTFS de `../gtfs`.
+
+- Gradle se ejecuta desde esta carpeta, como antes. Las pruebas unitarias leen
+  `../backend/tests/push-contract.json` y `../backend/tests/linea-contract.json`,
+  los contratos que también usa el backend.
+- `app/src/main/assets/gtfs` y los clips de señas son copias de `../gtfs` y
+  `../senias/clips`; la integración continua falla si se separan. Al cambiar el
+  feed, actualizar ambos lados y regenerar `linea-contract.json` con el parser
+  del backend.
+- El backend comprueba el código Kotlin en `backend/tests/test_contract_kotlin.py`
+  (posiciones v1/v2/v3, observaciones, tópicos y paquete autorizado para FCM).
+- El workflow es `../.github/workflows/android-app.yml`.
+- El `applicationId` `com.example.rutautpnative` es el que el backend autoriza
+  por defecto para FCM (`FCM_ANDROID_PACKAGE`). Cambiarlo exige cambiar ese
+  valor y el registro en Firebase.

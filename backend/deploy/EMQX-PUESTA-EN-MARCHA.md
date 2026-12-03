@@ -102,6 +102,24 @@ la app lo solicite. Para verificar detección real, ambos teléfonos deben viaja
 en la misma unidad y mantener la app en primer plano. El simulador no demuestra
 por sí solo la detección de pasajeros. El backend exige dos cuentas distintas.
 
+## 4. Configurar cada teléfono Android
+
+La app Android usa el mismo broker, backend y tópicos. Cada teléfono necesita su
+propia cuenta, por ejemplo `device-003`, creada en EMQX con **las mismas reglas
+por usuario que `device-001`** (observaciones, vehículos, `rutautp/simulacion/estado`,
+cambios, ocupación y notificaciones), cambiando el nombre en cada tópico. No
+reutilizar la cuenta de un iPhone: una misma cuenta no suma dos confirmaciones.
+
+La cuenta no se compila en el APK. En el teléfono, abrir **Perfil → Conexión de
+transporte** e introducir servidor `ce14c140.ala.us-east-1.emqxsl.com`, puerto
+`8883`, TLS, usuario y contraseña; la app los guarda cifrados con Android
+Keystore y separa la cuenta de lectura de la contribuyente. Para la presentación,
+la cuenta de lectura puede ser `presentation-reader`, como en el iPhone. Detalles
+en `android/README.md` y `android/docs/FASE_4_MAPAS_BUSQUEDA_Y_CONEXION.md`.
+
+Un iPhone y un Android a bordo de la misma unidad cuentan como dos cuentas
+distintas y bastan para el quorum.
+
 ## Criterios de finalización
 
 1. Backend conectado a EMQX y health-check correcto.

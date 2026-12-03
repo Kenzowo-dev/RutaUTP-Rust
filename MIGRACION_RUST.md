@@ -57,9 +57,9 @@ Separar modelos de dominio de modelos de presentación, mover parser y reglas pu
 
 Documentar la generación de bindings, compilación por arquitectura, actualización fijada de UniFFI, errores FFI, concurrencia y depuración. Confirmar que el esquema iOS sigue compilando y que el usuario puede volver a la implementación Swift si un área falla.
 
-### Fase 6 — Preparación Android (sin implementar ahora)
+### Fase 6 — Preparación Android
 
-Conservar la misma interfaz de dominio neutral y generar bindings Kotlin cuando se autorice un proyecto Android. En esa etapa se decidirán ABI, Gradle, minSdk, permisos y adapters Android. Esta fase no añade app Kotlin ni Jetpack Compose en el alcance actual.
+La app Android (Kotlin/Compose, minSdk 26) está en `android/` desde la rama `feat/android-integracion`, y comparte con iOS el backend, los contratos MQTT y el GTFS. Todavía no consume `rutautp-core`: su detector de pasajeros es un port Kotlin propio. Pendiente: compilar el crate por ABI con el NDK, versionar los bindings Kotlin y sustituir el detector Kotlin por `PassengerDetectionEngine` solo después de comparar resultados con sus pruebas actuales.
 
 ## Riesgos a controlar
 

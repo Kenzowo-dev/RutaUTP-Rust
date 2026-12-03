@@ -71,23 +71,28 @@ y transformación del espacio local al normalizado. Permiten pintar solo las
 zonas originales de carrocería y situar las bandas/cartel de cada línea en
 las mismas coordenadas de iOS. Deben regenerarse junto con las seis mallas.
 
-## Integración del backend FCM
+## Backend compartido (FCM y contratos)
 
-`python tools/preparar_backend_push.py --ios RUTA_CHECKOUT_IOS` prepara una
-copia aislada en `app/build/backend-phase7`, desde los objetos Git del commit
-fijado de main. Los archivos locales del checkout iOS no se copian. No inicia
-el backend ni modifica un servidor.
+Desde la integración en RutaUTP-Rust, FCM y los contratos viven en `../backend`,
+el mismo servidor que usa iOS. Ya no se prepara una copia aislada.
 
-`python tools/verificar_backend_push.py` coteja origen, contrato y archivos de
-la integración. `--require-results` exige los 88 casos APNs/FCM/quorum sin fallos
-ni omisiones; guarda `app/build/reports/parity/backend-push-check.json`.
-Los hashes de texto normalizan LF para comprobar el mismo paquete en Windows
-y Linux. Ni el paquete ni las pruebas acreditan entrega remota.
+`python tools/verificar_backend_push.py` comprueba que el backend del repositorio
+tenga los proveedores APNs/FCM, `push-contract.json` y `linea-contract.json`, y que
+autorice por defecto el `applicationId` de esta app. Con `--require-results` lee
+`app/build/reports/parity/backend-push-tests.xml` y exige al menos los casos y
+módulos de `parity/backend-push.json` (push, quorum y contrato Swift/Kotlin), sin
+fallos ni omisiones; guarda `app/build/reports/parity/backend-push-check.json`.
+Ni las pruebas ni esta comprobación acreditan entrega remota.
 
-El backend original usa bloqueos Linux con fcntl; sus pruebas se ejecutan en
-Ubuntu, mediante WSL o el trabajo de CI preparado. Las pruebas Android se
-ejecutan en Windows. Ver reproducción y dependencias de activación en la
-[fase 7](../docs/FASE_7_NOTIFICACIONES_REMOTAS.md).
+Para generar el informe, desde `../backend` (Linux o WSL: el backend usa fcntl):
+
+```sh
+python -m pip install -r requirements-dev.txt -r requirements-fcm.txt
+python -m pytest -q tests/test_push_register_numbers.py tests/test_push_retry_registration.py \
+  tests/test_route_changes.py tests/test_fcm_integration.py tests/test_contract.py \
+  tests/test_contract_kotlin.py tests/test_topics.py \
+  --junitxml=../android/app/build/reports/parity/backend-push-tests.xml
+```
 
 ## Candidata local y mediciones
 
@@ -118,7 +123,7 @@ posiciones como flota observada. Sus comentarios originales sobre anonimato y
 vehículos reales no describen el contrato actual.
 
 Para probar la flota compartida se debe usar el backend y el simulador actuales
-[del repositorio iOS fijado para la paridad](https://github.com/JDiazD33/RutaUTP/tree/8145276bb6fc72a168cc78119def2727578ec0bb/backend),
+del repositorio (`../backend`),
 con MQTT v2/v3, sus cuentas y ACL, y el control vigente de simulación. No ejecutar
 los scripts heredados contra un servicio compartido para comprobar paridad.
 La demostración local dentro de la app continúa separada y rotulada como simulación.

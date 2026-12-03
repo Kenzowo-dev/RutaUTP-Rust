@@ -1,6 +1,6 @@
 # Ruta UTP Trujillo
 
-Aplicación nativa para iOS orientada a estudiantes de la UTP en Trujillo. Permite consultar recorridos de transporte público, buscar destinos, guardar lugares y seguir el avance de un viaje.
+Aplicaciones nativas para iOS y Android orientadas a estudiantes de la UTP en Trujillo. Permiten consultar recorridos de transporte público, buscar destinos, guardar lugares y seguir el avance de un viaje. Ambas usan el mismo servidor: el broker MQTT y el backend de `backend/`, con el mismo feed GTFS.
 
 El proyecto combina mapas y ubicación del dispositivo con un feed GTFS local. Puede mostrar una flota de demostración o posiciones estimadas por el backend MQTT a partir de observaciones de ubicación de pasajeros vinculadas a una sesión de viaje y a una cuenta MQTT autenticada. Las publicaciones comunitarias y los pagos siguen sin backend.
 
@@ -39,6 +39,17 @@ Para configurar los targets Rust en una máquina nueva:
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
 ```
+
+### App Android
+
+La app Kotlin/Jetpack Compose vive en `android/` y se abre y compila desde esa carpeta (Android Studio, JDK 21, Android SDK 36). Requisitos, configuración de mapas, cuentas MQTT por teléfono y Firebase están en [`android/README.md`](android/README.md). Su integración continua es `.github/workflows/android-app.yml`.
+
+Lo que comparte con iOS:
+
+- **Servidor**: los mismos tópicos y contratos MQTT (`mqtt/README.md`, `backend/README.md`). Cada teléfono Android necesita su propia cuenta MQTT, igual que cada iPhone; un iPhone y un Android cuentan como dos cuentas distintas para el quorum.
+- **Avisos remotos**: el backend envía por APNs a iOS y por FCM a Android desde el mismo worker ([`backend/PUSH-NOTIFICACIONES.md`](backend/PUSH-NOTIFICACIONES.md)).
+- **Datos**: el GTFS y los clips de señas que empaqueta Android son copias de `gtfs/` y `senias/clips/`; la CI falla si se separan.
+- **Contratos verificados**: `backend/tests/test_contract.py` (Swift) y `backend/tests/test_contract_kotlin.py` (Kotlin) comparan el código de cada app con lo que el backend produce y consume.
 
 ## Funcionalidades y estado
 
@@ -92,7 +103,7 @@ ios/MyApp/
   Tests/                         Pruebas XCTest y de interfaz
   RutaUTP.xcodeproj/             Proyecto y esquema de Xcode
 
-android/app/                     Preparado para la futura app Kotlin/Compose
+android/                         App Android (Kotlin/Compose), compilada con Gradle desde esa carpeta
 gtfs/                            Feed GTFS estático empaquetado
 senias/                          Manifiesto y clips por idioma
 ThirdPartyNotices/               Procedencia y licencias de terceros

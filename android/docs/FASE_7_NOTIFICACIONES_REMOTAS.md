@@ -1,5 +1,11 @@
 # Fase 7: integración preparada de notificaciones remotas
 
+> **Integración en RutaUTP-Rust (02/12/2026).** El paquete `integrations/backend-push`
+> descrito aquí ya forma parte de `../backend` (FCM en el mismo worker que APNs) y se
+> retiró de esta carpeta junto con `tools/preparar_backend_push.py`. La única diferencia
+> con lo preparado: el aviso FCM vence a los 15 minutos o con la incidencia, lo que
+> ocurra primero. Ver `../../backend/PUSH-NOTIFICACIONES.md` y `../tools/README.md`.
+
 Trabajo local: **14 de noviembre de 2026**. El equipo confirmó que todavía no
 dispone de Firebase ni de un servidor de pruebas y pidió dejar la integración
 preparada. No se creó infraestructura ni se enviaron avisos reales.
