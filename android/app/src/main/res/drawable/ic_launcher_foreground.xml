@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Micro del ícono de iOS (AppIcon), centrado en la zona segura del ícono
+     adaptable. También sirve de capa monocromática y de ícono pequeño de las
+     notificaciones: Android solo usa su silueta. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.75"
+        android:scaleY="0.75"
+        android:translateX="0.375"
+        android:translateY="12">
+        <path
+            android:fillColor="#A50A1B"
+            android:fillType="evenOdd"
+            android:pathData="M266,310 A100,100 0 0 1 366,210 L658,210 A100,100 0 0 1 758,310 L758,677 A40,40 0 0 1 718,717 L306,717 A40,40 0 0 1 266,677 Z M409,248 L615,248 A22.5,22.5 0 0 1 615,293 L409,293 A22.5,22.5 0 0 1 409,248 Z M337,327 L687,327 A32,32 0 0 1 719,359 L719,504 A32,32 0 0 1 687,536 L337,536 A32,32 0 0 1 305,504 L305,359 A32,32 0 0 1 337,327 Z M330,600 L360,600 A25,25 0 0 1 360,650 L330,650 A25,25 0 0 1 330,600 Z M663,600 L693,600 A25,25 0 0 1 693,650 L663,650 A25,25 0 0 1 663,600 Z M442,600 L581,600 A11,11 0 0 1 581,622 L442,622 A11,11 0 0 1 442,600 Z M442,640 L581,640 A11,11 0 0 1 581,662 L442,662 A11,11 0 0 1 442,640 Z" />
+        <path
+            android:fillColor="#A50A1B"
+            android:pathData="M297,710 L387,710 L387,762 A20,20 0 0 1 367,782 L317,782 A20,20 0 0 1 297,762 Z" />
+        <path
+            android:fillColor="#A50A1B"
+            android:pathData="M636,710 L727,710 L727,762 A20,20 0 0 1 707,782 L656,782 A20,20 0 0 1 636,762 Z" />
+        <path
+            android:fillColor="#A50A1B"
+            android:pathData="M252,357 L252,453 L223,453 A15,15 0 0 1 208,438 L208,372 A15,15 0 0 1 223,357 Z" />
+        <path
+            android:fillColor="#A50A1B"
+            android:pathData="M772,357 L801,357 A15,15 0 0 1 816,372 L816,438 A15,15 0 0 1 801,453 L772,453 Z" />
+    </group>
+</vector>

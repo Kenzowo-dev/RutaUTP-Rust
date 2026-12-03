@@ -1,0 +1,1059 @@
+package com.example.rutautpnative.ui.screens.mapa
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.rutautpnative.navigation.ControlSeleccion
+import com.example.rutautpnative.data.geo.PolylineMatching
+import com.example.rutautpnative.data.gtfs.GTFSRepository
+import com.example.rutautpnative.data.gtfs.RutaGTFS
+import com.example.rutautpnative.data.gtfs.TransporteApp
+import com.example.rutautpnative.data.places.PlacesService
+import com.example.rutautpnative.data.places.BusquedaLocalDestinos
+import com.example.rutautpnative.data.ConectividadService
+import com.example.rutautpnative.data.routing.TransitPlanner
+import com.example.rutautpnative.data.routing.CaminataDirecta
+import com.example.rutautpnative.data.routing.RecorridoVigente
+import com.example.rutautpnative.data.tracking.RouteChangesService
+import com.example.rutautpnative.data.tracking.RouteChangesStore
+import com.example.rutautpnative.data.tracking.MQTTTrackingProvider
+import com.example.rutautpnative.data.tracking.VehicleETACache
+import com.example.rutautpnative.data.tracking.VehiclePosition
+import com.example.rutautpnative.data.ubicacion.LocationService
+import com.example.rutautpnative.ui.idioma.L
+import com.example.rutautpnative.ui.theme.AppPrimary
+import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
+import com.google.maps.android.compose.CameraPositionState
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.math.max
+import kotlin.math.roundToInt
+import kotlin.random.Random
+
+// Modelos
+
+//----Fuente de la flota (VehicleTrackingSource del iOS)----
+enum class FuenteFlota { SIMULADA, REAL }
+
+//----Bus animado sobre ruta real (puerto de `BusAnimado`, iOS rama 3D-BUS)----
+// La posicion es SIMULADA (el feed estatico no trae GPS) pero la geometria es
+// REAL: cada bus avanza por el shape GTFS de su linea, por DISTANCIA recorrida
+// (no por fraccion de segmento) y rebota en los extremos del recorrido.
+data class BusAnimado(
+    val id: String,                       // "simulated-<route_id>"
+    val linea: String,                    // "10", "C-01"
+    val rutaId: String,                   // route_id GTFS: enlaza con el detalle de Rutas
+    val empresa: String,
+    val tipo: String,                     // "Bus"
+    val variante: String,                 // variante original del feed, sin traducir
+    val minutosLlegada: Int?,            // ETA derivado del headway
+    val color: Color,                     // color de la linea GTFS
+    val lat: Double,
+    val lon: Double,
+    val heading: Double,                  // rumbo de brujula [0,360); -1 desconocido
+    val rutaCoordenadas: List<LatLng>,    // waypoints decimados
+    val acumulados: DoubleArray,          // distancia acumulada por waypoint (m)
+    val rumbosSegmento: DoubleArray,       // rumbo forward [0,360) de cada segmento
+    val longitudTotalM: Double,
+    val distanciaM: Double,               // avance sobre el shape (0...longitudTotalM)
+    val velocidadMS: Double,              // crucero propia del vehiculo
+    val isMovingForward: Boolean,
+    val tramoActual: Int,                 // cache del segmento [i, i+1]
+    val fuente: FuenteFlota = FuenteFlota.SIMULADA,
+    val dataOrigin: com.example.rutautpnative.data.tracking.VehicleDataOrigin = com.example.rutautpnative.data.tracking.VehicleDataOrigin.SIMULATED,
+    val simulationRunId: String? = null,
+    val controlRevision: Long? = null,
+    val scenarioOccupancy: String? = null
+) {
+    // La variante del feed no se confunde con una matricula ni se traduce.
+    val ramalTexto: String
+        get() = if (variante.isEmpty()) L.t("S/D", "N/A") else L.f("Ramal {0}", "Branch {0}", (variante).toString())
+
+    // Simulado: "N MIN". Real: "~N MIN" (aproximado) o "SIN ETA" si el
+    // estimador no puede (no se inventa).
+    val etiquetaLlegada: String
+        get() = when {
+            minutosLlegada == null -> L.t("SIN ETA", "NO ETA")
+            fuente == FuenteFlota.REAL -> "~$minutosLlegada MIN"
+            else -> "$minutosLlegada MIN"
+        }
+}
+
+data class DestinoChip(
+    val id: Int,
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val lat: Double,
+    val lon: Double
+)
+
+//----Sugerencia de autocompletado del buscador (Fase 4)----
+data class SugerenciaLugar(
+    val titulo: String,
+    val subtitulo: String,
+    val lat: Double,
+    val lon: Double
+)
+
+// Modelo de vista
+// NOTA (convención del proyecto): este ViewModel usa mutableStateOf de Compose
+// (fue de los primeros escritos). Los ViewModels nuevos usan StateFlow puro
+// (ver GuardadoViewModel/SeguridadViewModel). Migrar solo si hay refactor mayor.
+class MapaViewModel(
+    private val servicios: ServiciosMapa = ServiciosMapa(),
+    camara: ControlCamaraMapa? = null
+) : ViewModel() {
+
+    var cameraPositionState = CameraPositionState(
+        position = CameraPosition.fromLatLngZoom(TransporteApp.referenciaInicio, 14f)
+    )
+    private val controlCamara = camara ?: CamaraGoogle(cameraPositionState)
+    private val seleccion = ControlSeleccion<DestinoChip>()
+    private val revisionSugerencias = ControlSeleccion<Unit>()
+    private var busquedaJob: Job? = null
+    private var cercanasJob: Job? = null
+    private val cargaPanel = ControlSeleccion<Unit>()
+    var cargandoCatalogo by mutableStateOf(false); private set
+    var errorCatalogo by mutableStateOf(false); private set
+    private var camaraJob: Job? = null
+
+    //----Flota animada sobre shapes GTFS (Fase 2)----
+    // flotaBuses: estado vivo NO publicado (muta a 20 Hz).
+    // busesAnimados: instantanea publicada solo cuando algun bus se movio
+    // >= 1.5 m o cambio de sentido (~7 publicaciones/seg a velocidad urbana),
+    // para no redibujar el mapa 20 veces por segundo (igual que iOS).
+    var busesAnimados by mutableStateOf<List<BusAnimado>>(emptyList())
+        private set
+
+    //----Flota REAL MQTT (Fase 6)----
+    // Con broker configurado, la flota real toma el control y la simulacion
+    // propia NO arranca (mutuamente excluyentes, como el iOS). El badge
+    // "EN VIVO" del panel inferior refleja esta fuente.
+    var fuenteFlota by mutableStateOf(FuenteFlota.SIMULADA)
+        private set
+
+    //----Frescura de las posiciones reales (hayPosicionesRealesRecientes iOS)----
+    // Tener credenciales no demuestra que HAYAN llegado posiciones: el
+    // proveedor retira los vehiculos cuando sus datos caducan, asi que el
+    // header anuncia "DATOS RECIENTES" solo con flota viva.
+    var hayPosicionesRealesRecientes by mutableStateOf(false)
+        private set
+
+    private var providerReal: MQTTTrackingProvider? = null
+    private var flotaRealJob: Job? = null
+    private var catalogoPorId: Map<String, RutaGTFS> = emptyMap()
+    private val etaCache = VehicleETACache()
+    private var avisos: List<RouteChangesService.AlertaCambio> = emptyList()
+    private var firmaAvisos = emptyList<String>()
+    private var radioBusqueda = TransitPlanner.RADIO_PIE_METROS
+    var avisosDestacados by mutableStateOf<Set<String>>(emptySet()); private set
+    private var destacarJob: Job? = null
+
+    fun destacarAvisos(ids: Set<String>) {
+        avisosDestacados = ids
+        destacarJob?.cancel()
+        destacarJob = viewModelScope.launch {
+            delay(120_000)
+            avisosDestacados = emptySet()
+        }
+    }
+
+    fun actualizarAvisos(nuevos: List<RouteChangesService.AlertaCambio>) {
+        avisos = nuevos
+        val firma = nuevos.filter { it.motivo?.cambiaRecorrido == true && it.coordenadaFin != null }
+            .map { "${it.id}|${it.routeId}|${it.lat}|${it.lon}|${it.endLat}|${it.endLon}|${it.path}" }.sorted()
+        if (firma == firmaAvisos) return
+        firmaAvisos = firma
+        viewModelScope.launch {
+            val base = servicios.rutas()
+            val vigentes = RecorridoVigente.catalogo(avisos, base)
+            catalogoPorId = vigentes.associateBy { it.id }
+            etaCache.instalar(catalogoPorId)
+        }
+        recargarCercanas(destinoSeleccionado?.let { LatLng(it.lat, it.lon) } ?: coordenadaInicio)
+        destinoSeleccionado?.let { calcularRutaHacia(LatLng(it.lat, it.lon)) }
+    }
+
+    // Popup del bus tocado (marker 3D o BusCard del panel).
+    var busSeleccionado by mutableStateOf<BusAnimado?>(null)
+        private set
+
+    fun seleccionarBus(bus: BusAnimado?) { busSeleccionado = bus }
+
+    fun centrarBus(bus: BusAnimado) {
+        val actual = busesAnimados.firstOrNull { it.id == bus.id } ?: bus
+        seleccionarBus(null)
+        enfocarPunto(LatLng(actual.lat, actual.lon), 17f)
+    }
+
+    //----Panel de cercanos colapsable (Fase 5)----
+    // Vive en el ViewModel (que SOBREVIVE al cambio de pestaña, como la
+    // flota): el estado plegado/expandido se conserva al ir a Rutas o
+    // Seguridad y volver al mapa. Es el "persistido en pantalla" del iOS;
+    // no se guarda en disco (al reiniciar la app vuelve expandido).
+    var panelColapsado by mutableStateOf(false)
+        private set
+
+    fun alternarPanelColapsado() { panelColapsado = !panelColapsado }
+
+    private var flotaBuses: List<BusAnimado> = emptyList()
+    private var ultimasPublicadas: List<BusAnimado> = emptyList()
+
+    var textoBusqueda by mutableStateOf("")
+
+    //----Sugerencias del buscador (Fase 4)----
+    var sugerencias by mutableStateOf<List<SugerenciaLugar>>(emptyList())
+        private set
+
+    var mensajeBusqueda: String? by mutableStateOf(null)
+        private set
+
+    var buscandoSugerencias by mutableStateOf(false)
+        private set
+
+    private var sugerenciasJob: Job? = null
+
+    /// Consulta sugerencias con debounce. SOLO con el campo enfocado (igual
+    /// que iOS): el texto que pone un chip, una sugerencia o un lugar externo
+    /// no dispara consultas.
+    fun actualizarTextoBusqueda(texto: String, campoEnfocado: Boolean) {
+        textoBusqueda = texto
+        mensajeBusqueda = null
+        sugerenciasJob?.cancel()
+        val tokenSugerencias = revisionSugerencias.invalidar()
+        val revisionSeleccion = seleccion.revision
+        val t = texto.trim()
+        if (!campoEnfocado || t.length < 3) {
+            sugerencias = emptyList()
+            buscandoSugerencias = false
+            return
+        }
+        buscandoSugerencias = true
+        sugerenciasJob = viewModelScope.launch {
+            val local = ConectividadService.soloDatosLocales
+            if (!local) delay(400)
+            val r = if (local) PlacesService.ResultadoSugerencias.Exito(
+                BusquedaLocalDestinos.buscar(t, userRealCoordinate ?: coordenadaInicio)
+            ) else servicios.sugerir(t)
+            if (!revisionSugerencias.vigente(tokenSugerencias) || !seleccion.vigente(revisionSeleccion)) return@launch
+            when (r) {
+                is PlacesService.ResultadoSugerencias.Exito ->
+                    sugerencias = r.sugerencias.map {
+                        SugerenciaLugar(it.nombre, it.direccion, it.lat, it.lon)
+                    }
+                else -> {
+                    sugerencias = emptyList()
+                    mensajeBusqueda = when (r) {
+                        PlacesService.ResultadoSugerencias.SinConfiguracion -> L.t("Configura la búsqueda en Perfil → Conexión de transporte.", "Set up search in Profile → Transport connection.")
+                        PlacesService.ResultadoSugerencias.NoAutorizado -> L.t("No se pudo autorizar el servicio de búsqueda.", "The search service could not be authorized.")
+                        PlacesService.ResultadoSugerencias.Error -> L.t("No se pudo buscar. Revisa tu conexión e inténtalo de nuevo.", "Search failed. Check your connection and try again.")
+                        else -> null
+                    }
+                }
+            }
+            buscandoSugerencias = false
+        }
+    }
+
+    fun limpiarSugerencias() {
+        revisionSugerencias.invalidar()
+        sugerenciasJob?.cancel()
+        sugerencias = emptyList()
+        buscandoSugerencias = false
+    }
+
+    /// Tap en una sugerencia: entra por el mismo flujo que un lugar externo
+    /// (camara + flota + itinerario). Equivale a seleccionarSugerencia iOS.
+    fun seleccionarSugerencia(s: SugerenciaLugar) {
+        limpiarSugerencias()
+        seleccionarLugarExterno(titulo = s.titulo, lat = s.lat, lon = s.lon)
+    }
+
+    val destinoSeleccionado: DestinoChip? get() = seleccion.seleccion
+
+    private fun invalidarTrabajos(): Long {
+        cargaPanel.invalidar()
+        cargandoCatalogo = false
+        val token = seleccion.invalidar()
+        busquedaJob?.cancel()
+        cercanasJob?.cancel()
+        camaraJob?.cancel()
+        itinerarioJob?.cancel()
+        alternativaJob?.cancel()
+        limpiarSugerencias()
+        calculandoItinerario = false
+        seleccionandoAlternativa = false
+        itinerario = null
+        caminataDirecta = null
+        alternativas = emptyList()
+        destacadas = emptyList()
+        mensajeAlternativa = null
+        rutasCercanas = emptyList()
+        busSeleccionado = null
+        if (providerReal == null) {
+            detenerAnimacion(); flotaBuses = emptyList(); busesAnimados = emptyList()
+        }
+        return token
+    }
+
+    private var animacionJob: Job? = null
+    private var visible = false
+
+    // Destinos conocidos
+    // Los iconos se asignan en MapaScreen para evitar dependencia de Compose aquí
+    var destinos by mutableStateOf<List<DestinoChip>>(emptyList())
+
+    // Rutas reales del feed cuyo recorrido pasa cerca del punto de anclaje actual
+    // (destino seleccionado o campus UTP por defecto).
+    var rutasCercanas by mutableStateOf<List<RutaGTFS>>(emptyList())
+        private set
+
+    //----Sede de trabajo / Buses UTP (puerto del bloque homónimo del iOS)----
+    // Referencia del mapa: campus UTP (con o sin buses UTP) o sede elegida.
+    var utpComoReferencia by mutableStateOf(TransporteApp.utpComoReferencia)
+        private set
+    var sedeTrabajo by mutableStateOf(TransporteApp.sedeVisible)
+        private set
+
+    /// Punto de referencia del mapa (coordenadaInicio del iOS).
+    val coordenadaInicio: LatLng
+        get() = if (utpComoReferencia) GTFSRepository.coordenadaUTP
+        else sedeTrabajo?.let { LatLng(it.lat, it.lon) } ?: userRealCoordinate ?: LatLng(-8.1090, -79.0270)
+
+    /// Refresca el marcador, la cámara y las líneas cercanas tras un cambio
+    /// de sede o de modo de transporte (actualizarSedeTrabajo del iOS).
+    fun actualizarSedeTrabajo() {
+        val nueva = TransporteApp.sedeVisible
+        val campus = TransporteApp.utpComoReferencia
+        if (sedeTrabajo?.id == nueva?.id && utpComoReferencia == campus) return
+        invalidarTrabajos()
+        sedeTrabajo = nueva
+        utpComoReferencia = campus
+        refrescarLlegadas()
+        if (destinoSeleccionado == null) enfocarPunto(coordenadaInicio, 14f)
+        recargarCercanas(destinoSeleccionado?.let { LatLng(it.lat, it.lon) } ?: coordenadaInicio)
+        destinoSeleccionado?.let { calcularRutaHacia(LatLng(it.lat, it.lon)) }
+    }
+
+    //----Itinerario a pie + bus (Fase 3)----
+    // Puerto del bloque `itinerario` del MapaViewModel.swift de iOS: plan
+    // puerta-a-puerta caminata -> bus GTFS -> caminata.
+    var itinerario by mutableStateOf<TransitPlanner.Plan?>(null)
+        private set
+
+    var calculandoItinerario by mutableStateOf(false)
+        private set
+
+    /// Destino tan cerca que conviene ir caminando: reemplaza a la guía en micro.
+    var caminataDirecta by mutableStateOf<CaminataDirecta?>(null)
+        private set
+
+    /// Hay una guía a la vista: en micro o a pie.
+    val mostrandoGuia: Boolean get() = itinerario != null || caminataDirecta != null
+
+    // "Necesitamos tu ubicacion..." / "No encontramos una linea directa...".
+    var mensajeRuta by mutableStateOf<String?>(null)
+        private set
+
+    var alternativas by mutableStateOf<List<TransitPlanner.Plan>>(emptyList())
+        private set
+    var destacadas by mutableStateOf<List<TransitPlanner.Destacada>>(emptyList())
+        private set
+    var seleccionandoAlternativa by mutableStateOf(false)
+        private set
+    var mensajeAlternativa by mutableStateOf<String?>(null)
+        private set
+    private var alternativaJob: Job? = null
+    private var itinerarioJob: Job? = null
+
+    fun seleccionarAlternativa(plan: TransitPlanner.Plan) {
+        if (plan.optionID == itinerario?.optionID || alternativas.none { it.optionID == plan.optionID }) return
+        alternativaJob?.cancel()
+        val destino = destinoSeleccionado?.id
+        val token = seleccion.revision
+        alternativaJob = viewModelScope.launch {
+            seleccionandoAlternativa = true
+            mensajeAlternativa = null
+            try {
+                val verificada = TransitPlanner.conCaminatasReales(plan, servicios.caminar)
+                coroutineContext.ensureActive()
+                if (!seleccion.vigente(token) || destinoSeleccionado?.id != destino) return@launch
+                if (verificada.caminataBoardMetros > radioBusqueda || verificada.caminataDestinoMetros > radioBusqueda || !verificada.dentroDeLimiteTransbordo) {
+                    mensajeAlternativa = L.t("La caminata de esta ruta supera el límite. Elige otra opción.", "This route's walk exceeds the limit. Choose another option.")
+                } else {
+                    itinerario = verificada
+                    alternativas = alternativas.map { if (it.optionID == plan.optionID) verificada else it }
+                    enfocarItinerario(verificada)
+                }
+            } finally { if (isActive && seleccion.vigente(token)) seleccionandoAlternativa = false }
+        }
+    }
+
+    //----GPS real (Fase 1)----
+    // Posicion del usuario en vivo: nula hasta el primer fix. Dibuja el
+    // marcador del mapa y sera el origen de rutas/itinerarios (fases 3+).
+    var userRealCoordinate: LatLng? by mutableStateOf(null)
+        private set
+
+    private var gpsJob: Job? = null
+    private var ultimoFixElapsed = 0L
+    private var recentrarAlRecibir = false
+
+    // Enciende el GPS si hay permiso (idempotente). El conteo de consumidores
+    // del LocationService apaga el hardware cuando nadie escucha.
+    fun iniciarGPS() {
+        if (gpsJob?.isActive == true) return
+        if (!LocationService.estaAutorizado) return
+        gpsJob = viewModelScope.launch {
+            var primerFixPendiente = userRealCoordinate == null
+            LocationService.currentLocation().collect { loc ->
+                val edad = android.os.SystemClock.elapsedRealtimeNanos() - loc.elapsedRealtimeNanos
+                if (edad !in 0..20_000_000_000L) return@collect
+                ultimoFixElapsed = loc.elapsedRealtimeNanos
+                userRealCoordinate = LatLng(loc.latitude, loc.longitude)
+                if (recentrarAlRecibir) {
+                    recentrarAlRecibir = false
+                    enfocarPunto(LatLng(loc.latitude, loc.longitude), 16f)
+                }
+                // El destino pudo elegirse antes del primer fix (con el mensaje
+                // de "necesitamos tu ubicacion"): al llegar el GPS se recalcula.
+                if (primerFixPendiente) {
+                    primerFixPendiente = false
+                    destinoSeleccionado?.let { calcularRutaHacia(LatLng(it.lat, it.lon)) }
+                }
+            }
+        }
+    }
+
+    fun detenerGPS() {
+        gpsJob?.cancel()
+        gpsJob = null
+        recentrarAlRecibir = false
+    }
+
+    // Boton "Mi Ubicacion": recentra la camara sobre el usuario (o relanza el
+    // GPS si aun no hay fix). Equivale a recenterOnUser() en iOS.
+    fun recenterOnUser() {
+        val pos = userRealCoordinate
+        val fresco = android.os.SystemClock.elapsedRealtimeNanos() - ultimoFixElapsed in 0..20_000_000_000L
+        if (pos != null && fresco) {
+            enfocarPunto(pos, 16f)
+        } else {
+            recentrarAlRecibir = true
+            iniciarGPS()
+        }
+    }
+
+    // Al abrir el mapa (sin destino), muestra las líneas cercanas a la
+    // referencia vigente: campus UTP o sede de trabajo.
+    init {
+        viewModelScope.launch {
+            // La decision de fuente va ANTES de recargar lineas (mismo orden
+            // que el iOS): si la real toma el control, el resultado simulado
+            // no debe pisarla.
+            if (!servicios.utpPendiente()) iniciarFlotaRealSiConfigurada()
+            recargarCercanas(coordenadaInicio)
+        }
+    }
+
+    //----Flota real (puerto de iniciarFlotaReal/aplicarFlotaReal del iOS)----
+
+    /// Con canal MQTT configurado: carga el catalogo completo (route_id es
+    /// unico; `linea` no) para resolver empresa/color/varieta, arranca el
+    /// consumidor y cada mensaje reconstruye la flota viva. Los buses REALES
+    /// traen geometria VACIA a proposito: la posicion la fija cada mensaje
+    /// del broker, la animacion local no los toca.
+    private fun iniciarFlotaRealSiConfigurada() {
+        val provider = servicios.proveedor() ?: return
+        providerReal = provider
+        viewModelScope.launch {
+            // El catalogo se carga antes de arrancar el consumo para poder
+            // resolver desde el primer mensaje.
+            val catalogo = servicios.rutas()
+            kotlin.coroutines.coroutineContext.ensureActive()
+            catalogoPorId = RecorridoVigente.catalogo(avisos, catalogo).associateBy { it.id }
+            etaCache.instalar(catalogoPorId)
+            fuenteFlota = FuenteFlota.REAL
+            detenerAnimacion()
+            provider.start()
+            if (!visible) provider.pausar()
+            flotaRealJob = viewModelScope.launch {
+                provider.posiciones.collect { nuevas ->
+                    if (visible) aplicarFlotaReal(nuevas)
+                }
+            }
+        }
+    }
+
+    private fun aplicarFlotaReal(posiciones: List<VehiclePosition>) {
+        // El ETA se refiere al destino o al inicio vigente (campus/sede/ubicación).
+        val ancla = destinoSeleccionado?.let { LatLng(it.lat, it.lon) }
+            ?: coordenadaInicio
+
+        val visibles = if (servicios.institucional()) posiciones.filter { it.routeId in catalogoPorId } else posiciones
+        flotaBuses = visibles.map { p ->
+            val ruta = catalogoPorId[p.routeId]
+            // "No inventa": sin ruta cercana o sin datos fiables, SIN ETA.
+            val eta = etaCache.minutos(p, ancla)
+            BusAnimado(
+                id = "real-${p.id}",
+                linea = p.linea.ifEmpty { ruta?.linea ?: "" },
+                rutaId = p.routeId.ifEmpty { p.linea },
+                empresa = ruta?.empresa ?: "Transporte Trujillo",
+                tipo = "Bus",
+                variante = ruta?.variante ?: "",
+                minutosLlegada = eta,
+                color = ruta?.color ?: AppPrimary,
+                lat = p.lat,
+                lon = p.lon,
+                heading = p.heading,
+                // Geometria VACIA: la posicion la fija cada mensaje del broker
+                // (el tick de animacion ignora los buses sin shape).
+                rutaCoordenadas = emptyList(),
+                acumulados = doubleArrayOf(0.0),
+                rumbosSegmento = doubleArrayOf(0.0),
+                longitudTotalM = 0.0,
+                distanciaM = 0.0,
+                velocidadMS = p.speed.coerceAtLeast(0.0),
+                isMovingForward = true,
+                tramoActual = 0,
+                fuente = FuenteFlota.REAL,
+                dataOrigin = p.dataOrigin,
+                simulationRunId = p.simulationRunId,
+                controlRevision = p.controlRevision,
+                scenarioOccupancy = p.scenarioOccupancy
+            )
+        }
+        // Flota viva = posiciones recientes; vacio = "ESPERANDO DATOS".
+        val hayDatos = visibles.isNotEmpty()
+        if (hayDatos != hayPosicionesRealesRecientes) hayPosicionesRealesRecientes = hayDatos
+        busesAnimados = flotaBuses
+        busSeleccionado = busSeleccionado?.let { selected -> flotaBuses.firstOrNull {
+            it.id == selected.id && it.rutaId == selected.rutaId && it.dataOrigin == selected.dataOrigin &&
+                it.simulationRunId == selected.simulationRunId && it.controlRevision == selected.controlRevision
+        } }
+    }
+    private fun refrescarLlegadas() {
+        providerReal?.let { aplicarFlotaReal(it.posicionesParaPresentar()) }
+    }
+    fun pausarFlota() { providerReal?.pausar() }
+    fun reanudarFlota() { providerReal?.reanudar() }
+
+    // Seleccion
+    fun seleccionar(destino: DestinoChip) {
+        invalidarTrabajos()
+        seleccion.elegir(destino)
+        aplicarDestino(destino)
+    }
+
+    private fun aplicarDestino(destino: DestinoChip) {
+        mensajeBusqueda = null
+        textoBusqueda = destino.label
+        refrescarLlegadas()
+        enfocarPunto(LatLng(destino.lat, destino.lon), 15f)
+        recargarCercanas(LatLng(destino.lat, destino.lon))
+        calcularRutaHacia(LatLng(destino.lat, destino.lon))
+    }
+
+    private fun enfocarPunto(punto: LatLng, zoom: Float) {
+        camaraJob?.cancel()
+        val token = seleccion.revision
+        camaraJob = viewModelScope.launch {
+            if (seleccion.vigente(token)) controlCamara.centrar(punto, zoom)
+        }
+    }
+
+    //----Calculo del itinerario (puerto de calcularRutaHacia, iOS)----
+    fun calcularRutaHacia(destino: LatLng) {
+        itinerarioJob?.cancel()
+        alternativaJob?.cancel()
+        val token = seleccion.revision
+        calculandoItinerario = false
+        caminataDirecta = null
+        val origen = userRealCoordinate
+        // A un paso basta la ubicación: ir a pie no depende del feed de micros,
+        // ni siquiera mientras las rutas UTP están pendientes.
+        val aPie = origen != null && CaminataDirecta.convieneCaminar(origen, destino)
+        // Modo Buses UTP sin feed institucional: mensaje propio, sin calculo.
+        if (servicios.utpPendiente() && !aPie) {
+            itinerario = null
+            mensajeRuta = TransporteApp.mensajePendiente
+            return
+        }
+        if (origen == null) {
+            itinerario = null
+            mensajeRuta = L.t(
+                "Necesitamos tu ubicación para calcular la ruta. Activa la ubicación con el botón de la derecha.",
+                "We need your location to calculate the route. Enable it with the button on the right."
+            )
+            return
+        }
+        itinerarioJob?.cancel()
+        alternativaJob?.cancel()
+        alternativas = emptyList()
+        destacadas = emptyList()
+        itinerarioJob = viewModelScope.launch {
+            calculandoItinerario = true
+            mensajeRuta = null
+            itinerario = null
+            try {
+                // Caminata con un rodeo largo: queda de respuesta si ningún micro sirve.
+                var caminataLarga: CaminataDirecta? = null
+                if (aPie) {
+                    val ruta = servicios.caminar.calcular(origen, destino)
+                    coroutineContext.ensureActive()
+                    if (!seleccion.vigente(token)) return@launch
+                    val caminata = CaminataDirecta.crear(origen, destino, ruta)
+                    // Un río, una vía rápida o un muro largo pueden alargar mucho el
+                    // camino. Si supera la caminata aceptada hasta un paradero, se
+                    // comparan los micros como en cualquier otro destino.
+                    if (caminata.metros <= TransitPlanner.RADIO_PIE_METROS || servicios.utpPendiente()) {
+                        instalarCaminataDirecta(caminata)
+                        return@launch
+                    }
+                    caminataLarga = caminata
+                }
+                val rutas = RecorridoVigente.catalogo(avisos, servicios.rutas())
+                coroutineContext.ensureActive()
+                if (!seleccion.vigente(token)) return@launch
+                radioBusqueda = TransitPlanner.RADIO_PIE_METROS
+                var opciones = TransitPlanner.opciones(origen, destino, rutas, radioBusqueda)
+                if (opciones.alternativas.isEmpty()) {
+                    radioBusqueda = 3000.0
+                    opciones = TransitPlanner.opciones(origen, destino, rutas, radioBusqueda)
+                }
+                coroutineContext.ensureActive()
+                if (!seleccion.vigente(token)) return@launch
+                alternativas = opciones.alternativas
+                destacadas = opciones.destacadas
+                val recomendadas = opciones.destacadas.filter { TransitPlanner.Categoria.RECOMENDADA in it.categorias }.map { it.plan }
+                var plan: TransitPlanner.Plan? = null
+                var sugerencia: TransitPlanner.Plan? = null
+                val rapida = opciones.alternativas.minOfOrNull { it.viajeEstimadoSeg } ?: 0.0
+                val ordenadas = opciones.alternativas.sortedWith(compareBy<TransitPlanner.Plan>(
+                    { !TransitPlanner.ahorraCaminata(it, origen, destino) || !TransitPlanner.tiempoRazonable(it, rapida) },
+                    { it.caminataBoardMetros }, { it.viajeEstimadoSeg }))
+                for (candidato in (recomendadas + ordenadas).distinctBy { it.optionID }.take(6)) {
+                    val resuelto = TransitPlanner.conCaminatasReales(candidato, servicios.caminar)
+                    coroutineContext.ensureActive()
+                    if (sugerencia == null || resuelto.caminataTotalMetros < sugerencia.caminataTotalMetros) sugerencia = resuelto
+                    if (resuelto.caminataBoardMetros <= radioBusqueda && resuelto.caminataDestinoMetros <= radioBusqueda && resuelto.dentroDeLimiteTransbordo && TransitPlanner.ahorraCaminata(resuelto, origen, destino)) {
+                        plan = resuelto
+                        break
+                    }
+                }
+                if (!seleccion.vigente(token)) return@launch
+                // Ninguna cumple el límite con la caminata real: mejor una sugerencia
+                // con el paradero y la caminata a la vista, salvo que ir a pie hasta
+                // el destino sea más corto.
+                val largo = caminataLarga
+                if (plan == null && largo != null && (sugerencia == null || sugerencia.caminataTotalMetros >= largo.metros)) {
+                    instalarCaminataDirecta(largo.sinMicroUtil())
+                    return@launch
+                }
+                if (plan == null && sugerencia != null) {
+                    plan = sugerencia
+                    mensajeRuta = L.t("Esta opción requiere más caminata de la habitual. Revisa los otros recorridos.", "This option requires more walking than usual. Check the other routes.")
+                }
+                itinerario = plan
+                if (plan == null) {
+                    // Radio de busqueda del mapa: hasta 1600 m a pie en cada
+                    // extremo (radioBusquedaRuta del iOS).
+                    mensajeRuta = L.f(
+                        "No encontramos una ruta directa ni con un transbordo con paraderos a menos de {0} m de ambos extremos. Prueba otro destino.",
+                        "No direct or one-transfer route has stops within {0} m of both ends. Try another destination.",
+                        radioBusqueda.toInt().toString())
+                } else {
+                    enfocarItinerario(plan)
+                }
+            } finally {
+                if (isActive && seleccion.vigente(token)) calculandoItinerario = false
+            }
+        }
+    }
+
+    /// Guía a pie: reemplaza a las opciones en micro y encuadra el camino.
+    private fun instalarCaminataDirecta(caminata: CaminataDirecta) {
+        alternativas = emptyList()
+        destacadas = emptyList()
+        itinerario = null
+        mensajeRuta = null
+        caminataDirecta = caminata
+        camaraJob?.cancel()
+        val token = seleccion.revision
+        camaraJob = viewModelScope.launch {
+            if (seleccion.vigente(token)) controlCamara.encuadrar(caminata.coordenadas)
+        }
+    }
+
+    // Encuadra la camara en el plan completo (equivalente al
+    // itinerarioFocusTick de iOS, que ajusta el boundingRect del itinerario).
+    private fun enfocarItinerario(plan: TransitPlanner.Plan) {
+        camaraJob?.cancel()
+        val token = seleccion.revision
+        camaraJob = viewModelScope.launch {
+            if (seleccion.vigente(token)) controlCamara.encuadrar(TransitPlanner.puntosCombinados(plan))
+        }
+    }
+
+    // Selecciona un lugar que llega de fuera del mapa (router.destinoPendiente,
+    // p.ej. zonas de Seguridad). Se trata como si el usuario lo hubiera buscado
+    // manualmente: mismo flujo de seleccionar(DestinoChip).
+    fun seleccionarLugarExterno(titulo: String, lat: Double, lon: Double) {
+        seleccionar(
+            DestinoChip(
+                id = "ext|$titulo|$lat|$lon".hashCode(),
+                label = titulo,
+                icon = Icons.Filled.Place,
+                lat = lat,
+                lon = lon
+            )
+        )
+    }
+
+    fun buscarTexto(texto: String) {
+        val t = texto.trim()
+        if (t.isEmpty()) return
+        // 1. Coincidencia directa con un chip.
+        destinos.firstOrNull { it.label.lowercase().contains(t.lowercase()) }
+            ?.let { seleccionar(it); return }
+        // 2. Sugerencia ya cargada en el dropdown.
+        sugerencias.firstOrNull()?.let { seleccionarSugerencia(it); return }
+        // 3. Consulta directa con identidad de selección.
+        val token = invalidarTrabajos()
+        busquedaJob = viewModelScope.launch {
+            val resultado = if (ConectividadService.soloDatosLocales) {
+                BusquedaLocalDestinos.buscar(t, userRealCoordinate ?: coordenadaInicio).firstOrNull()?.let {
+                    PlacesService.Resultado.Exito(it.nombre, it.lat, it.lon)
+                } ?: PlacesService.Resultado.SinResultados
+            } else servicios.buscar(t)
+            when (val r = resultado) {
+                is PlacesService.Resultado.Exito -> {
+                    val chip = DestinoChip(("ext|" + r.nombre + "|" + r.lat + "|" + r.lon).hashCode(), r.nombre, Icons.Filled.Place, r.lat, r.lon)
+                    if (seleccion.aceptar(token, chip)) aplicarDestino(chip)
+                }
+                else -> if (seleccion.vigente(token)) {
+                    mensajeBusqueda = when (r) {
+                        PlacesService.Resultado.SinConfiguracion -> L.t("Configura la búsqueda en Perfil → Conexión de transporte.", "Set up search in Profile → Transport connection.")
+                        PlacesService.Resultado.NoAutorizado -> L.t("No se pudo autorizar el servicio de búsqueda.", "The search service could not be authorized.")
+                        PlacesService.Resultado.Error -> L.t("No se pudo buscar. Revisa tu conexión e inténtalo de nuevo.", "Search failed. Check your connection and try again.")
+                        else -> L.t("No encontramos ese lugar en el área de servicio.", "That place was not found in the service area.")
+                    }
+                }
+            }
+        }
+    }
+
+    fun limpiar() {
+        invalidarTrabajos()
+        textoBusqueda = ""
+        mensajeBusqueda = null
+        seleccion.limpiar()
+        limpiarSugerencias()
+        detenerAnimacion()
+        flotaBuses = emptyList()
+        busesAnimados = emptyList()
+        busSeleccionado = null
+        itinerarioJob?.cancel()
+        alternativaJob?.cancel()
+        alternativas = emptyList()
+        destacadas = emptyList()
+        itinerario = null
+        caminataDirecta = null
+        mensajeRuta = null
+        calculandoItinerario = false
+        refrescarLlegadas()
+        // Sin destino: volver a la referencia vigente (campus o sede).
+        recargarCercanas(coordenadaInicio)
+        enfocarPunto(coordenadaInicio, 14f)
+    }
+
+    // Carga las rutas cercanas a un punto: prueba 400 m y, si no encuentra,
+    // amplía a 800 m para evitar "sin rutas" cuando el punto quedó algo lejos
+    // del recorrido real. La flota se reconstruye sobre esas lineas.
+    private fun recargarCercanas(punto: LatLng, reintentar: Boolean = false) {
+        cercanasJob?.cancel()
+        val token = seleccion.revision
+        val carga = cargaPanel.invalidar()
+        cargandoCatalogo = !servicios.utpPendiente()
+        errorCatalogo = false
+        cercanasJob = viewModelScope.launch {
+            try {
+                if (reintentar) servicios.reintentarCatalogo()
+                actualizarRutasCercanas(punto, token, carga)
+                if (cargaPanel.vigente(carga) && seleccion.vigente(token)) errorCatalogo = !servicios.utpPendiente() && servicios.falloCatalogo()
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (_: Exception) {
+                if (cargaPanel.vigente(carga) && seleccion.vigente(token)) { errorCatalogo = true; rutasCercanas = emptyList() }
+            } finally { if (cargaPanel.vigente(carga)) cargandoCatalogo = false }
+        }
+    }
+    fun reintentarCatalogo() = recargarCercanas(destinoSeleccionado?.let { LatLng(it.lat, it.lon) } ?: coordenadaInicio, true)
+
+    private suspend fun actualizarRutasCercanas(punto: LatLng, token: Long, carga: Long) {
+        // Buses UTP sin feed: sin líneas, sin flota ("Rutas próximamente").
+        if (servicios.utpPendiente()) {
+            rutasCercanas = emptyList()
+            return
+        }
+        var rutas = servicios.cercanas(punto, 400.0)
+        if (rutas.isEmpty()) {
+            rutas = servicios.cercanas(punto, 800.0)
+        }
+        if (rutas.isEmpty()) rutas = servicios.cercanas(punto, 3000.0)
+        rutas = RecorridoVigente.catalogo(avisos, rutas)
+        if (!seleccion.vigente(token) || !cargaPanel.vigente(carga)) return
+        rutasCercanas = rutas
+        // La flota SIMULADA nace de estas lineas; si la REAL (MQTT) tiene el
+        // control, el resultado simulado no debe pisarla (regla del iOS).
+        if (providerReal == null) {
+            reconstruirFlota(rutas, punto)
+        }
+    }
+
+    // TODO(fase-mejoras-futuras): en iOS el mapa principal no dibuja el shape de una
+    // línea específica (solo la ruta de navegación al destino, vía Directions). Si en el
+    // futuro se quiere mostrar el recorrido de una línea elegida directamente aquí, retomar
+    // desde el historial de este archivo (se implementó y luego se revirtió a propósito).
+
+    //----Simulacion de la flota (puerto del MapaViewModel.swift, rama 3D-BUS)----
+
+    /// Reconstruye la flota a partir de las lineas que pasan cerca del ancla:
+    /// un bus por linea, nacido repartido por el corredor alrededor del punto.
+    private fun reconstruirFlota(rutas: List<RutaGTFS>, ancla: LatLng) {
+        detenerAnimacion()
+        busSeleccionado = null
+        flotaBuses = busesDesde(rutas, ancla)
+        ultimasPublicadas = emptyList()
+        publicarSiCambio(forzar = true)
+        if (visible && flotaBuses.isNotEmpty()) iniciarAnimacion()
+    }
+
+    private fun busesDesde(rutas: List<RutaGTFS>, ancla: LatLng): List<BusAnimado> {
+        val n = rutas.size.coerceAtLeast(1)
+        return rutas.mapIndexedNotNull { index, ruta ->
+            // 480 puntos (mejora intencional sobre los 240 del iOS): cuerdas de
+            // ~18 m que siguen las curvas reales del feed sin cortar esquinas.
+            val shape = PolylineMatching.decimate(ruta.shape, 480)
+            if (shape.size < 2) return@mapIndexedNotNull null
+            val acumulados = PolylineMatching.distanciasAcumuladas(shape)
+            val total = acumulados.last()
+            if (total <= 0.0) return@mapIndexedNotNull null
+
+            // Rumbo de cada segmento (sentido forward). -1 = segmento degenerado.
+            val rumbos = DoubleArray(shape.size - 1)
+            for (i in rumbos.indices) {
+                rumbos[i] = PolylineMatching.headingDegrees(shape[i], shape[i + 1])
+            }
+
+            // Nacimiento repartido por el corredor: waypoint mas cercano al
+            // ancla + offsets escalonados por fracciones de Fibonacci (+-1.8 km)
+            // + jitter aleatorio, envuelto modulo la longitud total. Las lineas
+            // que comparten avenida quedan escalonadas, no amontonadas.
+            var idxAncla = 0
+            var minD = Double.MAX_VALUE
+            for (i in shape.indices) {
+                val d = GTFSRepository.distanciaMetros(shape[i], ancla)
+                if (d < minD) { minD = d; idxAncla = i }
+            }
+            val fraccion = ((index + 1) * 0.6180339887) % 1.0
+            val offsetM = (fraccion - 0.5) * 3600.0
+            val jitter = Random.nextDouble(-120.0, 120.0)
+            val nacimiento = (((acumulados[idxAncla] + offsetM + jitter) % total) + total) % total
+
+            val velocidad = Random.nextDouble(7.0, 12.0)   // 25-43 km/h urbanos
+            val haciaAdelante = Random.nextBoolean()
+
+            // ETA simulado: derivado del headway del feed y el orden de la linea.
+            val paso = max(1.0, ruta.headwayMin / n.toDouble())
+            val minutos = max(1, (2 + index * paso).roundToInt())
+
+            val p = proyectarEnShape(shape, acumulados, rumbos, nacimiento, haciaAdelante, 0)
+            BusAnimado(
+                id = "simulated-${ruta.id}",
+                linea = ruta.linea,
+                rutaId = ruta.id,
+                empresa = ruta.empresa,
+                tipo = "Bus",
+                variante = ruta.variante,
+                minutosLlegada = minutos,
+                color = ruta.color,
+                lat = p.lat,
+                lon = p.lon,
+                heading = p.heading,
+                rutaCoordenadas = shape,
+                acumulados = acumulados,
+                rumbosSegmento = rumbos,
+                longitudTotalM = total,
+                distanciaM = nacimiento,
+                velocidadMS = velocidad,
+                isMovingForward = haciaAdelante,
+                tramoActual = p.tramo
+            )
+        }
+    }
+
+    /// Interpolacion dentro del segmento donde cae `distancia` (busqueda
+    /// incremental desde `tramoInicial`, no desde cero). El rumbo se
+    /// INTERPOLA del segmento actual hacia el siguiente conforme avanza:
+    /// el bus gira gradualmente al entrar en una curva en vez de mantenerse
+    /// estatico y saltar 90 de golpe en la esquina.
+    private data class PosicionInterpolada(
+        val lat: Double,
+        val lon: Double,
+        val heading: Double,
+        val tramo: Int
+    )
+
+    private fun proyectarEnShape(
+        shape: List<LatLng>,
+        acumulados: DoubleArray,
+        rumbos: DoubleArray,
+        distancia: Double,
+        haciaAdelante: Boolean,
+        tramoInicial: Int
+    ): PosicionInterpolada {
+        var i = tramoInicial.coerceIn(0, shape.size - 2)
+        while (i < shape.size - 2 && distancia > acumulados[i + 1]) i++
+        while (i > 0 && distancia < acumulados[i]) i--
+        val a = acumulados[i]
+        val b = acumulados[i + 1]
+        val f = if (b > a) ((distancia - a) / (b - a)).coerceIn(0.0, 1.0) else 0.0
+        val lat = shape[i].latitude + (shape[i + 1].latitude - shape[i].latitude) * f
+        val lon = shape[i].longitude + (shape[i + 1].longitude - shape[i].longitude) * f
+
+        val hActual = rumbos[i]
+        val hSiguiente = if (i + 1 < rumbos.size) rumbos[i + 1] else hActual
+        val rumboForward = when {
+            hActual >= 0 && hSiguiente >= 0 -> lerpAngulo(hActual, hSiguiente, f)
+            hActual >= 0 -> hActual
+            hSiguiente >= 0 -> hSiguiente
+            else -> -1.0
+        }
+        // La vuelta (rebote en el extremo) invierte el sentido de la marcha.
+        val heading = if (haciaAdelante) rumboForward else ((rumboForward + 180.0) % 360.0)
+
+        return PosicionInterpolada(lat, lon, heading, i)
+    }
+
+    /// Interpolacion de rumbos por el camino corto (maneja el salto 359->0:
+    /// girar de 350 a 10 debe ser +20, no -340).
+    private fun lerpAngulo(desde: Double, hasta: Double, t: Double): Double {
+        val delta = ((hasta - desde + 540.0) % 360.0) - 180.0
+        return (((desde + delta * t) % 360.0) + 360.0) % 360.0
+    }
+
+    /// Avanza la flota `dt` segundos y REBOTA en los extremos del recorrido
+    /// (ida y vuelta por el mismo corredor, sin saltos ni congelamiento).
+    /// Los buses REALES traen geometria vacia: el tick los ignora (la
+    /// posicion la fija cada mensaje del broker).
+    private fun actualizarPosicionBuses(dt: Double) {
+        if (flotaBuses.isEmpty()) return
+        flotaBuses = flotaBuses.map { bus ->
+            if (bus.rutaCoordenadas.size < 2) return@map bus   // bus real
+            var haciaAdelante = bus.isMovingForward
+            var distancia = bus.distanciaM + bus.velocidadMS * dt * (if (haciaAdelante) 1.0 else -1.0)
+            if (distancia >= bus.longitudTotalM) {
+                distancia = bus.longitudTotalM
+                haciaAdelante = false
+            } else if (distancia <= 0.0) {
+                distancia = 0.0
+                haciaAdelante = true
+            }
+            val p = proyectarEnShape(bus.rutaCoordenadas, bus.acumulados, bus.rumbosSegmento, distancia, haciaAdelante, bus.tramoActual)
+            bus.copy(
+                lat = p.lat,
+                lon = p.lon,
+                heading = p.heading,
+                distanciaM = distancia,
+                isMovingForward = haciaAdelante,
+                tramoActual = p.tramo
+            )
+        }
+        publicarSiCambio()
+    }
+
+    /// Publica la instantanea solo si algun bus se movio >= 1.5 m o cambio de
+    /// sentido: sin esto, el mapa recompondria 20 veces por segundo.
+    private fun publicarSiCambio(forzar: Boolean = false) {
+        if (!forzar && flotaBuses.size == ultimasPublicadas.size) {
+            val movio = flotaBuses.zip(ultimasPublicadas).any { (nueva, vieja) ->
+                nueva.isMovingForward != vieja.isMovingForward ||
+                        GTFSRepository.distanciaMetros(LatLng(nueva.lat, nueva.lon), LatLng(vieja.lat, vieja.lon)) >= 1.5
+            }
+            if (!movio) return
+        }
+        busesAnimados = flotaBuses
+        ultimasPublicadas = flotaBuses
+    }
+
+    // Bucle de animacion a 20 Hz con dt real (cap 1 s tras pausas largas).
+    private fun iniciarAnimacion() {
+        detenerAnimacion()
+        if (!visible || fuenteFlota != FuenteFlota.SIMULADA) return
+        var ultimoTick: Long? = null
+        animacionJob = viewModelScope.launch {
+            while (isActive) {
+                delay(50)
+                val ahora = servicios.reloj()
+                val dt = ultimoTick?.let { ((ahora - it) / 1000.0).coerceAtMost(1.0) } ?: 0.0
+                ultimoTick = ahora
+                actualizarPosicionBuses(dt)
+            }
+        }
+    }
+
+    fun detenerAnimacion() {
+        animacionJob?.cancel()
+        animacionJob = null
+    }
+
+    /// Reanuda la flota y el GPS al volver a la pantalla. El ViewModel
+    /// SOBREVIVE a la navegacion (la flota queda intacta), pero el bucle se
+    /// detiene en onDispose al irse a otra pestaña (bateria); al recomponer
+    /// la pantalla hay que encenderlo otra vez. Idempotente.
+    fun pausarPantalla() {
+        visible = false
+        cargaPanel.invalidar()
+        cargandoCatalogo = false
+        // Retiene la selección y el plan; el próximo fix verificará el origen actual.
+        seleccion.invalidar()
+        busquedaJob?.cancel(); cercanasJob?.cancel(); camaraJob?.cancel()
+        itinerarioJob?.cancel(); alternativaJob?.cancel(); limpiarSugerencias()
+        calculandoItinerario = false; seleccionandoAlternativa = false
+        userRealCoordinate = null
+        detenerAnimacion()
+        detenerGPS()
+        pausarFlota()
+    }
+
+    fun reanudar() {
+        visible = true
+        reanudarFlota()
+        refrescarLlegadas()
+        if (rutasCercanas.isEmpty()) recargarCercanas(destinoSeleccionado?.let { LatLng(it.lat, it.lon) } ?: coordenadaInicio)
+        if (fuenteFlota == FuenteFlota.SIMULADA && flotaBuses.isNotEmpty() && animacionJob?.isActive != true) {
+            iniciarAnimacion()
+        }
+        iniciarGPS()
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        detenerAnimacion()
+        detenerGPS()
+        // La suscripcion a la flota real se corta con la pantalla (bateria/red).
+        flotaRealJob?.cancel()
+        providerReal?.stop()
+        etaCache.instalar(emptyMap())
+    }
+}
