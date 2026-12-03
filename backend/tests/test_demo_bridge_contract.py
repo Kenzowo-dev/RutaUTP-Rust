@@ -33,10 +33,10 @@ BRIDGE_SCRIPT = Path(
     os.environ.get("E22_BRIDGE_SCRIPT", str(REPO_ROOT / "mqtt/puente-demo.sh"))
 ).resolve()
 SWIFT_PROVIDER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Providers/MQTTTrackingProvider.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Providers/MQTTTrackingProvider.swift"
 )
 SWIFT_DECODER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Models/VehicleTrackingReception.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Models/VehicleTrackingReception.swift"
 )
 KNOWN_ROUTES = ("17350695", "17419574")
 MISSING_ROUTE = object()

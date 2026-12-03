@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "notice": "Generado con parse_short_name sobre gtfs/routes.txt. Lo comprueban backend/tests/test_contract_kotlin.py y la prueba Kotlin LineaContratoServidorTest.",
+  "routes": [
+    {
+      "routeId": "17350695",
+      "shortName": "C-01 \"B\"",
+      "linea": "C-01",
+      "variante": "B"
+    },
+    {
+      "routeId": "17419574",
+      "shortName": "C-06 \"K\"",
+      "linea": "C-06",
+      "variante": "K"
+    },
+    {
+      "routeId": "17434299",
+      "shortName": "M-07 \"V\"",
+      "linea": "M-07",
+      "variante": "V"
+    },
+    {
+      "routeId": "17434307",
+      "shortName": "C-07 \"Z1\"",
+      "linea": "C-07",
+      "variante": "Z1"
+    },
+    {
+      "routeId": "17434313",
+      "shortName": "C-09 \"E\"",
+      "linea": "C-09",
+      "variante": "E"
+    },
+    {
+      "routeId": "17434314",
+      "shortName": "M-21 \"A\"",
+      "linea": "M-21",
+      "variante": "A"
+    },
+    {
+      "routeId": "17434330",
+      "shortName": "M-22 \"F\"",
+      "linea": "M-22",
+      "variante": "F"
+    },
+    {
+      "routeId": "17434332",
+      "shortName": "C-20 \"UI\"",
+      "linea": "C-20",
+      "variante": "UI"
+    },
+    {
+      "routeId": "17434339",
+      "shortName": "C-11 \"T1\"",
+      "linea": "C-11",
+      "variante": "T1"
+    },
+    {
+      "routeId": "17434457",
+      "shortName": "M-34 \"A\"",
+      "linea": "M-34",
+      "variante": "A"
+    },
+    {
+      "routeId": "17434472",
+      "shortName": "M-20 \"C\"",
+      "linea": "M-20",
+      "variante": "C"
+    },
+    {
+      "routeId": "17463346",
+      "shortName": "C-10 \"M\"",
+      "linea": "C-10",
+      "variante": "M"
+    },
+    {
+      "routeId": "17463348",
+      "shortName": "C-14 \"S\"",
+      "linea": "C-14",
+      "variante": "S"
+    },
+    {
+      "routeId": "17463362",
+      "shortName": "C-20 \"UI\"",
+      "linea": "C-20",
+      "variante": "UI"
+    },
+    {
+      "routeId": "17463369",
+      "shortName": "C-21 \"R\"",
+      "linea": "C-21",
+      "variante": "R"
+    },
+    {
+      "routeId": "17463385",
+      "shortName": "C-22 \"M\"",
+      "linea": "C-22",
+      "variante": "M"
+    },
+    {
+      "routeId": "17463445",
+      "shortName": "M-23 \"B <3\"",
+      "linea": "M-23",
+      "variante": "B <3"
+    },
+    {
+      "routeId": "17463462",
+      "shortName": "M-23 \"B\"",
+      "linea": "M-23",
+      "variante": "B"
+    },
+    {
+      "routeId": "17491518",
+      "shortName": "C-03 \"JJ\"",
+      "linea": "C-03",
+      "variante": "JJ"
+    },
+    {
+      "routeId": "17492018",
+      "shortName": "C-05 \"B1\"",
+      "linea": "C-05",
+      "variante": "B1"
+    },
+    {
+      "routeId": "17508289",
+      "shortName": "C-12 \"B\"",
+      "linea": "C-12",
+      "variante": "B"
+    },
+    {
+      "routeId": "17508499",
+      "shortName": "C-11 \"T1\"",
+      "linea": "C-11",
+      "variante": "T1"
+    },
+    {
+      "routeId": "17508501",
+      "shortName": "C-13 \"D\"",
+      "linea": "C-13",
+      "variante": "D"
+    },
+    {
+      "routeId": "17508505",
+      "shortName": "C-13 \"D\"",
+      "linea": "C-13",
+      "variante": "D"
+    },
+    {
+      "routeId": "17508507",
+      "shortName": "C-16 \"I\"",
+      "linea": "C-16",
+      "variante": "I"
+    },
+    {
+      "routeId": "17520880",
+      "shortName": "C-23 \"S1\"",
+      "linea": "C-23",
+      "variante": "S1"
+    },
+    {
+      "routeId": "17520994",
+      "shortName": "C-18 \"P\"",
+      "linea": "C-18",
+      "variante": "P"
+    },
+    {
+      "routeId": "17521004",
+      "shortName": "C-24 \"H2\"",
+      "linea": "C-24",
+      "variante": "H2"
+    },
+    {
+      "routeId": "17521008",
+      "shortName": "C-24 \"H1\"",
+      "linea": "C-24",
+      "variante": "H1"
+    },
+    {
+      "routeId": "17521009",
+      "shortName": "C-25 \"S2\"",
+      "linea": "C-25",
+      "variante": "S2"
+    },
+    {
+      "routeId": "17521112",
+      "shortName": "C-27 \"B\"",
+      "linea": "C-27",
+      "variante": "B"
+    },
+    {
+      "routeId": "17521114",
+      "shortName": "C-28 \"C\"",
+      "linea": "C-28",
+      "variante": "C"
+    },
+    {
+      "routeId": "17521119",
+      "shortName": "C-22 \"M\"",
+      "linea": "C-22",
+      "variante": "M"
+    },
+    {
+      "routeId": "17521145",
+      "shortName": "C-35 \"S3\"",
+      "linea": "C-35",
+      "variante": "S3"
+    },
+    {
+      "routeId": "17521283",
+      "shortName": "C-38 \"S4\"",
+      "linea": "C-38",
+      "variante": "S4"
+    },
+    {
+      "routeId": "17521284",
+      "shortName": "M-33 \"B<3\"",
+      "linea": "M-33",
+      "variante": "B<3"
+    },
+    {
+      "routeId": "17522621",
+      "shortName": "C-42 \"B2\"",
+      "linea": "C-42",
+      "variante": "B2"
+    },
+    {
+      "routeId": "17522670",
+      "shortName": "M-01 \"A\"",
+      "linea": "M-01",
+      "variante": "A"
+    },
+    {
+      "routeId": "17522705",
+      "shortName": "C-44 \"T2\"",
+      "linea": "C-44",
+      "variante": "T2"
+    },
+    {
+      "routeId": "17522721",
+      "shortName": "M-05 \"H\"",
+      "linea": "M-05",
+      "variante": "H"
+    },
+    {
+      "routeId": "17522730",
+      "shortName": "C-44 \"T2\"",
+      "linea": "C-44",
+      "variante": "T2"
+    },
+    {
+      "routeId": "17527168",
+      "shortName": "CT-23 AC",
+      "linea": "CT-23 AC",
+      "variante": ""
+    },
+    {
+      "routeId": "17527200",
+      "shortName": "CT-23 BC",
+      "linea": "CT-23 BC",
+      "variante": ""
+    },
+    {
+      "routeId": "17527270",
+      "shortName": "CT-24 A",
+      "linea": "CT-24 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17527397",
+      "shortName": "CT-24 B",
+      "linea": "CT-24 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17527405",
+      "shortName": "M-02 \"C\"",
+      "linea": "M-02",
+      "variante": "C"
+    },
+    {
+      "routeId": "17549691",
+      "shortName": "CT-23 A",
+      "linea": "CT-23 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17549744",
+      "shortName": "CT-23 B",
+      "linea": "CT-23 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17550302",
+      "shortName": "M-05 \"H <3\"",
+      "linea": "M-05",
+      "variante": "H <3"
+    },
+    {
+      "routeId": "17551463",
+      "shortName": "M-06 \"B\"",
+      "linea": "M-06",
+      "variante": "B"
+    },
+    {
+      "routeId": "17554401",
+      "shortName": "M-08 \"A\"",
+      "linea": "M-08",
+      "variante": "A"
+    },
+    {
+      "routeId": "17554410",
+      "shortName": "M-09 \"BC\"",
+      "linea": "M-09",
+      "variante": "BC"
+    },
+    {
+      "routeId": "17554571",
+      "shortName": "M-10 \"B1\"",
+      "linea": "M-10",
+      "variante": "B1"
+    },
+    {
+      "routeId": "17554572",
+      "shortName": "M-12 \"C\"",
+      "linea": "M-12",
+      "variante": "C"
+    },
+    {
+      "routeId": "17554576",
+      "shortName": "M-13 \"C1\"",
+      "linea": "M-13",
+      "variante": "C1"
+    },
+    {
+      "routeId": "17554620",
+      "shortName": "M-15 \"C2\"",
+      "linea": "M-15",
+      "variante": "C2"
+    },
+    {
+      "routeId": "17554634",
+      "shortName": "M-15 \"C2VR\"",
+      "linea": "M-15",
+      "variante": "C2VR"
+    },
+    {
+      "routeId": "17554640",
+      "shortName": "M-17 \"C2\"",
+      "linea": "M-17",
+      "variante": "C2"
+    },
+    {
+      "routeId": "17554644",
+      "shortName": "M-18 \"C1\"",
+      "linea": "M-18",
+      "variante": "C1"
+    },
+    {
+      "routeId": "17554645",
+      "shortName": "M-19 \"A\"",
+      "linea": "M-19",
+      "variante": "A"
+    },
+    {
+      "routeId": "17554649",
+      "shortName": "M-31 \"A\"",
+      "linea": "M-31",
+      "variante": "A"
+    },
+    {
+      "routeId": "17554667",
+      "shortName": "M-32 \"A1\"",
+      "linea": "M-32",
+      "variante": "A1"
+    },
+    {
+      "routeId": "17554683",
+      "shortName": "M-33 \"B\"",
+      "linea": "M-33",
+      "variante": "B"
+    },
+    {
+      "routeId": "17554691",
+      "shortName": "M-34 \"A<3\"",
+      "linea": "M-34",
+      "variante": "A<3"
+    },
+    {
+      "routeId": "17554694",
+      "shortName": "M-36 \"LV\"",
+      "linea": "M-36",
+      "variante": "LV"
+    },
+    {
+      "routeId": "17569670",
+      "shortName": "CT-01 A",
+      "linea": "CT-01 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17573616",
+      "shortName": "CT-02 A",
+      "linea": "CT-02 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17580756",
+      "shortName": "CT-15 A",
+      "linea": "CT-15 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17580790",
+      "shortName": "CT-19 H",
+      "linea": "CT-19 H",
+      "variante": ""
+    },
+    {
+      "routeId": "17581473",
+      "shortName": "CT-26 BU",
+      "linea": "CT-26 BU",
+      "variante": ""
+    },
+    {
+      "routeId": "17581474",
+      "shortName": "CT-28 T.S.",
+      "linea": "CT-28 T.S.",
+      "variante": ""
+    },
+    {
+      "routeId": "17581475",
+      "shortName": "CT-27 L",
+      "linea": "CT-27 L",
+      "variante": ""
+    },
+    {
+      "routeId": "17581510",
+      "shortName": "CT-29 TA",
+      "linea": "CT-29 TA",
+      "variante": ""
+    },
+    {
+      "routeId": "17581512",
+      "shortName": "CT-09 A",
+      "linea": "CT-09 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17581515",
+      "shortName": "CT-10 A",
+      "linea": "CT-10 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17581560",
+      "shortName": "M-35 \"D\"",
+      "linea": "M-35",
+      "variante": "D"
+    },
+    {
+      "routeId": "17581631",
+      "shortName": "CT-21 F",
+      "linea": "CT-21 F",
+      "variante": ""
+    },
+    {
+      "routeId": "17581635",
+      "shortName": "CT-22 B",
+      "linea": "CT-22 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17581639",
+      "shortName": "CT-22 C",
+      "linea": "CT-22 C",
+      "variante": ""
+    },
+    {
+      "routeId": "17581646",
+      "shortName": "CT-22 D",
+      "linea": "CT-22 D",
+      "variante": ""
+    },
+    {
+      "routeId": "17581709",
+      "shortName": "CT-05 V-A",
+      "linea": "CT-05 V-A",
+      "variante": ""
+    },
+    {
+      "routeId": "17581730",
+      "shortName": "CT-26 AU",
+      "linea": "CT-26 AU",
+      "variante": ""
+    },
+    {
+      "routeId": "17581737",
+      "shortName": "CT-03 A",
+      "linea": "CT-03 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17581738",
+      "shortName": "CT-04 A",
+      "linea": "CT-04 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17595670",
+      "shortName": "CT-08 AM",
+      "linea": "CT-08 AM",
+      "variante": ""
+    },
+    {
+      "routeId": "17595746",
+      "shortName": "CT-14 SL",
+      "linea": "CT-14 SL",
+      "variante": ""
+    },
+    {
+      "routeId": "17595748",
+      "shortName": "CT-12 SL",
+      "linea": "CT-12 SL",
+      "variante": ""
+    },
+    {
+      "routeId": "17595839",
+      "shortName": "CT-10 B",
+      "linea": "CT-10 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17595870",
+      "shortName": "CT-11 E",
+      "linea": "CT-11 E",
+      "variante": ""
+    },
+    {
+      "routeId": "17605269",
+      "shortName": "CT-16 F",
+      "linea": "CT-16 F",
+      "variante": ""
+    },
+    {
+      "routeId": "17612352",
+      "shortName": "C-41 \"Z2\"",
+      "linea": "C-41",
+      "variante": "Z2"
+    },
+    {
+      "routeId": "17612420",
+      "shortName": "C-43 \"A\"",
+      "linea": "C-43",
+      "variante": "A"
+    },
+    {
+      "routeId": "17612564",
+      "shortName": "M-35 \"D<3\"",
+      "linea": "M-35",
+      "variante": "D<3"
+    },
+    {
+      "routeId": "17669816",
+      "shortName": "CT-06 V-A",
+      "linea": "CT-06 V-A",
+      "variante": ""
+    },
+    {
+      "routeId": "17669832",
+      "shortName": "CT-07 V-A",
+      "linea": "CT-07 V-A",
+      "variante": ""
+    },
+    {
+      "routeId": "17669993",
+      "shortName": "CT-22 A",
+      "linea": "CT-22 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17670001",
+      "shortName": "CT-25 A",
+      "linea": "CT-25 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17670006",
+      "shortName": "CT-26 A",
+      "linea": "CT-26 A",
+      "variante": ""
+    },
+    {
+      "routeId": "17670087",
+      "shortName": "CT-25 B",
+      "linea": "CT-25 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17670089",
+      "shortName": "CT-26 B",
+      "linea": "CT-26 B",
+      "variante": ""
+    },
+    {
+      "routeId": "17670129",
+      "shortName": "CT-24 AU",
+      "linea": "CT-24 AU",
+      "variante": ""
+    },
+    {
+      "routeId": "17670295",
+      "shortName": "CT-17 H",
+      "linea": "CT-17 H",
+      "variante": ""
+    }
+  ]
+}

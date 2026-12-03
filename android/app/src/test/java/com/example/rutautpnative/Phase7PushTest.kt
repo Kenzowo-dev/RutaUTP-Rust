@@ -9,7 +9,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 class Phase7PushTest {
-    private val fixture get() = Json.parseToJsonElement(File(requireNotNull(System.getProperty("rutautp.parity")), "push-contract.json").readText()).jsonObject
+    private val fixture get() = Json.parseToJsonElement(File(requireNotNull(System.getProperty("rutautp.backendTests")), "push-contract.json").readText()).jsonObject
     private val registration get() = fixture.getValue("fcmRegistration").jsonObject
     private val receipt get() = fixture.getValue("fcmReceipt").jsonObject
     private val now get() = fixture.getValue("now").jsonPrimitive.double

@@ -24,10 +24,10 @@ from rutautp_backend.config import Config
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MQTT_OBSERVATION_PUBLISHER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Publishers/MQTTObservationPublisher.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Publishers/MQTTObservationPublisher.swift"
 )
 MQTT_TRACKING_PROVIDER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Providers/MQTTTrackingProvider.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Providers/MQTTTrackingProvider.swift"
 )
 
 

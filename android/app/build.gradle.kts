@@ -58,6 +58,8 @@ android {
     testOptions { unitTests.all {
         it.systemProperty("rutautp.assets", file("src/main/assets").absolutePath)
         it.systemProperty("rutautp.parity", rootProject.file("parity").absolutePath)
+        // Contratos que comparte el backend del repositorio (push-contract.json, linea-contract.json).
+        it.systemProperty("rutautp.backendTests", rootProject.file("../backend/tests").absolutePath)
     } }
     buildFeatures {
         compose = true

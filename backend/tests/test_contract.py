@@ -21,11 +21,11 @@ from rutautp_backend.simulation_models import DataOrigin, SourceContext
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MQTT_TRACKING_PROVIDER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Providers/MQTTTrackingProvider.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Providers/MQTTTrackingProvider.swift"
 )
-VEHICLE_TRACKING_RECEPTION = REPO_ROOT / 'RutaUTP/Services/Tracking/Models/VehicleTrackingReception.swift'
+VEHICLE_TRACKING_RECEPTION = REPO_ROOT / 'ios/MyApp/Services/Tracking/Models/VehicleTrackingReception.swift'
 MQTT_OBSERVATION_PUBLISHER = (
-    REPO_ROOT / "RutaUTP/Services/Tracking/Publishers/MQTTObservationPublisher.swift"
+    REPO_ROOT / "ios/MyApp/Services/Tracking/Publishers/MQTTObservationPublisher.swift"
 )
 
 
